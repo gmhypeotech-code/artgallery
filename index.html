@@ -1617,11 +1617,50 @@ body:not(.show-copy-links) .genre-select-check{
     });
   }
 
+  // Firebase restores persisted sessions asynchronously. Mobile browsers can take
+  // longer than desktop browsers, so wait for the first auth-state event before
+  // deciding that the admin session is missing.
+  let firebaseAuthReadyPromise = null;
+  async function waitForFirebaseAuthReady() {
+    if (!fb?.auth) return null;
+    if (fb.auth.currentUser) return fb.auth.currentUser;
+    if (typeof fb.onAuthStateChanged === 'function') {
+      if (!firebaseAuthReadyPromise) {
+        firebaseAuthReadyPromise = new Promise(resolve => {
+          let unsubscribe = null;
+          let settled = false;
+          const finish = user => {
+            if (settled) return;
+            settled = true;
+            try { if (unsubscribe) unsubscribe(); } catch {}
+            resolve(user || null);
+          };
+          try {
+            unsubscribe = fb.onAuthStateChanged(fb.auth, user => finish(user || null), () => finish(null));
+          } catch { finish(fb.auth.currentUser || null); }
+          // Do not leave the gallery hanging if a mobile browser never emits an event.
+          setTimeout(() => finish(fb.auth.currentUser || null), 12000);
+        });
+      }
+      return await firebaseAuthReadyPromise;
+    }
+    // Fallback for firebase.js modules that do not export onAuthStateChanged.
+    const started = Date.now();
+    while (!fb.auth.currentUser && Date.now() - started < 8000) {
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    return fb.auth.currentUser || null;
+  }
+
   async function getAuthContext() {
     if (demoMode || !fb) return null;
     const { db, auth, ref, push } = fb;
-    const token = auth.currentUser ? await auth.currentUser.getIdToken() : null;
-    if (!token) throw new Error('Admin session expired. Please sign in again.');
+    const user = await waitForFirebaseAuthReady();
+    if (!user) throw new Error('Admin is not signed in on this device. Open Admin Login and sign in, then reopen the genre.');
+    let token;
+    try { token = await user.getIdToken(); }
+    catch (error) { throw new Error('Could not refresh the admin session on this device. Please sign in again.'); }
+    if (!token) throw new Error('Admin is not signed in on this device. Please sign in again.');
     const base = (db.app.options.databaseURL || '').replace(/\/$/, '');
     return { db, ref, push, token, base };
   }
@@ -2746,7 +2785,15 @@ body:not(.show-copy-links) .genre-select-check{
     error.textContent = 'Signing in…';
     if (demoMode || !fb) { isAdmin = true; error.textContent = ''; closeAdminLogin(); updateAdminUI(); return; }
     try {
+      // Prefer durable browser storage so mobile Safari/Chrome can restore the
+      // admin session after the page is reopened. Use only APIs exported by firebase.js.
+      if (typeof fb.setPersistence === 'function' && fb.browserLocalPersistence) {
+        try { await fb.setPersistence(fb.auth, fb.browserLocalPersistence); } catch (persistenceError) {
+          console.warn('Firebase local persistence unavailable; continuing with default persistence.', persistenceError);
+        }
+      }
       await fb.signInWithEmailAndPassword(fb.auth, email, password);
+      firebaseAuthReadyPromise = Promise.resolve(fb.auth.currentUser || null);
       isAdmin = true; error.textContent = ''; closeAdminLogin(); updateAdminUI(); migrateLegacyGalleryData();
     } catch (err) {
       error.textContent = err.code === 'auth/invalid-credential' ? 'Email or password is incorrect.' : 'Sign-in failed: ' + err.message;
@@ -2756,7 +2803,7 @@ body:not(.show-copy-links) .genre-select-check{
   adminModal.addEventListener('click', e => { if (e.target === adminModal) closeAdminLogin(); });
   $('#adminLogout').addEventListener('click', async () => {
     try { if (!demoMode && fb) await fb.signOut(fb.auth); }
-    finally { isAdmin = false; updateAdminUI(); }
+    finally { firebaseAuthReadyPromise = Promise.resolve(null); isAdmin = false; updateAdminUI(); }
   });
 
   $('#cancelUpload').addEventListener('click', closeUpload);
