@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
   width:0%;
   background:linear-gradient(90deg,var(--gold),var(--gold-light));
   box-shadow:0 0 12px rgba(229,190,107,.55);
-  transition:width .1s linear;
+  transition:width .12s linear;
 }
 
 .wrap{
@@ -248,7 +248,9 @@ button{font:inherit;color:inherit}
   background:var(--surface);
   color:var(--ink);
   cursor:pointer;
-  transition:transform .2s var(--ease),border-color .2s ease,box-shadow .2s ease;
+  content-visibility:auto;
+  contain-intrinsic-size:240px;
+  transition:transform .2s var(--ease),border-color .2s ease;
 }
 .genre:hover{
   transform:translateY(-4px);
@@ -258,30 +260,6 @@ button{font:inherit;color:inherit}
   outline:2px solid var(--gold);
   outline-offset:2px;
 }
-
-/* Long-press & Drag Reorder States */
-.is-longpress-arming{
-  border-color:var(--gold-light) !important;
-  box-shadow:0 0 0 2px rgba(247,223,156,.35),0 10px 24px rgba(0,0,0,.45) !important;
-  transform:scale(.98) !important;
-}
-.is-dragging-item{
-  opacity:.92;
-  z-index:85 !important;
-  border-color:var(--gold-light) !important;
-  box-shadow:0 18px 40px rgba(0,0,0,.78),0 0 0 2px var(--gold) !important;
-  transform:scale(1.03) !important;
-  cursor:grabbing !important;
-}
-.drop-target-before{
-  box-shadow:-3px 0 0 var(--gold-light) !important;
-  border-left:2px solid var(--gold-light) !important;
-}
-.drop-target-after{
-  box-shadow:3px 0 0 var(--gold-light) !important;
-  border-right:2px solid var(--gold-light) !important;
-}
-
 .thumb{
   aspect-ratio:4/3;
   height:auto;
@@ -547,7 +525,7 @@ body:not(.show-copy-links) .genre-select-check{
 .overlay.open{display:flex;opacity:1;animation:fade .15s ease}
 .overlay.closing{display:flex;opacity:0;pointer-events:none}
 .dialog{
-  width:min(1120px,100%);height:min(88vh,860px);display:flex;flex-direction:column;
+  width:min(1100px,100%);height:min(88vh,860px);display:flex;flex-direction:column;
   overflow:hidden;background:var(--surface);border:1px solid var(--gold-line);
   border-radius:20px;transform:translate3d(0,14px,0) scale(.985);opacity:0;
   transition:transform .24s var(--ease),opacity .2s var(--ease);
@@ -572,58 +550,28 @@ body:not(.show-copy-links) .genre-select-check{
 }
 .close:hover{border-color:var(--gold-line);color:var(--gold)}
 
-/* Auto-Organizing Masonry Columns for Zero Wasted Space */
 .gallery-grid{
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  overflow-x:hidden;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:thin;
-  scrollbar-color:rgba(229,190,107,.42) var(--surface);
-  padding:20px;
-  display:flex;
-  align-items:flex-start;
-  gap:16px;
-}
-.gallery-col{
-  flex:1 1 0;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:16px;
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:rgba(229,190,107,.42) var(--surface);padding:20px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:max-content;align-items:start;align-content:start;gap:16px;
 }
 .art-tile{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  width:100%;
-  height:auto;
-  overflow:hidden;
-  border:1px solid var(--line-strong);
-  border-radius:16px;
-  background:var(--surface-2);
-  cursor:pointer;
-  padding:0;
-  transition:border-color .18s ease,transform .18s var(--ease),box-shadow .18s ease;
+  position:relative;display:flex;flex-direction:column;width:100%;height:auto;
+  min-height:175px;overflow:hidden;border:1px solid var(--line-strong);
+  border-radius:16px;background:var(--surface-2);cursor:pointer;padding:0;
+  transition:border-color .18s ease,transform .18s var(--ease);
 }
 .art-tile:hover{transform:translateY(-3px);border-color:var(--gold-line)}
 .art-image{
-  width:100%;
-  display:block;
-  overflow:hidden;
-  padding:6px;
-  background:radial-gradient(circle at 50% 42%,hsla(var(--hue),75%,58%,.16),transparent 70%),#090b10;
+  width:100%;aspect-ratio:4/3;height:auto;min-height:175px;display:grid;
+  place-items:center;overflow:hidden;padding:8px;
+  background:radial-gradient(circle at 50% 42%,hsla(var(--hue),75%,58%,.2),transparent 66%),#090b10;
 }
-.art-image img{
-  width:100%;
-  height:auto;
-  max-height:460px;
-  object-fit:contain;
-  border-radius:11px;
-  display:block;
-}
+.art-tile.is-landscape .art-image{aspect-ratio:16/10;min-height:155px}
+.art-tile.is-portrait .art-image{aspect-ratio:3/4;min-height:240px}
+.art-image img{width:100%;height:100%;object-fit:contain;display:block}
 
 /* Lightbox Viewer */
 .lightbox{
@@ -679,7 +627,7 @@ body:not(.show-copy-links) .genre-select-check{
 .admin-bar{
   display:none;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;
   padding:12px 16px;border:1px solid var(--gold-line);border-radius:14px;
-  background:var(--gold-dim);color:var(--gold-light);font-size:12px;flex-wrap:wrap;
+  background:var(--gold-dim);color:var(--gold-light);font-size:12px;
 }
 .admin-bar.active{display:flex}
 .admin-bar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -740,10 +688,10 @@ body:not(.show-copy-links) .genre-select-check{
 
 /* GPU Skeleton with Accurate Percentage Readout */
 .gallery-empty-state{
-  width:100%;padding:48px 20px;text-align:center;color:var(--muted);
+  grid-column:1/-1;padding:48px 20px;text-align:center;color:var(--muted);
   border:1px dashed var(--gold-line);border-radius:16px;
 }
-.empty-art-placeholder{display:block;width:100%;height:180px;background:var(--surface)}
+.empty-art-placeholder{display:block;width:100%;height:100%;min-height:160px;background:var(--surface)}
 
 .genre-skeleton{pointer-events:none;border-color:rgba(229,190,107,.24)}
 .genre-skeleton .thumb{
@@ -782,7 +730,7 @@ body:not(.show-copy-links) .genre-select-check{
   height:100%;
   width:0%;
   background:linear-gradient(90deg,var(--gold),var(--gold-light));
-  transition:width .1s linear;
+  transition:width .12s linear;
 }
 .skeleton-tag{
   font-size:8.5px;font-weight:700;letter-spacing:.2em;
@@ -791,7 +739,7 @@ body:not(.show-copy-links) .genre-select-check{
 
 .gallery-upload-tile{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  width:100%;min-height:190px;padding:18px 14px;text-align:center;
+  width:100%;min-height:210px;padding:18px 14px;text-align:center;
   border:1.5px dashed var(--gold-line);border-radius:16px;
   background:radial-gradient(circle at 50% 38%,rgba(229,190,107,.11),transparent 70%),var(--surface-2);
   color:var(--ink);cursor:pointer;
@@ -864,20 +812,20 @@ body:not(.show-copy-links) .genre-select-check{
 @supports (zoom: 1.1){body{zoom:1.1}}
 
 .stat-count{display:inline-flex;min-width:1.15em;min-height:1em;align-items:center;font-variant-numeric:tabular-nums}
-.stat-count.is-loading{min-height:48px}
-.stat-loader-spinner{
-  width:34px;
-  height:34px;
-  border:3px solid rgba(229,190,107,.22);
-  border-top-color:var(--gold-light);
-  border-radius:50%;
-  animation:spin .75s linear infinite;
+.stat-count.is-loading{width:76px;min-height:48px}
+.stat-skeleton-pct{
+  font-family:Cinzel,Georgia,serif;
+  font-size:28px;
+  font-weight:800;
+  color:var(--gold-light);
+  letter-spacing:.03em;
 }
 
 @media(max-width:960px){
   .hero{grid-template-columns:1fr;align-content:center;gap:28px}
   .hero-stats{max-width:620px;width:100%}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
 @media(max-width:720px){
   .wrap{width:min(100% - 24px,700px)}
@@ -888,18 +836,17 @@ body:not(.show-copy-links) .genre-select-check{
   .thumb{aspect-ratio:4/3;min-height:132px}
   .genre-mosaic{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px}
   .genre-frame-title{font-size:clamp(16px,4.4vw,22px)}
-  .gallery-grid{padding:12px;gap:10px}
-  .gallery-col{gap:10px}
+  .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:10px}
   .lightbox{padding:54px}
 }
 @media(max-width:440px){
   .grid{grid-template-columns:1fr;gap:10px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 @media(hover:none),(pointer:coarse){.flare-layer{display:none}}
 @media(prefers-reduced-motion:reduce){
   .flare-layer{display:none}
   .skeleton-shimmer::after{animation:none!important}
-  .stat-loader-spinner{animation:none}
 }
 </style>
 </head>
@@ -941,13 +888,13 @@ body:not(.show-copy-links) .genre-select-check{
     <aside class="hero-stats" aria-label="Portfolio statistics">
       <div class="hero-stat-card">
         <span class="hero-stat-index">01 / COLLECTIONS</span>
-        <strong id="genreTotal" class="stat-count is-loading" aria-label="Loading art genres"><span class="stat-loader-spinner" aria-hidden="true"></span></strong>
+        <strong id="genreTotal" class="stat-count is-loading" aria-label="Loading art genres"><span class="stat-skeleton-pct" data-pct-label>0%</span></strong>
         <span class="hero-stat-label">Art Genres</span>
         <span class="hero-stat-line" aria-hidden="true"></span>
       </div>
       <div class="hero-stat-card">
         <span class="hero-stat-index">02 / PORTFOLIO</span>
-        <strong id="workTotal" class="stat-count is-loading" aria-label="Loading curated works"><span class="stat-loader-spinner" aria-hidden="true"></span></strong>
+        <strong id="workTotal" class="stat-count is-loading" aria-label="Loading curated works"><span class="stat-skeleton-pct" data-pct-label>0%</span></strong>
         <span class="hero-stat-label">Curated Works</span>
         <span class="hero-stat-line" aria-hidden="true"></span>
       </div>
@@ -957,7 +904,7 @@ body:not(.show-copy-links) .genre-select-check{
   <section id="collections" aria-label="Art Works">
     <div class="admin-bar" id="adminBar">
       <strong>ADMIN MODE ACTIVE</strong>
-      <span>Long-press any genre or artwork to drag &amp; reorder (first, middle, or last).</span>
+      <span>Manage collections and artwork.</span>
       <div class="admin-bar-actions">
         <button class="admin-upload-btn" id="addGenreBtn" type="button">＋ Add Genre</button>
         <button class="admin-upload-btn" id="adminLogout" type="button">Lock Admin</button>
@@ -1087,7 +1034,7 @@ body:not(.show-copy-links) .genre-select-check{
     <div class="upload-preview-frame"><img id="uploadPreviewImage" alt="Selected artwork preview"></div>
     <div class="upload-file-name" id="uploadFileName"></div>
     <label class="watermark-row" for="watermarkToggle">
-      <span><strong>Apply watermark</strong><small>Toggle clean/watermarked state anytime</small></span>
+      <span><strong>Apply watermark</strong><small>Add ART GALLERY protection mark</small></span>
       <input id="watermarkToggle" type="checkbox" checked>
       <i aria-hidden="true"></i>
     </label>
@@ -1106,12 +1053,12 @@ body:not(.show-copy-links) .genre-select-check{
       <span class="sync-spinner"></span>
       <span class="sync-progress-copy">
         <b id="syncTitle">Saving current artwork</b>
-        <span id="syncMessage">Preparing single-file sync</span>
+        <span id="syncMessage">Preparing single-file upload</span>
       </span>
       <span id="syncPercent">0%</span>
     </div>
     <div class="sync-progress-track"><span id="syncProgressFill"></span></div>
-    <small class="sync-progress-foot" id="syncFoot">Accurate transfer progress</small>
+    <small class="sync-progress-foot" id="syncFoot">Only current image is sent</small>
   </div>
 </div>
 
@@ -1256,6 +1203,7 @@ body:not(.show-copy-links) .genre-select-check{
     if (skeletonBadge) skeletonBadge.textContent = `${labelPrefix} · ${currentLoadPct}%`;
     document.querySelectorAll('[data-skel-pct]').forEach(el => { el.textContent = `${currentLoadPct}%`; });
     document.querySelectorAll('[data-skel-bar]').forEach(el => { el.style.width = `${currentLoadPct}%`; });
+    document.querySelectorAll('[data-pct-label]').forEach(el => { el.textContent = `${currentLoadPct}%`; });
   }
 
   function finishSkeletonAt100() {
@@ -1266,45 +1214,30 @@ body:not(.show-copy-links) .genre-select-check{
           if (topLoader) topLoader.classList.add('done');
           if (skeletonBadge) skeletonBadge.textContent = '100% Loaded';
           resolve();
-        }, 100);
+        }, 120);
       });
     });
   }
 
-  setSkeletonLoadPercent(8, 'Connecting');
+  setSkeletonLoadPercent(12, 'Connecting');
   let rampTimer = setInterval(() => {
-    if (currentLoadPct < 65) {
-      setSkeletonLoadPercent(currentLoadPct + (currentLoadPct < 35 ? 9 : 5), 'Loading');
+    if (currentLoadPct < 78) {
+      setSkeletonLoadPercent(currentLoadPct + (currentLoadPct < 45 ? 11 : 6), 'Loading');
     }
-  }, 65);
+  }, 60);
 
   let fb = null;
   let demoMode = false;
   try {
     fb = await import('./firebase.js');
-    setSkeletonLoadPercent(28, 'Loading');
+    setSkeletonLoadPercent(35, 'Loading');
   } catch (e) {
     demoMode = true;
-    setSkeletonLoadPercent(45, 'Loading');
+    setSkeletonLoadPercent(55, 'Loading');
   }
 
   let genres = [];
   let genresRef = null;
-  let suppressNextLiveSync = false;
-
-  function parseFirebaseGenres(rawObj) {
-    const entries = Object.entries(rawObj || {}).map(([key, genre]) => ({
-      ...genre,
-      firebaseKey: key,
-      works: Object.entries(genre.works || {}).map(([workKey, work]) => ({ ...work, firebaseKey: workKey }))
-    }));
-    entries.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-    entries.forEach(g => {
-      g.works.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-      g.count = g.works.length;
-    });
-    return entries;
-  }
 
   if (!demoMode && fb) {
     const { db, ref, get, onValue } = fb;
@@ -1312,7 +1245,7 @@ body:not(.show-copy-links) .genre-select-check{
     let initialSnapshot;
     try {
       initialSnapshot = await get(genresRef);
-      setSkeletonLoadPercent(74, 'Parsing');
+      setSkeletonLoadPercent(86, 'Decoding');
     } catch (error) {
       clearInterval(rampTimer);
       console.error('Firebase read failed:', error);
@@ -1320,36 +1253,25 @@ body:not(.show-copy-links) .genre-select-check{
       throw error;
     }
 
-    genres = parseFirebaseGenres(initialSnapshot.val());
-
-    /* Pre-decode preview images so percentage reflects real asset readiness */
-    const previewImgs = [];
-    genres.forEach(g => g.works.slice(0, 2).forEach(w => { if (w && w.imageData) previewImgs.push(w.imageData); }));
-    if (previewImgs.length) {
-      let decoded = 0;
-      await Promise.all(previewImgs.map(src => new Promise(res => {
-        const im = new Image();
-        im.onload = im.onerror = () => {
-          decoded++;
-          setSkeletonLoadPercent(74 + (decoded / previewImgs.length) * 24, 'Rendering');
-          res();
-        };
-        im.src = src;
-      })));
-    } else {
-      setSkeletonLoadPercent(96, 'Finalizing');
-    }
+    const firebaseGenres = initialSnapshot.val() || {};
+    genres = Object.entries(firebaseGenres).map(([key, genre]) => ({
+      ...genre,
+      firebaseKey: key,
+      works: Object.entries(genre.works || {}).map(([workKey, work]) => ({ ...work, firebaseKey: workKey }))
+    }));
 
     if (typeof onValue === 'function') {
       let skipFirstLive = true;
       onValue(genresRef, snap => {
         if (skipFirstLive) { skipFirstLive = false; return; }
-        if (suppressNextLiveSync) { suppressNextLiveSync = false; return; }
-        genres = parseFirebaseGenres(snap.val());
+        const liveVal = snap.val() || {};
+        genres = Object.entries(liveVal).map(([key, genre]) => ({
+          ...genre,
+          firebaseKey: key,
+          works: Object.entries(genre.works || {}).map(([workKey, work]) => ({ ...work, firebaseKey: workKey }))
+        }));
+        genres.forEach(g => { g.count = g.works.length; });
         renderGenres();
-        if (overlay.classList.contains('open') && genres[activeGenre]) {
-          openGallery(activeGenre, lastTrigger);
-        }
       });
     }
   } else {
@@ -1357,28 +1279,21 @@ body:not(.show-copy-links) .genre-select-check{
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="560" fill="#0b0d14"/><circle cx="400" cy="260" r="155" fill="url(#g)" opacity="0.26"/><polygon points="400,115 535,365 265,365" fill="none" stroke="url(#g)" stroke-width="5"/><text x="400" y="455" fill="#f7f5f0" font-family="Georgia,serif" font-size="24" font-weight="bold" letter-spacing="6" text-anchor="middle">${label}</text></svg>`
     );
     genres = [
-      { firebaseKey:'demo-1', name:'Brand & Logo Identity', sub:'Monograms, emblems & visual systems', hue:42, cat:'branding', order:0, count:2, works:[
-        { firebaseKey:'w1', order:0, imageData:makeSampleSvg('ROYAL CREST','#f7df9c','#b88b35'), cleanData:makeSampleSvg('ROYAL CREST','#f7df9c','#b88b35'), watermarked:false },
-        { firebaseKey:'w2', order:1, imageData:makeSampleSvg('ATELIER MARK','#e5be6b','#8273f0'), cleanData:makeSampleSvg('ATELIER MARK','#e5be6b','#8273f0'), watermarked:false }
+      { firebaseKey:'demo-1', name:'Brand & Logo Identity', sub:'Monograms, emblems & visual systems', hue:42, cat:'branding', count:2, works:[
+        { firebaseKey:'w1', imageData:makeSampleSvg('ROYAL CREST','#f7df9c','#b88b35'), watermarked:true },
+        { firebaseKey:'w2', imageData:makeSampleSvg('ATELIER MARK','#e5be6b','#8273f0'), watermarked:true }
       ]},
-      { firebaseKey:'demo-2', name:'Character & Mascot Art', sub:'Custom illustrated characters & avatars', hue:265, cat:'characters', order:1, count:1, works:[
-        { firebaseKey:'w3', order:0, imageData:makeSampleSvg('CYBER RONIN','#a78bfa','#e5be6b'), cleanData:makeSampleSvg('CYBER RONIN','#a78bfa','#e5be6b'), watermarked:false }
+      { firebaseKey:'demo-2', name:'Character & Mascot Art', sub:'Custom illustrated characters & avatars', hue:265, cat:'characters', count:1, works:[
+        { firebaseKey:'w3', imageData:makeSampleSvg('CYBER RONIN','#a78bfa','#e5be6b'), watermarked:true }
       ]}
     ];
-    setSkeletonLoadPercent(96, 'Finalizing');
   }
 
   clearInterval(rampTimer);
-  genres.forEach((g, idx) => {
-    if (typeof g.order !== 'number') g.order = idx;
-    g.works.forEach((w, wIdx) => {
-      if (typeof w.order !== 'number') w.order = wIdx;
-      if (!w.cleanData && !w.watermarked && w.imageData) w.cleanData = w.imageData;
-    });
-    g.count = g.works.length;
-  });
+  genres.forEach(g => { g.count = g.works.length; });
+  setSkeletonLoadPercent(95, 'Finalizing');
 
-  function setSyncProgress({title='Saving current artwork', message='Preparing single-file sync', percent=0, indeterminate=false, foot='Accurate transfer progress'}={}) {
+  function setSyncProgress({title='Saving current artwork', message='Preparing single-file upload', percent=0, indeterminate=false, foot='Only current image is sent'}={}) {
     const layer = document.getElementById('syncOverlay');
     if (!layer) return;
     layer.classList.add('visible');
@@ -1397,7 +1312,7 @@ body:not(.show-copy-links) .genre-select-check{
     if (layer) layer.classList.remove('visible');
   }
 
-  function sendJsonWithProgress(endpointUrl, jsonString, title = 'Syncing with Firebase', method = 'PUT') {
+  function sendJsonWithProgress(endpointUrl, jsonString, title = 'Uploading artwork', method = 'PUT') {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open(method, endpointUrl);
@@ -1407,9 +1322,9 @@ body:not(.show-copy-links) .genre-select-check{
           const pct = e.total ? (e.loaded / e.total) * 100 : 0;
           setSyncProgress({
             title,
-            message: 'Transferring data',
+            message: 'Uploading current file only',
             percent: pct,
-            foot: `${(e.loaded / 1024).toFixed(1)} KB / ${(e.total / 1024).toFixed(1)} KB`
+            foot: `${(e.loaded / 1024 / 1024).toFixed(2)} MB / ${(e.total / 1024 / 1024).toFixed(2)} MB`
           });
         }
       };
@@ -1419,11 +1334,11 @@ body:not(.show-copy-links) .genre-select-check{
         percent: 100,
         foot: 'Almost done…'
       });
-      xhr.onerror = () => reject(new Error('Network error while syncing with Firebase.'));
-      xhr.onabort = () => reject(new Error('Firebase sync was cancelled.'));
+      xhr.onerror = () => reject(new Error('Network error while saving to Firebase.'));
+      xhr.onabort = () => reject(new Error('Firebase save was cancelled.'));
       xhr.onload = () => {
         if (xhr.status >= 200 && xhr.status < 300) {
-          setSyncProgress({ title: 'Synced', message: '100% complete', percent: 100, foot: 'Done' });
+          setSyncProgress({ title: 'Uploaded fast', message: '100% synced', percent: 100, foot: 'Done' });
           resolve();
         } else {
           let detail = '';
@@ -1444,23 +1359,11 @@ body:not(.show-copy-links) .genre-select-check{
     return { db, ref, push, token, base };
   }
 
-  function serializeWork(work, idx = 0) {
-    const obj = {
-      imageData: work.imageData || '',
-      watermarked: !!work.watermarked,
-      order: idx,
-      uploadedAt: work.uploadedAt || Date.now()
-    };
-    if (work.cleanData) obj.cleanData = work.cleanData;
-    return obj;
-  }
-
-  /* Saves ONLY the single current work item */
-  async function saveSingleWorkOnly(genre, work, workIndex = 0) {
+  /* Uploads ONLY the single new/edited work item + updates genre count only */
+  async function saveSingleWorkOnly(genre, work) {
     const ctx = await getAuthContext();
     if (!ctx) return;
     const { db, ref, push, token, base } = ctx;
-    suppressNextLiveSync = true;
 
     if (!genre.firebaseKey) {
       genre.firebaseKey = push(genresRef).key;
@@ -1471,7 +1374,6 @@ body:not(.show-copy-links) .genre-select-check{
           sub: genre.sub || '',
           hue: Number(genre.hue) || 0,
           cat: genre.cat || 'characters',
-          order: Number(genre.order) || 0,
           count: genre.works.length
         }),
         `Creating "${genre.name}"`,
@@ -1484,81 +1386,43 @@ body:not(.show-copy-links) .genre-select-check{
     }
 
     const workUrl = `${base}/genres/${encodeURIComponent(genre.firebaseKey)}/works/${encodeURIComponent(work.firebaseKey)}.json?auth=${encodeURIComponent(token)}`;
-    await sendJsonWithProgress(workUrl, JSON.stringify(serializeWork(work, workIndex)), `Saving in "${genre.name}"`, 'PUT');
+    const workPayload = JSON.stringify({
+      imageData: work.imageData || '',
+      watermarked: !!work.watermarked,
+      uploadedAt: work.uploadedAt || Date.now()
+    });
 
-    await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}/count.json?auth=${encodeURIComponent(token)}`, {
+    await sendJsonWithProgress(workUrl, workPayload, `Uploading "${genre.name}"`, 'PUT');
+
+    /* Update only count field quietly without touching existing works */
+    const countUrl = `${base}/genres/${encodeURIComponent(genre.firebaseKey)}/count.json?auth=${encodeURIComponent(token)}`;
+    await fetch(countUrl, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(genre.works.length)
     }).catch(() => {});
 
-    await new Promise(r => setTimeout(r, 80));
+    await new Promise(r => setTimeout(r, 90));
     hideSyncProgress();
   }
 
-  /* Deletes single work WITH progress percentage popup */
-  async function deleteSingleWorkWithProgress(genre, work) {
-    if (!genre.firebaseKey || !work.firebaseKey) return;
-    setSyncProgress({ title: 'Deleting artwork', message: 'Removing file from Firebase', percent: 25, foot: '0% → 100%' });
+  async function deleteSingleWorkOnly(genre, work) {
     const ctx = await getAuthContext();
-    if (!ctx) {
-      setSyncProgress({ title: 'Deleting artwork', message: 'Removed from collection', percent: 100, foot: 'Done' });
-      await new Promise(r => setTimeout(r, 150));
-      hideSyncProgress();
-      return;
-    }
+    if (!ctx || !genre.firebaseKey || !work.firebaseKey) return;
     const { token, base } = ctx;
-    suppressNextLiveSync = true;
-    try {
-      setSyncProgress({ title: 'Deleting artwork', message: 'Syncing deletion', percent: 65, foot: 'Removing item' });
-      const delUrl = `${base}/genres/${encodeURIComponent(genre.firebaseKey)}/works/${encodeURIComponent(work.firebaseKey)}.json?auth=${encodeURIComponent(token)}`;
-      const res = await fetch(delUrl, { method: 'DELETE' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}/count.json?auth=${encodeURIComponent(token)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(genre.works.length)
-      }).catch(() => {});
-      setSyncProgress({ title: 'Deleted', message: '100% complete', percent: 100, foot: 'Removed' });
-      await new Promise(r => setTimeout(r, 140));
-      hideSyncProgress();
-    } catch (err) {
-      hideSyncProgress();
-      throw err;
-    }
-  }
-
-  /* Deletes single genre WITH progress percentage popup */
-  async function deleteGenreWithProgress(genre) {
-    if (!genre?.firebaseKey) return;
-    setSyncProgress({ title: 'Deleting genre', message: `Removing "${genre.name}"`, percent: 25, foot: '0% → 100%' });
-    const ctx = await getAuthContext();
-    if (!ctx) {
-      setSyncProgress({ title: 'Deleting genre', message: 'Removed', percent: 100, foot: 'Done' });
-      await new Promise(r => setTimeout(r, 150));
-      hideSyncProgress();
-      return;
-    }
-    const { token, base } = ctx;
-    suppressNextLiveSync = true;
-    try {
-      setSyncProgress({ title: 'Deleting genre', message: 'Syncing with Firebase', percent: 65, foot: 'Removing collection' });
-      const res = await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}.json?auth=${encodeURIComponent(token)}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setSyncProgress({ title: 'Deleted', message: '100% complete', percent: 100, foot: 'Done' });
-      await new Promise(r => setTimeout(r, 140));
-      hideSyncProgress();
-    } catch (err) {
-      hideSyncProgress();
-      throw err;
-    }
+    const delUrl = `${base}/genres/${encodeURIComponent(genre.firebaseKey)}/works/${encodeURIComponent(work.firebaseKey)}.json?auth=${encodeURIComponent(token)}`;
+    await fetch(delUrl, { method: 'DELETE' });
+    await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}/count.json?auth=${encodeURIComponent(token)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(genre.works.length)
+    }).catch(() => {});
   }
 
   async function createGenreOnly(newGenre) {
     const ctx = await getAuthContext();
     if (!ctx) return;
     const { token, base } = ctx;
-    suppressNextLiveSync = true;
     await sendJsonWithProgress(
       `${base}/genres/${encodeURIComponent(newGenre.firebaseKey)}.json?auth=${encodeURIComponent(token)}`,
       JSON.stringify({
@@ -1566,13 +1430,12 @@ body:not(.show-copy-links) .genre-select-check{
         sub: newGenre.sub || '',
         hue: Number(newGenre.hue) || 0,
         cat: newGenre.cat || 'characters',
-        order: Number(newGenre.order) || 0,
         count: 0
       }),
       `Creating "${newGenre.name}"`,
       'PUT'
     );
-    await new Promise(r => setTimeout(r, 80));
+    await new Promise(r => setTimeout(r, 90));
     hideSyncProgress();
   }
 
@@ -1580,7 +1443,6 @@ body:not(.show-copy-links) .genre-select-check{
     const ctx = await getAuthContext();
     if (!ctx || !genre.firebaseKey) return;
     const { token, base } = ctx;
-    suppressNextLiveSync = true;
     await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}/name.json?auth=${encodeURIComponent(token)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -1588,36 +1450,13 @@ body:not(.show-copy-links) .genre-select-check{
     });
   }
 
-  /* Saves only `order` numbers for reordered genres */
-  async function persistGenreOrderOnly() {
-    genres.forEach((g, i) => { g.order = i; });
-    const ctx = await getAuthContext();
-    if (!ctx) return;
-    const { token, base } = ctx;
-    suppressNextLiveSync = true;
-    await Promise.all(genres.filter(g => g.firebaseKey).map((g, i) =>
-      fetch(`${base}/genres/${encodeURIComponent(g.firebaseKey)}/order.json?auth=${encodeURIComponent(token)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(i)
-      }).catch(() => {})
-    ));
-  }
-
-  /* Saves only `order` numbers for reordered works inside a single genre */
-  async function persistWorksOrderOnly(genre) {
-    genre.works.forEach((w, i) => { w.order = i; });
+  async function deleteGenreOnly(genre) {
     const ctx = await getAuthContext();
     if (!ctx || !genre.firebaseKey) return;
     const { token, base } = ctx;
-    suppressNextLiveSync = true;
-    await Promise.all(genre.works.filter(w => w.firebaseKey).map((w, i) =>
-      fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}/works/${encodeURIComponent(w.firebaseKey)}/order.json?auth=${encodeURIComponent(token)}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(i)
-      }).catch(() => {})
-    ));
+    await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}.json?auth=${encodeURIComponent(token)}`, {
+      method: 'DELETE'
+    });
   }
 
   let isAdmin = false;
@@ -1718,18 +1557,25 @@ body:not(.show-copy-links) .genre-select-check{
     });
   }
 
-  function setHeroStats(genreCount, workCount) {
-    const genreTotal = $('#genreTotal'), workTotal = $('#workTotal');
-    if (genreTotal) {
-      genreTotal.classList.remove('is-loading');
-      genreTotal.setAttribute('aria-label', String(genreCount));
-      genreTotal.textContent = String(genreCount);
+  function animateStatCount(element, target) {
+    if (!element) return;
+    const finalValue = Math.max(0, Number(target) || 0);
+    element.classList.remove('is-loading');
+    element.setAttribute('aria-label', String(finalValue));
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      element.textContent = String(finalValue);
+      return;
     }
-    if (workTotal) {
-      workTotal.classList.remove('is-loading');
-      workTotal.setAttribute('aria-label', String(workCount));
-      workTotal.textContent = String(workCount);
-    }
+    const duration = 260;
+    const startTime = performance.now();
+    element.textContent = '0';
+    const tick = now => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = String(Math.round(finalValue * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   function renderGenres() {
@@ -1781,12 +1627,14 @@ body:not(.show-copy-links) .genre-select-check{
     const statsGenres = requestedIndices.length ? requestedIndices.map(i => genres[i]).filter(Boolean) : genres;
     const statsWorkTotal = statsGenres.reduce((n, g) => n + (Array.isArray(g.works) ? g.works.length : 0), 0);
 
+    const genreTotal = $('#genreTotal'), workTotal = $('#workTotal');
     const genreLabel = $('.hero-stat-card:first-child .hero-stat-label');
     const workLabel = $('.hero-stat-card:nth-child(2) .hero-stat-label');
     if (genreLabel) genreLabel.textContent = requestedIndices.length > 1 ? 'Selected Genres' : (requestedIdx !== -1 ? 'Selected Genre' : 'Art Genres');
     if (workLabel) workLabel.textContent = requestedIndices.length ? 'Images in Selection' : 'Curated Works';
 
-    setHeroStats(statsGenres.length, statsWorkTotal);
+    animateStatCount(genreTotal, statsGenres.length);
+    animateStatCount(workTotal, statsWorkTotal);
     syncBatchShareBar();
   }
 
@@ -1796,88 +1644,8 @@ body:not(.show-copy-links) .genre-select-check{
     if (overlay.classList.contains('open')) openGallery(activeGenre, lastTrigger);
   }
 
-  /* Removes pre-baked "ART GALLERY" watermark strokes on legacy works without stored cleanData */
-  function removeBakedWatermarkFromCanvas(canvas) {
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const w = canvas.width;
-    const h = canvas.height;
-    if (!w || !h) return;
-
-    const maskCanvas = document.createElement('canvas');
-    maskCanvas.width = w;
-    maskCanvas.height = h;
-    const mctx = maskCanvas.getContext('2d');
-
-    const size = Math.max(16, Math.round(w * 0.035));
-    mctx.clearRect(0, 0, w, h);
-    mctx.save();
-    mctx.translate(w / 2, h / 2);
-    mctx.rotate(-Math.PI / 7);
-    mctx.font = `800 ${size}px Arial, sans-serif`;
-    mctx.textAlign = 'center';
-    mctx.textBaseline = 'middle';
-    mctx.fillStyle = '#ffffff';
-    mctx.strokeStyle = '#ffffff';
-    mctx.lineWidth = Math.max(3, size * 0.24);
-    const label = 'ART GALLERY';
-    for (let y = -h; y < h * 1.5; y += size * 5) {
-      for (let x = -w; x < w * 1.5; x += size * 12) {
-        mctx.strokeText(label, x, y);
-        mctx.fillText(label, x, y);
-      }
-    }
-    mctx.restore();
-
-    const imgData = ctx.getImageData(0, 0, w, h);
-    const maskData = mctx.getImageData(0, 0, w, h);
-    const px = imgData.data;
-    const mk = maskData.data;
-    const copy = new Uint8ClampedArray(px);
-    const radius = Math.max(2, Math.round(size * 0.16));
-
-    for (let y = 1; y < h - 1; y++) {
-      for (let x = 1; x < w - 1; x++) {
-        const idx = (y * w + x) * 4;
-        const mAlpha = mk[idx + 3] / 255;
-        if (mAlpha <= 0.05) continue;
-
-        let rSum = 0, gSum = 0, bSum = 0, weightSum = 0;
-        const offsets = [
-          [-radius, 0], [radius, 0], [0, -radius], [0, radius],
-          [-radius, -radius], [radius, -radius], [-radius, radius], [radius, radius]
-        ];
-        for (let k = 0; k < offsets.length; k++) {
-          const nx = x + offsets[k][0];
-          const ny = y + offsets[k][1];
-          if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-          const nIdx = (ny * w + nx) * 4;
-          const nMask = mk[nIdx + 3] / 255;
-          if (nMask < 0.25) {
-            const wt = 1 - nMask;
-            rSum += copy[nIdx] * wt;
-            gSum += copy[nIdx + 1] * wt;
-            bSum += copy[nIdx + 2] * wt;
-            weightSum += wt;
-          }
-        }
-
-        if (weightSum > 0) {
-          const cleanR = rSum / weightSum;
-          const cleanG = gSum / weightSum;
-          const cleanB = bSum / weightSum;
-          const blend = Math.min(0.94, mAlpha * 0.88);
-          px[idx]     = Math.round(copy[idx] * (1 - blend) + cleanR * blend);
-          px[idx + 1] = Math.round(copy[idx + 1] * (1 - blend) + cleanG * blend);
-          px[idx + 2] = Math.round(copy[idx + 2] * (1 - blend) + cleanB * blend);
-        }
-      }
-    }
-
-    ctx.putImageData(imgData, 0, 0);
-  }
-
-  /* Renders clean image OR freshly watermarked image without double-stacking */
-  function renderArtworkFromClean(sourceData, applyMark, maxDim = 1280, quality = 0.78, stripExistingWatermark = false) {
+  /* Fast client-side image compression + optional watermark */
+  function processImageFast(dataUrl, applyMark, maxDim = 1280, quality = 0.78) {
     return new Promise(resolve => {
       const img = new Image();
       img.onload = () => {
@@ -1893,10 +1661,6 @@ body:not(.show-copy-links) .genre-select-check{
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
-
-        if (stripExistingWatermark) {
-          removeBakedWatermarkFromCanvas(canvas);
-        }
 
         if (applyMark) {
           const size = Math.max(16, Math.round(w * 0.035));
@@ -1922,28 +1686,20 @@ body:not(.show-copy-links) .genre-select-check{
         const out = canvas.toDataURL('image/webp', quality);
         resolve(out.startsWith('data:image/webp') ? out : canvas.toDataURL('image/jpeg', quality));
       };
-      img.onerror = () => resolve(sourceData);
-      img.src = sourceData;
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
     });
   }
 
   let pendingUpload = null, uploadQueue = [], uploadQueueTotal = 0, uploadQueueIndex = 0;
 
-  function showUploadQueueItem(item, onReady, mode = 'upload', initialWatermark = true, hasStoredClean = true) {
+  function showUploadQueueItem(item, onReady, mode = 'upload', initialWatermark = true) {
     const indexLabel = uploadQueueTotal > 1 ? `Image ${uploadQueueIndex + 1} of ${uploadQueueTotal} · ` : '';
-    const cleanSource = item.cleanData || item.data;
-    pendingUpload = {
-      cleanData: cleanSource,
-      hasStoredClean: !!hasStoredClean,
-      name: item.name,
-      onReady,
-      mode,
-      watermarked: initialWatermark,
-      previewToken: 0
-    };
-    $('#uploadModalTitle').textContent = mode === 'edit' ? 'Edit Watermark' : (uploadQueueTotal > 1 ? `Preview Artwork (${uploadQueueIndex + 1}/${uploadQueueTotal})` : 'Preview Your Artwork');
-    $('#uploadModal .admin-kicker').textContent = mode === 'edit' ? 'WATERMARK EDITOR' : (uploadQueueTotal > 1 ? `IMAGE ${uploadQueueIndex + 1} OF ${uploadQueueTotal} · UPLOAD QUEUE` : 'ARTWORK UPLOAD');
+    pendingUpload = { data: item.data, name: item.name, onReady, mode, watermarked: initialWatermark, previewToken: 0 };
+    $('#uploadModalTitle').textContent = mode === 'edit' ? 'Edit Artwork' : (uploadQueueTotal > 1 ? `Preview Artwork (${uploadQueueIndex + 1}/${uploadQueueTotal})` : 'Preview Your Artwork');
+    $('#uploadModal .admin-kicker').textContent = mode === 'edit' ? 'ARTWORK EDITOR' : (uploadQueueTotal > 1 ? `IMAGE ${uploadQueueIndex + 1} OF ${uploadQueueTotal} · UPLOAD QUEUE` : 'ARTWORK UPLOAD');
     $('#confirmUpload').textContent = mode === 'edit' ? 'Save Changes' : (uploadQueueIndex + 1 < uploadQueueTotal ? 'Upload & Next →' : 'Upload Artwork');
+    $('#uploadPreviewImage').src = item.data;
     $('#uploadFileName').textContent = `${indexLabel}${item.label || item.name || 'Selected artwork'}`;
     $('#watermarkToggle').checked = mode === 'edit' ? !!initialWatermark : true;
     $('#uploadModal').classList.add('open');
@@ -1954,18 +1710,18 @@ body:not(.show-copy-links) .genre-select-check{
     uploadQueueIndex++;
     if (uploadQueueIndex < uploadQueue.length && pendingUpload) {
       const nextItem = uploadQueue[uploadQueueIndex];
-      const { onReady, mode, watermarked, hasStoredClean } = pendingUpload;
+      const { onReady, mode, watermarked } = pendingUpload;
       $('#confirmUpload').disabled = false;
-      showUploadQueueItem(nextItem, onReady, mode, watermarked, hasStoredClean);
+      showUploadQueueItem(nextItem, onReady, mode, watermarked);
       return true;
     }
     return false;
   }
 
-  function openImageEditor(cleanSource, fileLabel, onReady, mode = 'upload', suggestedName = 'Artwork', initialWatermark = false, hasStoredClean = true) {
-    uploadQueue = [{ data: cleanSource, cleanData: cleanSource, label: fileLabel, name: suggestedName }];
+  function openImageEditor(data, fileLabel, onReady, mode = 'upload', suggestedName = 'Artwork', initialWatermark = false) {
+    uploadQueue = [{ data, label: fileLabel, name: suggestedName }];
     uploadQueueTotal = 1; uploadQueueIndex = 0;
-    showUploadQueueItem(uploadQueue[0], onReady, mode, initialWatermark, hasStoredClean);
+    showUploadQueueItem(uploadQueue[0], onReady, mode, initialWatermark);
   }
 
   function chooseImage(onReady, suggestedName, allowMultiple = false) {
@@ -1990,7 +1746,7 @@ body:not(.show-copy-links) .genre-select-check{
             if (e.lengthComputable) {
               setSyncProgress({
                 title: `Reading image (${i + 1}/${validFiles.length})`,
-                message: 'Preparing clean source',
+                message: 'Fast preview ready',
                 percent: ((i + e.loaded / e.total) / validFiles.length) * 100,
                 foot: file.name
               });
@@ -2001,18 +1757,12 @@ body:not(.show-copy-links) .genre-select-check{
           reader.readAsDataURL(file);
         }).catch(err => { hideSyncProgress(); showNotice(err.message); return null; });
         if (!dataUrl) return;
-        const cleanCompressed = await renderArtworkFromClean(dataUrl, false, 1280, 0.82, false);
-        loadedItems.push({
-          data: cleanCompressed,
-          cleanData: cleanCompressed,
-          label: `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`,
-          name: suggestedName || file.name.replace(/\.[^.]+$/, '')
-        });
+        loadedItems.push({ data: dataUrl, label: `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`, name: suggestedName || file.name.replace(/\.[^.]+$/, '') });
       }
       hideSyncProgress();
       if (!loadedItems.length) return;
       uploadQueue = loadedItems; uploadQueueTotal = loadedItems.length; uploadQueueIndex = 0;
-      showUploadQueueItem(uploadQueue[0], onReady, 'upload', true, true);
+      showUploadQueueItem(uploadQueue[0], onReady, 'upload', true);
     };
     picker.click();
   }
@@ -2021,12 +1771,10 @@ body:not(.show-copy-links) .genre-select-check{
 
   async function refreshUploadPreview() {
     if (!pendingUpload) return;
-    const cleanSource = pendingUpload.cleanData;
+    const original = pendingUpload.data;
     const token = ++pendingUpload.previewToken;
-    const applyMark = $('#watermarkToggle').checked;
-    const stripBaked = !pendingUpload.hasStoredClean && !applyMark;
-    const result = await renderArtworkFromClean(cleanSource, applyMark, 1100, 0.78, stripBaked);
-    if (pendingUpload && pendingUpload.cleanData === cleanSource && pendingUpload.previewToken === token) {
+    const result = await processImageFast(original, $('#watermarkToggle').checked, 1100, 0.78);
+    if (pendingUpload && pendingUpload.data === original && pendingUpload.previewToken === token) {
       $('#uploadPreviewImage').src = result;
     }
   }
@@ -2040,46 +1788,27 @@ body:not(.show-copy-links) .genre-select-check{
   function editArtwork(genreIndex, artIndex) {
     const g = genres[genreIndex];
     const work = g.works[artIndex];
-    const hasStoredClean = !!work.cleanData;
-    const cleanSource = work.cleanData || work.imageData;
-    openImageEditor(
-      cleanSource,
-      hasStoredClean ? 'Clean source preserved — toggle watermark freely' : 'Legacy work — toggling off removes baked watermark',
-      (finalData, watermarkOn, _name, savedClean) => {
-        work.cleanData = savedClean;
-        work.imageData = finalData;
-        work.watermarked = watermarkOn;
-        return saveSingleWorkOnly(g, work, artIndex).then(() => openGallery(genreIndex, lastTrigger)).catch(err => { showNotice('Firebase save failed: ' + err.message); throw err; });
-      },
-      'edit',
-      work.name || 'Artwork',
-      !!work.watermarked,
-      hasStoredClean
-    );
+    const source = work.imageData;
+    openImageEditor(source, 'Editing current artwork only', (finalData, watermarkOn) => {
+      work.imageData = finalData;
+      work.watermarked = watermarkOn;
+      return saveSingleWorkOnly(g, work).then(() => openGallery(genreIndex, lastTrigger)).catch(err => { showNotice('Firebase save failed: ' + err.message); throw err; });
+    }, 'edit', work.name || 'Artwork', !!work.watermarked);
   }
 
   function reuploadArtwork(genreIndex, artIndex) {
     const g = genres[genreIndex];
     const work = g.works[artIndex];
-    chooseImage((finalData, watermarkOn, _name, savedClean) => {
-      work.cleanData = savedClean;
+    chooseImage((finalData, watermarkOn) => {
       work.imageData = finalData;
       work.watermarked = watermarkOn;
       work.uploadedAt = Date.now();
-      return saveSingleWorkOnly(g, work, artIndex).then(() => openGallery(genreIndex, lastTrigger)).catch(err => { showNotice('Firebase save failed: ' + err.message); throw err; });
+      return saveSingleWorkOnly(g, work).then(() => openGallery(genreIndex, lastTrigger)).catch(err => { showNotice('Firebase save failed: ' + err.message); throw err; });
     }, work.name, false);
   }
 
   let activeGenre = 0, activeArtwork = 0, lastTrigger = null, galleryCloseTimer = 0, lightboxCloseTimer = 0;
 
-  function getGalleryColumnCount() {
-    const w = window.innerWidth;
-    if (w <= 520) return 2;
-    if (w <= 900) return 2;
-    return 3;
-  }
-
-  /* Auto-organizes artwork into balanced columns so portrait & landscape items leave minimal gaps */
   function openGallery(index, triggerEl) {
     if (!genres[index]) return;
     if (galleryCloseTimer) { clearTimeout(galleryCloseTimer); galleryCloseTimer = 0; }
@@ -2089,69 +1818,55 @@ body:not(.show-copy-links) .genre-select-check{
     const g = genres[index];
     $('#galleryTitle').textContent = g.name;
     $('#galleryBadge').textContent = `${g.works.length} WORKS`;
-
-    const colCount = getGalleryColumnCount();
-    const cols = Array.from({ length: colCount }, () => {
-      const col = document.createElement('div');
-      col.className = 'gallery-col';
-      return col;
-    });
-
-    const itemsToPlace = [];
-
-    if (isAdmin) {
-      const upload = document.createElement('button');
-      upload.type = 'button';
-      upload.className = 'gallery-upload-tile';
-      upload.innerHTML = `<span class="gallery-upload-icon" aria-hidden="true">＋</span><span class="gallery-upload-title">Upload Artwork</span><span class="gallery-upload-sub">Long-press any pic to drag &amp; reorder</span>`;
-      upload.addEventListener('click', () => chooseImage((data, watermarkOn, _name, savedClean) => {
-        const newWork = {
-          firebaseKey: (!demoMode && fb) ? fb.push(fb.ref(fb.db, `genres/${g.firebaseKey}/works`)).key : ('w-' + Date.now()),
-          cleanData: savedClean,
-          imageData: data,
-          watermarked: watermarkOn,
-          order: g.works.length,
-          uploadedAt: Date.now()
-        };
-        g.works.push(newWork);
-        g.count = g.works.length;
-        return saveSingleWorkOnly(g, newWork, g.works.length - 1).then(() => openGallery(index, lastTrigger)).catch(err => { showNotice('Firebase save failed: ' + err.message); throw err; });
-      }, undefined, true));
-      itemsToPlace.push(upload);
-    }
-
+    const frag = document.createDocumentFragment();
     g.works.forEach((work, i) => {
       const tile = document.createElement('div');
-      tile.className = 'art-tile';
-      tile.tabIndex = 0;
-      tile.dataset.artIdx = i;
+      tile.className = 'art-tile'; tile.tabIndex = 0; tile.dataset.artIdx = i;
       tile.style.setProperty('--hue', (g.hue + i * 13) % 360);
       const visual = work.imageData
         ? `<img src="${work.imageData}" alt="Artwork" loading="eager" decoding="async">`
         : '<div class="empty-art-placeholder" aria-label="No image"></div>';
       tile.innerHTML = `<div class="art-image">${visual}</div>`;
+      const imgEl = tile.querySelector('.art-image img');
+      if (imgEl) {
+        const applyOrientation = () => {
+          if (!imgEl.naturalWidth || !imgEl.naturalHeight) return;
+          const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+          tile.classList.toggle('is-landscape', ratio > 1.15);
+          tile.classList.toggle('is-portrait', ratio < 0.88);
+        };
+        if (imgEl.complete && imgEl.naturalWidth) applyOrientation();
+        else imgEl.addEventListener('load', applyOrientation, { once: true });
+      }
       if (isAdmin) {
-        const actions = document.createElement('div');
-        actions.className = 'admin-art-actions';
+        const actions = document.createElement('div'); actions.className = 'admin-art-actions';
         actions.innerHTML = '<button class="admin-icon-btn" type="button" data-action="reupload-art" title="Re-upload image" aria-label="Re-upload image">↥</button><button class="admin-icon-btn" type="button" data-action="edit-art" title="Edit watermark" aria-label="Edit watermark">✎</button><button class="admin-icon-btn" type="button" data-action="delete-art" title="Delete image" aria-label="Delete image">⌫</button>';
         tile.appendChild(actions);
       }
-      itemsToPlace.push(tile);
+      frag.appendChild(tile);
     });
-
-    itemsToPlace.forEach((el, idx) => {
-      cols[idx % colCount].appendChild(el);
-    });
-
-    galleryGrid.replaceChildren(...cols);
-
-    if (!g.works.length && !isAdmin) {
-      const empty = document.createElement('div');
-      empty.className = 'gallery-empty-state';
-      empty.textContent = 'No artwork has been uploaded to this genre yet.';
-      galleryGrid.replaceChildren(empty);
+    galleryGrid.replaceChildren(frag);
+    if (!g.works.length) {
+      const empty = document.createElement('div'); empty.className = 'gallery-empty-state';
+      empty.textContent = isAdmin ? 'No artwork in this collection yet. Click "+ Upload Artwork" to add images.' : 'No artwork has been uploaded to this genre yet.';
+      galleryGrid.appendChild(empty);
     }
-
+    if (isAdmin) {
+      const upload = document.createElement('button'); upload.type = 'button'; upload.className = 'gallery-upload-tile';
+      upload.innerHTML = `<span class="gallery-upload-icon" aria-hidden="true">＋</span><span class="gallery-upload-title">Upload Artwork</span><span class="gallery-upload-sub">Current file only · super fast</span>`;
+      upload.addEventListener('click', () => chooseImage((data, watermarkOn) => {
+        const newWork = {
+          firebaseKey: (!demoMode && fb) ? fb.push(fb.ref(fb.db, `genres/${g.firebaseKey}/works`)).key : ('w-' + Date.now()),
+          imageData: data,
+          watermarked: watermarkOn,
+          uploadedAt: Date.now()
+        };
+        g.works.push(newWork);
+        g.count = g.works.length;
+        return saveSingleWorkOnly(g, newWork).then(() => openGallery(index, lastTrigger)).catch(err => { showNotice('Firebase save failed: ' + err.message); throw err; });
+      }, undefined, true));
+      galleryGrid.prepend(upload);
+    }
     galleryGrid.scrollTop = 0;
     overlay.style.display = 'flex';
     requestAnimationFrame(() => overlay.classList.add('open'));
@@ -2203,151 +1918,12 @@ body:not(.show-copy-links) .genre-select-check{
     }, 180);
   }
 
-  /* Long-Press Drag-to-Reorder Engine (Works for both Genres & Gallery Artworks in Admin Mode) */
-  let suppressNextClick = false;
-  function attachLongPressReorder({ container, itemSelector, indexAttr, getList, onReorderCommit, onAfterRender }) {
-    let pressTimer = 0;
-    let armingEl = null;
-    let draggingEl = null;
-    let fromIndex = -1;
-    let targetIndex = -1;
-    let dropAfter = false;
-    let startX = 0, startY = 0;
-    let activePointerId = null;
-
-    function clearIndicators() {
-      container.querySelectorAll('.is-longpress-arming, .is-dragging-item, .drop-target-before, .drop-target-after').forEach(el => {
-        el.classList.remove('is-longpress-arming', 'is-dragging-item', 'drop-target-before', 'drop-target-after');
-      });
-    }
-
-    function cancelPress() {
-      if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
-      if (armingEl) { armingEl.classList.remove('is-longpress-arming'); armingEl = null; }
-    }
-
-    function findTargetAtPoint(x, y) {
-      const items = Array.from(container.querySelectorAll(itemSelector));
-      for (const el of items) {
-        if (el === draggingEl) continue;
-        const rect = el.getBoundingClientRect();
-        if (x >= rect.left - 8 && x <= rect.right + 8 && y >= rect.top - 8 && y <= rect.bottom + 8) {
-          const idx = Number(el.dataset[indexAttr]);
-          const after = (x > rect.left + rect.width * 0.55) || (rect.width < 120 && y > rect.top + rect.height * 0.55);
-          return { el, idx, after };
-        }
-      }
-      return null;
-    }
-
-    container.addEventListener('pointerdown', e => {
-      if (!isAdmin) return;
-      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-      if (e.target.closest('button, [data-action]')) return;
-      const item = e.target.closest(itemSelector);
-      if (!item) return;
-
-      cancelPress();
-      startX = e.clientX;
-      startY = e.clientY;
-      activePointerId = e.pointerId;
-      armingEl = item;
-      item.classList.add('is-longpress-arming');
-
-      pressTimer = window.setTimeout(() => {
-        pressTimer = 0;
-        if (!armingEl) return;
-        draggingEl = armingEl;
-        armingEl = null;
-        fromIndex = Number(draggingEl.dataset[indexAttr]);
-        targetIndex = fromIndex;
-        draggingEl.classList.remove('is-longpress-arming');
-        draggingEl.classList.add('is-dragging-item');
-        suppressNextClick = true;
-      }, 380);
-    });
-
-    window.addEventListener('pointermove', e => {
-      if (activePointerId !== null && e.pointerId !== activePointerId) return;
-      if (pressTimer) {
-        const dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
-        if (dx > 10 || dy > 10) cancelPress();
-        return;
-      }
-      if (!draggingEl) return;
-      e.preventDefault();
-
-      container.querySelectorAll('.drop-target-before, .drop-target-after').forEach(el => {
-        el.classList.remove('drop-target-before', 'drop-target-after');
-      });
-
-      const hit = findTargetAtPoint(e.clientX, e.clientY);
-      if (hit) {
-        targetIndex = hit.idx;
-        dropAfter = hit.after;
-        hit.el.classList.add(dropAfter ? 'drop-target-after' : 'drop-target-before');
-      }
-    }, { passive: false });
-
-    async function finishDrag() {
-      cancelPress();
-      if (!draggingEl) { activePointerId = null; return; }
-      const list = getList();
-      const validFrom = fromIndex;
-      let insertAt = targetIndex;
-      if (insertAt !== -1 && dropAfter) insertAt += 1;
-
-      clearIndicators();
-      draggingEl = null;
-      fromIndex = -1;
-      targetIndex = -1;
-      dropAfter = false;
-      activePointerId = null;
-
-      if (Array.isArray(list) && validFrom >= 0 && validFrom < list.length && insertAt >= 0 && insertAt <= list.length) {
-        const [moved] = list.splice(validFrom, 1);
-        const finalIdx = insertAt > validFrom ? insertAt - 1 : insertAt;
-        list.splice(finalIdx, 0, moved);
-        onAfterRender();
-        try {
-          await onReorderCommit(list);
-        } catch (err) {
-          showNotice('Order save failed: ' + err.message);
-        }
-      }
-
-      window.setTimeout(() => { suppressNextClick = false; }, 60);
-    }
-
-    window.addEventListener('pointerup', finishDrag);
-    window.addEventListener('pointercancel', finishDrag);
-  }
-
-  attachLongPressReorder({
-    container: grid,
-    itemSelector: '.genre',
-    indexAttr: 'genreIdx',
-    getList: () => genres,
-    onAfterRender: () => renderGenres(),
-    onReorderCommit: () => persistGenreOrderOnly()
-  });
-
-  attachLongPressReorder({
-    container: galleryGrid,
-    itemSelector: '.art-tile',
-    indexAttr: 'artIdx',
-    getList: () => genres[activeGenre]?.works,
-    onAfterRender: () => openGallery(activeGenre, lastTrigger),
-    onReorderCommit: () => persistWorksOrderOnly(genres[activeGenre])
-  });
-
   grid.addEventListener('keydown', e => {
     const card = e.target.closest('.genre');
     if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!e.target.closest('[data-action]')) openGallery(Number(card.dataset.genreIdx), card); }
   });
 
   grid.addEventListener('click', async e => {
-    if (suppressNextClick) { suppressNextClick = false; return; }
     const card = e.target.closest('.genre'); if (!card) return;
     const idx = Number(card.dataset.genreIdx), action = e.target.closest('[data-action]');
     if (action && action.dataset.action === 'toggle-genre-select') { e.stopPropagation(); toggleGenreSelection(idx); return; }
@@ -2372,8 +1948,7 @@ body:not(.show-copy-links) .genre-select-check{
         const ok = await adminDialog({ title: 'Delete Genre?', message: `Delete "${genres[idx].name}" and all artwork inside it?`, input: false, confirmText: 'Delete Genre', danger: true });
         if (ok) {
           const [removed] = genres.splice(idx, 1);
-          renderGenres();
-          deleteGenreWithProgress(removed).catch(err => showNotice('Firebase delete failed: ' + err.message));
+          deleteGenreOnly(removed).then(renderGenres).catch(err => showNotice('Firebase delete failed: ' + err.message));
         }
       }
       return;
@@ -2389,7 +1964,6 @@ body:not(.show-copy-links) .genre-select-check{
   $('#exploreGenreBtn')?.addEventListener('click', () => { $('#collections')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   galleryGrid?.addEventListener('click', async e => {
-    if (suppressNextClick) { suppressNextClick = false; return; }
     const action = e.target.closest('[data-action]');
     if (action && isAdmin) {
       e.stopPropagation();
@@ -2403,8 +1977,7 @@ body:not(.show-copy-links) .genre-select-check{
         if (ok) {
           const [deletedWork] = g.works.splice(artIndex, 1);
           g.count = g.works.length;
-          openGallery(activeGenre, lastTrigger);
-          deleteSingleWorkWithProgress(g, deletedWork).catch(err => showNotice('Firebase delete failed: ' + err.message));
+          deleteSingleWorkOnly(g, deletedWork).then(() => openGallery(activeGenre, lastTrigger)).catch(err => showNotice('Firebase delete failed: ' + err.message));
         }
       }
       return;
@@ -2482,19 +2055,14 @@ body:not(.show-copy-links) .genre-select-check{
 
   $('#confirmUpload').addEventListener('click', async () => {
     if (!pendingUpload) return;
-    const cleanSource = pendingUpload.cleanData;
-    const watermarkOn = $('#watermarkToggle').checked;
-    const stripBaked = !pendingUpload.hasStoredClean && !watermarkOn;
+    const original = pendingUpload.data, watermarkOn = $('#watermarkToggle').checked;
     const task = pendingUpload.onReady, name = pendingUpload.name;
     $('#confirmUpload').disabled = true;
-    setSyncProgress({ title: watermarkOn ? 'Applying watermark' : 'Preparing clean image', message: 'Rendering single artwork', percent: 25, foot: 'Old files untouched' });
+    setSyncProgress({ title: 'Compressing current image', message: 'Optimizing for fast upload', percent: 25, foot: 'Old files untouched' });
     try {
-      const cleanedBase = stripBaked ? await renderArtworkFromClean(cleanSource, false, 1280, 0.82, true) : cleanSource;
-      const finalData = watermarkOn
-        ? await renderArtworkFromClean(cleanedBase, true, 1280, 0.78, false)
-        : await renderArtworkFromClean(cleanedBase, false, 1280, 0.82, false);
+      const processed = await processImageFast(original, watermarkOn, 1280, 0.78);
       setSyncProgress({ title: 'Uploading current image', message: 'Sending single item', percent: 55, foot: 'Almost done' });
-      if (task) await task(finalData, watermarkOn, name, cleanedBase);
+      if (task) await task(processed, watermarkOn, name);
       if (!advanceUploadQueue()) closeUpload();
     } catch (err) {
       hideSyncProgress();
@@ -2520,7 +2088,7 @@ body:not(.show-copy-links) .genre-select-check{
     }
     $('#genreNameInput').setCustomValidity('');
     const newKey = (!demoMode && fb) ? fb.push(genresRef).key : 'demo-' + Date.now();
-    const newGenre = { firebaseKey: newKey, name, sub: `Curated ${name} collection`, count: 0, order: genres.length, hue: Math.floor(Math.random() * 360), cat: 'characters', works: [] };
+    const newGenre = { firebaseKey: newKey, name, sub: `Curated ${name} collection`, count: 0, hue: Math.floor(Math.random() * 360), cat: 'characters', works: [] };
     genres.push(newGenre);
     createGenreOnly(newGenre).then(() => { closeGenreModal(); renderGenres(); }).catch(err => showNotice('Firebase save failed: ' + err.message));
   });
