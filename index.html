@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080c">
-<title>ART GALLERY — Graphics House & Creative Atelier</title>
-<meta name="description" content="Bespoke visual identity, 3D worlds, character design, and streaming graphics by Art Gallery.">
+<title>ART Vault</title>
+<meta name="description" content="Bespoke visual identity, 3D worlds, character design, and streaming graphics by Art Vault.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23f7df9c'/%3E%3Cstop offset='1' stop-color='%23b98735'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23090b10'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M14 46 27 16h10l13 30H39l-3-8H27l-3 8zm16-16h4l-2-6z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23090b10'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23e5be6b' stroke-width='2'/%3E%3Cpath d='M14 46 27 16h10l13 30H39l-3-8H27l-3 8z' fill='%23f7df9c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -249,6 +251,9 @@ button{font:inherit;color:inherit}
   color:var(--ink);
   cursor:pointer;
   transition:transform .2s var(--ease),border-color .2s ease,box-shadow .2s ease;
+  contain:layout paint style;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 220px;
 }
 .genre:hover{
   transform:translateY(-4px);
@@ -296,25 +301,50 @@ button{font:inherit;color:inherit}
     linear-gradient(145deg,hsl(var(--hue),26%,14%),#090b10 85%);
 }
 
-/* Mini-tile mosaic inside genre thumbnail frame */
+/* Adaptive artwork mosaic: every available preview tile fills the card, even with 1–3 images. */
 .genre-mosaic{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  grid-auto-rows:minmax(0,1fr);
+  grid-template-columns:repeat(var(--mosaic-cols,2),minmax(0,1fr));
+  grid-template-rows:repeat(var(--mosaic-rows,1),minmax(0,1fr));
   gap:4px;
   padding:6px;
   contain:layout paint;
-  transform:translateZ(0);
 }
+.genre-mosaic .genre-mini-tile:last-child.mosaic-wide{grid-column:span 2}
 .genre-mosaic-blur{
   position:absolute;
   inset:0;
   z-index:1;
-  background:radial-gradient(circle at 50% 55%,rgba(7,8,12,.14),rgba(7,8,12,.42));
-  -webkit-backdrop-filter:blur(5px);
-  backdrop-filter:blur(5px);
+  background:linear-gradient(180deg,rgba(7,8,12,.08),rgba(7,8,12,.30));
+  -webkit-backdrop-filter:blur(2.1px);
+  backdrop-filter:blur(2.1px);
+  pointer-events:none;
+}
+.genre-mini-tile{
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  border-radius:7px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(7,8,12,.72);
+}
+.genre-mini-tile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.genre-preview-count{
+  position:absolute;right:12px;bottom:10px;z-index:3;
+  padding:5px 8px;border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;background:rgba(7,8,12,.58);
+  color:rgba(255,255,255,.88);font-size:8px;font-weight:800;
+  letter-spacing:.12em;background:rgba(7,8,12,.84);
   pointer-events:none;
 }
 .genre-mini-tile{
@@ -334,37 +364,18 @@ button{font:inherit;color:inherit}
 }
 
 .genre-frame-overlay{
-  position:absolute;
-  inset:50% 12px auto 12px;
-  transform:translate3d(0,-50%,0);
-  z-index:2;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:4px 6px;
-  background:none;
-  border:0;
-  pointer-events:none;
+  position:absolute;inset:50% 8px auto 8px;transform:translate3d(0,-50%,0);z-index:3;
+  display:flex;align-items:center;justify-content:center;padding:7px 10px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  pointer-events:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .genre-frame-title{
-  min-width:0;
-  max-width:100%;
-  font-family:Cinzel,Georgia,serif;
-  font-size:clamp(17px,1.85vw,25px);
-  font-weight:800;
-  line-height:1.22;
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  background:linear-gradient(120deg,#ffffff 18%,var(--gold-light) 60%,var(--gold) 98%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  text-align:center;
-  filter:drop-shadow(0 6px 22px rgba(0,0,0,1)) drop-shadow(0 2px 8px rgba(0,0,0,1));
-  word-break:normal;
-  overflow-wrap:normal;
-  hyphens:none;
-  text-wrap:balance;
+  min-width:0;max-width:100%;font-family:inherit;
+  font-size:clamp(16px,1.9vw,24px);font-weight:950;line-height:1.2;letter-spacing:.045em;
+  text-transform:uppercase;color:#ffe08a;text-align:center;
+  -webkit-text-stroke:.55px rgba(82,55,10,.9);
+  text-shadow:0 1px 1px rgba(255,247,210,.75),0 0 7px rgba(255,205,82,.72),0 3px 12px rgba(0,0,0,.9);
+  overflow-wrap:anywhere;text-wrap:balance;
 }
 
 .genre-copy-btn{
@@ -630,7 +641,15 @@ body:not(.show-copy-links) .genre-select-check{
   opacity:0;
   transition:opacity .22s ease;
 }
+.art-image.is-loaded{
+  min-height:0;
+  padding:0;
+  background:transparent;
+}
 .art-image.is-loaded img{opacity:1}
+.art-image.is-loaded::after{display:none!important;content:none!important}
+.art-image.is-loaded .art-load-progress,
+.art-image.is-loaded .art-fetch-placeholder{display:none!important}
 /* Per-artwork loading meter: each bar belongs to its own image tile */
 .art-fetch-placeholder{position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.025) 8%,rgba(255,255,255,.075) 18%,rgba(255,255,255,.025) 33%);background-size:200% 100%;animation:artFetchShimmer 1.25s linear infinite}
 @keyframes artFetchShimmer{to{background-position-x:-200%}}
@@ -666,32 +685,21 @@ body:not(.show-copy-links) .genre-select-check{
   will-change:transform;
 }
 
-/* Lightbox Viewer */
+/* Full-screen artwork viewer: image uses the available device viewport, without a card/container */
 .lightbox{
-  position:fixed;inset:0;width:100%;height:100%;background:rgba(4,5,8,.96);
+  position:fixed;inset:0;width:100%;height:100%;height:100dvh;
+  background:rgba(4,5,8,.48);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   z-index:50;display:none;align-items:center;justify-content:center;
-  padding:56px clamp(68px,7vw,108px);opacity:0;transition:opacity .2s var(--ease);
-  will-change:opacity;
+  padding:0;opacity:0;transition:opacity .18s ease;will-change:opacity;
 }
-.lightbox.open{display:flex;opacity:1;animation:fade .15s ease}
+.lightbox.open{display:flex;opacity:1}
 .lightbox.closing{display:flex;opacity:0;pointer-events:none}
-.lightbox-inner{
-  position:relative;z-index:51;width:100%;height:100%;
-  display:flex;flex-direction:column;justify-content:center;
-}
-.lb-stage{
-  flex:1 1 auto;min-height:0;width:100%;max-height:100%;display:flex;
-  align-items:center;justify-content:center;padding:16px;border-radius:20px;
-  background:var(--surface);border:1px solid var(--gold-line);user-select:none;
-  transform:translate3d(0,10px,0) scale(.97);opacity:0;
-  transition:transform .22s var(--ease),opacity .2s var(--ease);
-  will-change:transform,opacity;contain:layout paint;
-}
-.lightbox.open .lb-stage{transform:translate3d(0,0,0) scale(1);opacity:1}
-.lightbox.closing .lb-stage{transform:translate3d(0,8px,0) scale(.97);opacity:0}
-#lightboxInner{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.lightbox-artwork{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-.lb-close{position:absolute;top:16px;right:18px;z-index:55}
+.lightbox-inner{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.lb-stage{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;opacity:1;contain:layout paint;}
+.lightbox.open .lb-stage,.lightbox.closing .lb-stage{transform:none;opacity:1}
+#lightboxInner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.lightbox-artwork{display:block;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;object-fit:contain;object-position:center;}
+.lb-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:60;width:42px;height:42px;min-width:42px;border-radius:50%;background:rgba(10,11,16,.62);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:28px;line-height:1;box-shadow:0 2px 14px rgba(0,0,0,.45);backdrop-filter:blur(5px);}
 .lb-nav{
   position:absolute;top:50%;transform:translateY(-50%);z-index:55;
   width:46px;height:56px;border:1px solid var(--gold-line);border-radius:14px;
@@ -703,6 +711,13 @@ body:not(.show-copy-links) .genre-select-check{
 .lb-prev{left:clamp(12px,2.2vw,30px)}
 .lb-next{right:clamp(12px,2.2vw,30px)}
 
+/* Fast admin download progress */
+.av-download-progress{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;width:min(440px,calc(100vw - 28px));padding:14px 16px;border:1px solid rgba(247,223,156,.65);border-radius:14px;background:rgba(8,11,18,.97);box-shadow:0 16px 48px rgba(0,0,0,.6),0 0 22px rgba(229,190,107,.16);color:#fff;}
+.av-download-progress strong{display:block;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;margin-bottom:8px}
+.av-download-progress small{display:block;color:#d7d1c2;font-size:10px;margin-top:7px}
+.av-download-track{height:7px;border-radius:99px;background:#252a36;overflow:hidden}
+.av-download-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98735,#fff0bd);border-radius:99px;transition:width .12s linear}
+.av-download-progress.error .av-download-track i{background:#ff7777}
 /* Admin Controls & Modals */
 .admin-actions{display:flex;gap:6px;position:absolute;right:10px;bottom:10px;z-index:5}
 .admin-icon-btn{
@@ -927,7 +942,7 @@ body:not(.show-copy-links) .genre-select-check{
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:52px}
   .genre{border-radius:14px}
   .thumb{aspect-ratio:4/3;min-height:132px}
-  .genre-mosaic{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px}
+  .genre-mosaic{grid-template-columns:repeat(var(--mosaic-cols,2),minmax(0,1fr));gap:3px;padding:5px}
   .genre-frame-title{font-size:clamp(16px,4.4vw,22px)}
   .gallery-grid{padding:12px;gap:10px}
   .gallery-col{gap:10px}
@@ -938,10 +953,19 @@ body:not(.show-copy-links) .genre-select-check{
 }
 @media(hover:none),(pointer:coarse){.flare-layer{display:none}}
 @media(prefers-reduced-motion:reduce){
-  .flare-layer{display:none}
   .skeleton-shimmer::after{animation:none!important}
   .stat-loader-spinner{animation:none}
 }
+html.low-performance{scroll-behavior:auto}
+html.low-performance .genre-mosaic-blur{-webkit-backdrop-filter:blur(1.35px)!important;backdrop-filter:blur(1.35px)!important}
+html.low-performance .skeleton-shimmer::after,
+html.low-performance .art-fetch-placeholder{animation:none!important}
+html.low-performance .genre,
+html.low-performance .art-tile,
+html.low-performance .art-image img{transition:none!important}
+html.low-performance .genre:hover,
+html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!important}
+@media(hover:none),(pointer:coarse){.genre:hover,.art-tile:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -968,7 +992,7 @@ body:not(.show-copy-links) .genre-select-check{
           </svg>
         </span>
       </div>
-      <h1 class="hero-title">ART GALLERY</h1>
+      <h1 class="hero-title">ART VAULT</h1>
       <p class="hero-lead">Bespoke visual worlds crafted with precision — from signature brand identities and 3D environments to expressive character art and stream visuals.</p>
       <div class="hero-cta-group">
         <button type="button" class="btn-gold" id="exploreGenreBtn">
@@ -981,15 +1005,13 @@ body:not(.show-copy-links) .genre-select-check{
 
     <aside class="hero-stats" aria-label="Portfolio statistics">
       <div class="hero-stat-card">
-        <span class="hero-stat-index">01 / COLLECTIONS</span>
         <strong id="genreTotal" class="stat-count is-loading" aria-label="Loading art genres"><span class="stat-loader-spinner" aria-hidden="true"></span></strong>
         <span class="hero-stat-label">Art Genres</span>
         <span class="hero-stat-line" aria-hidden="true"></span>
       </div>
       <div class="hero-stat-card">
-        <span class="hero-stat-index">02 / PORTFOLIO</span>
         <strong id="workTotal" class="stat-count is-loading" aria-label="Loading curated works"><span class="stat-loader-spinner" aria-hidden="true"></span></strong>
-        <span class="hero-stat-label">Curated Works</span>
+        <span class="hero-stat-label">Art Works</span>
         <span class="hero-stat-line" aria-hidden="true"></span>
       </div>
     </aside>
@@ -1078,7 +1100,7 @@ body:not(.show-copy-links) .genre-select-check{
         <button class="primary" type="submit">Unlock Access ↗</button>
       </div>
     </form>
-    <div class="admin-modal-foot">ART GALLERY · ADMIN PORTAL</div>
+    <div class="admin-modal-foot">ART VAULT · ADMIN PORTAL</div>
   </div>
 </div>
 
@@ -1097,7 +1119,7 @@ body:not(.show-copy-links) .genre-select-check{
         <button class="primary" type="submit">Create Genre</button>
       </div>
     </form>
-    <div class="admin-modal-foot">NEW COLLECTION · ART GALLERY</div>
+    <div class="admin-modal-foot">NEW COLLECTION · ART VAULT</div>
   </div>
 </div>
 
@@ -1114,7 +1136,7 @@ body:not(.show-copy-links) .genre-select-check{
       <button type="button" id="actionModalCancel">Cancel</button>
       <button class="primary" type="button" id="actionModalConfirm">Confirm</button>
     </div>
-    <div class="admin-modal-foot">ART GALLERY · ADMIN PORTAL</div>
+    <div class="admin-modal-foot">ART VAULT · ADMIN PORTAL</div>
   </div>
 </div>
 
@@ -1163,8 +1185,7 @@ body:not(.show-copy-links) .genre-select-check{
   const layer = document.getElementById('flareLayer');
   if (!layer) return;
   const isCoarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (isCoarse || reducedMotion) return;
+  if (isCoarse) return;
 
   const aura = document.createElement('span');
   aura.className = 'flare-aura';
@@ -1288,6 +1309,11 @@ body:not(.show-copy-links) .genre-select-check{
   const topLoader = document.getElementById('topLoader');
   const topLoaderBar = document.getElementById('topLoaderBar');
   const skeletonBadge = document.getElementById('skeletonPctBadge');
+
+  // Detect constrained hardware/data mode and opt into a lighter rendering path.
+  const lowEndDevice = (Number(navigator.hardwareConcurrency || 8) <= 4) ||
+    (Number(navigator.deviceMemory || 8) <= 4) || !!(navigator.connection && navigator.connection.saveData);
+  if (lowEndDevice) document.documentElement.classList.add('low-performance');
 
   let currentLoadPct = 0;
   function setSkeletonLoadPercent(pct, labelPrefix = 'Loading') {
@@ -1487,7 +1513,7 @@ body:not(.show-copy-links) .genre-select-check{
         Object.assign(newWorks, existingWorks);
         const thumbs = [];
         for (const work of sortWorks(newWorks)) {
-          if (thumbs.length >= 2) break;
+          if (thumbs.length >= 8) break;
           if (work.imageData) { const thumb = await makePreviewThumbnail(work.imageData); if (thumb) thumbs.push(thumb); }
         }
         const put = await fetch(target, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newWorks) });
@@ -1529,11 +1555,8 @@ body:not(.show-copy-links) .genre-select-check{
 
     legacyGenresRaw = initialSnapshot.val() || {};
     genres = parseFirebaseGenres(legacyGenresRaw);
-    // The landing page intentionally does not download or decode full artwork.
-    const previewImgs = genres.flatMap(g => g.previewImages.slice(0, 2)).filter(Boolean);
-    if (previewImgs.length) {
-      await Promise.all(previewImgs.map(src => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = src; })));
-    }
+    // Keep startup lightweight: genre previews use native lazy-loading and
+    // must never block the first render or the user's scroll interaction.
     setSkeletonLoadPercent(96, 'Finalizing');
 
     if (typeof onValue === 'function') {
@@ -1574,7 +1597,7 @@ body:not(.show-copy-links) .genre-select-check{
     g.works.forEach((w, wIdx) => { if (typeof w.order !== 'number') w.order = wIdx; if (!w.cleanData && !w.watermarked && w.imageData) w.cleanData = w.imageData; });
     if (!Number.isFinite(Number(g.count))) g.count = g.works.length;
   });
-  if (demoMode) genres.forEach(g => { genreWorksCache.set(g.firebaseKey, g.works); g.previewImages = g.works.slice(0, 2).map(w => w.imageData); });
+  if (demoMode) genres.forEach(g => { genreWorksCache.set(g.firebaseKey, g.works); g.previewImages = g.works.slice(0, 8).map(w => w.imageData); });
 
   function setSyncProgress({title='Saving current artwork', message='Preparing single-file sync', percent=0, indeterminate=false, foot='Accurate transfer progress'}={}) {
     const layer = document.getElementById('syncOverlay');
@@ -1724,7 +1747,7 @@ body:not(.show-copy-links) .genre-select-check{
     await sendJsonWithProgress(workUrl, JSON.stringify(serializeWork(work, workIndex)), `Saving in "${genre.name}"`, 'PUT');
 
     const previewImages = [];
-    for (const item of genre.works.slice(0, 2)) {
+    for (const item of genre.works.slice(0, 8)) {
       const thumb = await makePreviewThumbnail(item.imageData); if (thumb) previewImages.push(thumb);
     }
     await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}.json?auth=${encodeURIComponent(token)}`, {
@@ -1756,7 +1779,7 @@ body:not(.show-copy-links) .genre-select-check{
       const res = await fetch(delUrl, { method: 'DELETE' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const previewImages = [];
-      for (const item of genre.works.slice(0, 2)) { const thumb = await makePreviewThumbnail(item.imageData); if (thumb) previewImages.push(thumb); }
+      for (const item of genre.works.slice(0, 8)) { const thumb = await makePreviewThumbnail(item.imageData); if (thumb) previewImages.push(thumb); }
       await fetch(`${base}/genres/${encodeURIComponent(genre.firebaseKey)}.json?auth=${encodeURIComponent(token)}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ count: genre.works.length, previewImages })
@@ -1977,6 +2000,116 @@ body:not(.show-copy-links) .genre-select-check{
     }
   }
 
+  let zipLibraryPromise = null;
+  function ensureZipLibrary() {
+    if (window.JSZip) return Promise.resolve(window.JSZip);
+    if (!zipLibraryPromise) zipLibraryPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+      script.async = true; script.onload = () => window.JSZip ? resolve(window.JSZip) : reject(new Error('ZIP library unavailable'));
+      script.onerror = () => reject(new Error('Could not load ZIP support. Check your internet connection.'));
+      document.head.appendChild(script);
+    });
+    return zipLibraryPromise;
+  }
+  function showDownloadProgress(title, detail='Preparing download…') {
+    document.querySelector('.av-download-progress')?.remove();
+    const el=document.createElement('div'); el.className='av-download-progress';
+    el.innerHTML=`<strong>${esc(title)}</strong><div class="av-download-track"><i></i></div><small>${esc(detail)}</small>`;
+    document.body.appendChild(el); return el;
+  }
+  function updateDownloadProgress(el, pct, detail) {
+    if (!el?.isConnected) return;
+    el.querySelector('.av-download-track i').style.width=Math.max(0,Math.min(100,pct))+'%';
+    if(detail) el.querySelector('small').textContent=detail;
+  }
+  function downloadBlob(blob, filename) {
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download=filename; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function safeFileName(name) { return String(name||'Artwork').replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,' ').trim().slice(0,100)||'Artwork'; }
+  async function getArtworkBlob(genre, work) {
+    if (!work.imageData && work.firebaseKey && !demoMode) await fetchArtworkRecordWithProgress(genre,work,null);
+    // imageData is the saved display/export rendition, including its watermark.
+    // cleanData is reserved for editing and must not replace a watermarked export.
+    let src=work.imageData || work.cleanData;
+    if (!src && work.watermarked && work.cleanData) src=await renderArtworkFromClean(work.cleanData,true);
+    if (!src) throw new Error('Artwork data is empty');
+    if (src instanceof Blob) return src;
+    if (/^data:/i.test(src)) {
+      const parts=src.split(','), meta=parts[0], mime=(meta.match(/data:([^;]+)/i)||[])[1]||'application/octet-stream';
+      if (/;base64/i.test(meta)) { const raw=atob(parts[1]||''), bytes=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i); return new Blob([bytes],{type:mime}); }
+      return new Blob([decodeURIComponent(parts[1]||'')],{type:mime});
+    }
+    const response=await fetch(src); if(!response.ok) throw new Error('Image download failed'); return await response.blob();
+  }
+  async function convertArtworkToPng(blob) {
+    let bitmap = null, image = null, url = null;
+    try {
+      if (window.createImageBitmap) bitmap = await createImageBitmap(blob);
+      else {
+        url = URL.createObjectURL(blob);
+        image = await new Promise((resolve,reject)=>{ const img=new Image(); img.onload=()=>resolve(img); img.onerror=()=>reject(new Error('Image could not be decoded for PNG conversion')); img.src=url; });
+      }
+      const source = bitmap || image;
+      const width = source.width || source.naturalWidth, height = source.height || source.naturalHeight;
+      if (!width || !height) throw new Error('Invalid image dimensions');
+      const canvas=document.createElement('canvas'); canvas.width=width; canvas.height=height;
+      const ctx=canvas.getContext('2d'); if(!ctx) throw new Error('PNG conversion is not supported by this browser');
+      ctx.drawImage(source,0,0,width,height);
+      const png=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG conversion failed')),'image/png'));
+      return png;
+    } finally { if(bitmap) bitmap.close(); if(url) URL.revokeObjectURL(url); }
+  }
+  async function downloadOneArtwork(genre, work, index) {
+    if (!isAdmin) return;
+    const progress=showDownloadProgress('Downloading artwork','Preparing PNG image…');
+    try {
+      const sourceBlob=await getArtworkBlob(genre,work);
+      updateDownloadProgress(progress,35,'Converting image to PNG…');
+      const png=await convertArtworkToPng(sourceBlob);
+      updateDownloadProgress(progress,90,'Starting PNG download…');
+      downloadBlob(png,`${safeFileName(genre.name)}_${String(index+1).padStart(2,'0')}.png`);
+      updateDownloadProgress(progress,100,'PNG download started');
+      setTimeout(()=>progress.remove(),1100);
+    } catch(err) { progress.classList.add('error'); updateDownloadProgress(progress,100,err.message||'Download failed'); setTimeout(()=>progress.remove(),3000); showNotice('Download failed: '+(err.message||err)); }
+  }
+  async function downloadGenreZip(genre) {
+    if (!isAdmin) return;
+    const progress=showDownloadProgress('Preparing '+genre.name+' ZIP','Loading ZIP engine…');
+    try {
+      const JSZip=await ensureZipLibrary();
+      if (!genre.works?.length && !demoMode) await loadGenreWorks(genre);
+      const works=genre.works||[]; if(!works.length) throw new Error('This genre has no artwork yet.');
+      const zip=new JSZip(), folder=zip.folder(safeFileName(genre.name));
+      let done=0, cursor=0; const errors=[];
+      // Keep the pool small to limit memory/network pressure and preserve UI responsiveness.
+      const worker=async()=>{
+        while(true){
+          const i=cursor++; if(i>=works.length) return;
+          try {
+            const sourceBlob=await getArtworkBlob(genre,works[i]);
+            const png=await convertArtworkToPng(sourceBlob);
+            folder.file(`${String(i+1).padStart(3,'0')}_${safeFileName(works[i].name||'Artwork')}.png`,png,{compression:'STORE'});
+          } catch(e) { errors.push(`Image ${i+1}: ${e.message||'failed'}`); }
+          done++;
+          updateDownloadProgress(progress,done/works.length*94,`Collecting original images ${done}/${works.length}${errors.length?' · '+errors.length+' failed':''}`);
+          // Yield between items so scrolling/clicking stays responsive.
+          await new Promise(resolve=>setTimeout(resolve,0));
+        }
+      };
+      await Promise.all(Array.from({length:Math.min(2,works.length)},worker));
+      if(!Object.keys(folder.files).length) throw new Error('No artwork could be downloaded.');
+      updateDownloadProgress(progress,96,'Building ZIP archive…');
+      // STORE avoids expensive recompression of already-compressed image formats.
+      const blob=await zip.generateAsync({type:'blob',compression:'STORE'},meta=>updateDownloadProgress(progress,96+meta.percent*.04,`Finishing ZIP ${Math.round(meta.percent)}%`));
+      downloadBlob(blob,`${safeFileName(genre.name)}_ART_VAULT.zip`);
+      updateDownloadProgress(progress,100,`ZIP download started · ${works.length-errors.length}/${works.length} images${errors.length?' · '+errors.length+' skipped':''}`);
+      setTimeout(()=>progress.remove(),2600);
+    } catch(err) { progress.classList.add('error'); updateDownloadProgress(progress,100,err.message||'ZIP download failed'); setTimeout(()=>progress.remove(),4000); showNotice('Genre download failed: '+(err.message||err)); }
+  }
+
   function renderGenres() {
     const requestedIndices = getRequestedGenreIndices();
     const requestedIdx = requestedIndices.length === 1 ? requestedIndices[0] : -1;
@@ -1994,12 +2127,16 @@ body:not(.show-copy-links) .genre-select-check{
       card.dataset.genreIdx = idx;
       card.style.setProperty('--hue', g.hue);
       card.setAttribute('aria-label', `Open ${g.name} collection`);
-      const previewWorks = (g.previewImages || []).slice(0, 2);
+      const previewWorks = (g.previewImages || []).filter(Boolean).slice(0, 8);
+      const previewCount = Math.max(Number(g.count) || 0, Array.isArray(g.works) ? g.works.length : 0);
+      let mosaicCols = previewWorks.length <= 2 ? Math.max(1, previewWorks.length) : previewWorks.length <= 3 ? 3 : previewWorks.length <= 6 ? 3 : 4;
+      const mosaicRows = Math.max(1, Math.ceil(previewWorks.length / mosaicCols));
+      const needsWideLastTile = previewWorks.length === 5 || previewWorks.length === 7;
       const thumbVisual = previewWorks.length
-        ? `<span class="genre-mosaic" aria-hidden="true">${
-            previewWorks.map(src => `<span class="genre-mini-tile"><img src="${src}" alt="" loading="lazy" decoding="async"></span>`).join('')
+        ? `<span class="genre-mosaic" style="--mosaic-cols:${mosaicCols};--mosaic-rows:${mosaicRows}" aria-hidden="true">${
+            previewWorks.map((src, tileIndex) => `<span class="genre-mini-tile${needsWideLastTile && tileIndex === previewWorks.length - 1 ? ' mosaic-wide' : ''}"><img src="${src}" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>`).join('')
           }</span><span class="genre-mosaic-blur" aria-hidden="true"></span>`
-        : `<span class="genre-empty-cover" aria-hidden="true"><span class="genre-art-orbit"></span><span class="genre-art-caption">ART GALLERY · COLLECTION</span></span>`;
+        : `<span class="genre-empty-cover" aria-hidden="true"><span class="genre-art-orbit"></span><span class="genre-art-caption">ART VAULT · COLLECTION</span></span>`;
       card.innerHTML = `
         <span class="thumb">
           ${thumbVisual}
@@ -2008,6 +2145,7 @@ body:not(.show-copy-links) .genre-select-check{
             <span>Select</span>
           </button>
           <span class="genre-frame-overlay"><span class="genre-frame-title">${esc(g.name)}</span></span>
+          ${previewCount ? `<span class="genre-preview-count">${previewCount} ${previewCount === 1 ? 'ARTWORK' : 'ARTWORKS'}</span>` : ''}
           <button type="button" class="genre-copy-btn" data-action="copy-genre-link" title="Copy direct link to ${esc(g.name)}" aria-label="Copy link to ${esc(g.name)}">
             <span aria-hidden="true">🔗</span>
             <span class="copy-label">Copy Link</span>
@@ -2016,7 +2154,7 @@ body:not(.show-copy-links) .genre-select-check{
       if (isAdmin) {
         const actions = document.createElement('span');
         actions.className = 'admin-actions';
-        actions.innerHTML = '<button class="admin-icon-btn" type="button" data-action="rename-genre" title="Rename genre" aria-label="Rename genre">✎</button><button class="admin-icon-btn" type="button" data-action="delete-genre" title="Delete genre" aria-label="Delete genre">⌫</button>';
+        actions.innerHTML = '<button class="admin-icon-btn" type="button" data-action="download-genre" title="Download all artwork as ZIP" aria-label="Download genre ZIP">⇩</button><button class="admin-icon-btn" type="button" data-action="rename-genre" title="Rename genre" aria-label="Rename genre">✎</button><button class="admin-icon-btn" type="button" data-action="delete-genre" title="Delete genre" aria-label="Delete genre">⌫</button>';
         card.appendChild(actions);
       }
       frag.appendChild(card);
@@ -2029,7 +2167,7 @@ body:not(.show-copy-links) .genre-select-check{
     const genreLabel = $('.hero-stat-card:first-child .hero-stat-label');
     const workLabel = $('.hero-stat-card:nth-child(2) .hero-stat-label');
     if (genreLabel) genreLabel.textContent = requestedIndices.length > 1 ? 'Selected Genres' : (requestedIdx !== -1 ? 'Selected Genre' : 'Art Genres');
-    if (workLabel) workLabel.textContent = requestedIndices.length ? 'Images in Selection' : 'Curated Works';
+    if (workLabel) workLabel.textContent = requestedIndices.length ? 'Images in Selection' : 'Art Works';
 
     setHeroStats(statsGenres.length, statsWorkTotal);
     syncBatchShareBar();
@@ -2041,7 +2179,7 @@ body:not(.show-copy-links) .genre-select-check{
     if (overlay.classList.contains('open')) openGallery(activeGenre, lastTrigger);
   }
 
-  /* Removes pre-baked "ART GALLERY" watermark strokes on legacy works without stored cleanData */
+  /* Removes pre-baked "ART VAULT" watermark strokes on legacy works without stored cleanData */
   function removeBakedWatermarkFromCanvas(canvas) {
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const w = canvas.width;
@@ -2064,7 +2202,7 @@ body:not(.show-copy-links) .genre-select-check{
     mctx.fillStyle = '#ffffff';
     mctx.strokeStyle = '#ffffff';
     mctx.lineWidth = Math.max(3, size * 0.24);
-    const label = 'ART GALLERY';
+    const label = 'ART VAULT';
     for (let y = -h; y < h * 1.5; y += size * 5) {
       for (let x = -w; x < w * 1.5; x += size * 12) {
         mctx.strokeText(label, x, y);
@@ -2154,7 +2292,7 @@ body:not(.show-copy-links) .genre-select-check{
           ctx.fillStyle = 'rgba(255,255,255,.28)';
           ctx.strokeStyle = 'rgba(10,10,18,.24)';
           ctx.lineWidth = Math.max(1, size * 0.08);
-          const label = 'ART GALLERY';
+          const label = 'ART VAULT';
           for (let y = -h; y < h * 1.5; y += size * 5) {
             for (let x = -w; x < w * 1.5; x += size * 12) {
               ctx.strokeText(label, x, y);
@@ -2339,6 +2477,29 @@ body:not(.show-copy-links) .genre-select-check{
     galleryGrid.replaceChildren(...cols);
   }
 
+  /* Backfill older collections that previously stored only two genre-preview thumbnails. */
+  async function ensureGenrePreviewImages(genre) {
+    const previewWorks = (genre.works || []).filter(work => work.imageData).slice(0, 8);
+    if (!previewWorks.length || (genre.previewImages || []).length >= previewWorks.length) return;
+    const previews = (await Promise.all(previewWorks.map(work => makePreviewThumbnail(work.imageData))))
+      .filter(Boolean);
+    if (!previews.length) return;
+    genre.previewImages = previews;
+    renderGenres();
+    if (!isAdmin || demoMode || !fb || !genre.firebaseKey) return;
+    try {
+      const ctx = await getAuthContext();
+      if (!ctx) return;
+      await fetch(`${ctx.base}/genres/${encodeURIComponent(genre.firebaseKey)}.json?auth=${encodeURIComponent(ctx.token)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ previewImages: previews })
+      });
+    } catch (err) {
+      console.warn('Could not save expanded genre previews:', err);
+    }
+  }
+
   /* Auto-organizes artwork into balanced columns so portrait & landscape items leave minimal gaps */
   async function openGallery(index, triggerEl) {
     if (!genres[index]) return;
@@ -2398,7 +2559,7 @@ body:not(.show-copy-links) .genre-select-check{
       tile.style.setProperty('--hue', (g.hue + i * 13) % 360);
       const hasRecord = !!work.imageData || !!work._pendingFetch;
       const visual = work.imageData
-        ? `<img src="${work.imageData}" alt="Artwork" loading="eager" decoding="async"><div class="art-load-progress" role="status" aria-label="Loading artwork"><span class="art-load-track"><i></i></span><span class="art-load-value">100%</span></div>`
+        ? `<img src="${work.imageData}" alt="Artwork" loading="lazy" decoding="async"><div class="art-load-progress" role="status" aria-label="Loading artwork"><span class="art-load-track"><i></i></span><span class="art-load-value">100%</span></div>`
         : work._pendingFetch
           ? `<div class="art-fetch-placeholder" aria-hidden="true"></div><div class="art-load-progress" role="status" aria-label="Downloading artwork"><span class="art-load-track"><i></i></span><span class="art-load-value">0%</span></div>`
           : '<div class="empty-art-placeholder" aria-label="No image"></div>';
@@ -2410,9 +2571,13 @@ body:not(.show-copy-links) .genre-select-check{
         const fill = meter?.querySelector('.art-load-track i');
         const value = meter?.querySelector('.art-load-value');
         const markLoaded = () => {
+          if (!frame) return;
+          frame.classList.add('is-loaded');
+          frame.classList.remove('skeleton-shimmer');
+          frame.querySelector('.art-load-progress')?.remove();
+          frame.querySelector('.art-fetch-placeholder')?.remove();
           if (fill) fill.style.width = '100%';
           if (value) value.textContent = '100%';
-          if (frame) { frame.classList.add('is-loaded'); frame.classList.remove('skeleton-shimmer'); }
         };
         imageEl.addEventListener('load', markLoaded, { once: true });
         imageEl.addEventListener('error', () => { if (frame) frame.classList.remove('skeleton-shimmer'); if (value) value.textContent = 'Retry'; }, { once: true });
@@ -2421,7 +2586,7 @@ body:not(.show-copy-links) .genre-select-check{
       if (isAdmin) {
         const actions = document.createElement('div');
         actions.className = 'admin-art-actions';
-        actions.innerHTML = '<button class="admin-icon-btn" type="button" data-action="reupload-art" title="Re-upload image" aria-label="Re-upload image">↥</button><button class="admin-icon-btn" type="button" data-action="edit-art" title="Edit watermark" aria-label="Edit watermark">✎</button><button class="admin-icon-btn" type="button" data-action="delete-art" title="Delete image" aria-label="Delete image">⌫</button>';
+        actions.innerHTML = '<button class="admin-icon-btn" type="button" data-action="download-art" title="Download this artwork" aria-label="Download this artwork">⇩</button><button class="admin-icon-btn" type="button" data-action="reupload-art" title="Re-upload image" aria-label="Re-upload image">↥</button><button class="admin-icon-btn" type="button" data-action="edit-art" title="Edit watermark" aria-label="Edit watermark">✎</button><button class="admin-icon-btn" type="button" data-action="delete-art" title="Delete image" aria-label="Delete image">⌫</button>';
         tile.appendChild(actions);
       }
       itemsToPlace.push(tile);
@@ -2437,7 +2602,8 @@ body:not(.show-copy-links) .genre-select-check{
     // real Firebase response-byte progress and reveals immediately on completion.
     const pendingArtwork = g.works.filter(work => work._pendingFetch);
     if (pendingArtwork.length) {
-      const jobs = pendingArtwork.map(async work => {
+      const jobs = [];
+      const fetchOneArtwork = async work => {
         const tile = galleryGrid.querySelector(`[data-art-idx="${g.works.indexOf(work)}"]`);
         const frame = tile?.querySelector('.art-image');
         const meter = frame?.querySelector('.art-load-progress');
@@ -2445,27 +2611,41 @@ body:not(.show-copy-links) .genre-select-check{
         try {
           await fetchArtworkRecordWithProgress(g, work, frame);
           if (!work.imageData) {
-            if (frame) { frame.classList.remove('skeleton-shimmer'); frame.innerHTML = '<div class="empty-art-placeholder" aria-label="No image"></div>'; }
+            if (frame) { frame.classList.remove('skeleton-shimmer'); frame.classList.remove('is-loaded'); frame.innerHTML = '<div class="empty-art-placeholder" aria-label="No image"></div>'; }
             return;
           }
           const imageEl = new Image();
-          imageEl.alt = 'Artwork'; imageEl.loading = 'eager'; imageEl.decoding = 'async';
-          imageEl.addEventListener('load', () => {
-            if (frame) { frame.classList.add('is-loaded'); frame.classList.remove('skeleton-shimmer'); }
-          }, { once: true });
+          imageEl.alt = 'Artwork'; imageEl.loading = 'lazy'; imageEl.decoding = 'async';
+          const finishImageLoad = () => {
+            if (!frame) return;
+            frame.classList.add('is-loaded');
+            frame.classList.remove('skeleton-shimmer');
+            frame.querySelector('.art-load-progress')?.remove();
+            frame.querySelector('.art-fetch-placeholder')?.remove();
+          };
+          imageEl.addEventListener('load', finishImageLoad, { once: true });
           imageEl.addEventListener('error', () => { if (value) value.textContent = 'Retry'; if (frame) frame.classList.remove('skeleton-shimmer'); }, { once: true });
           imageEl.src = work.imageData;
           if (frame) frame.prepend(imageEl);
+          if (imageEl.complete && imageEl.naturalWidth > 0) finishImageLoad();
         } catch (err) {
           console.error('Artwork fetch failed:', work.firebaseKey, err);
           if (value) value.textContent = 'Retry';
           if (meter) meter.setAttribute('aria-label', 'Artwork download failed');
           if (frame) frame.classList.remove('skeleton-shimmer');
         }
-      });
-      Promise.allSettled(jobs).then(() => {
+      };
+      // Two concurrent Firebase reads avoid saturating memory/network on older PCs.
+      for (let i = 0; i < pendingArtwork.length; i += 2) {
+        const batch = pendingArtwork.slice(i, i + 2);
+        const results = await Promise.allSettled(batch.map(fetchOneArtwork));
+        jobs.push(...results);
+      }
+      Promise.allSettled(jobs).then(async () => {
         g.works = sortWorks(Object.fromEntries(g.works.map(work => [work.firebaseKey, work])));
         genreWorksCache.set(g.firebaseKey, g.works);
+        // Artwork is now downloaded; generate expanded genre-card previews from the real images.
+        await ensureGenrePreviewImages(g);
         // Rebuild the masonry columns in the saved order once each record's order is known.
         const freshCols = Array.from({ length: colCount }, () => {
           const col = document.createElement('div'); col.className = 'gallery-col'; return col;
@@ -2481,6 +2661,9 @@ body:not(.show-copy-links) .genre-select-check{
         });
         galleryGrid.replaceChildren(...freshCols);
       });
+    } else {
+      // Cached artwork is already available; still repair older two-image previews.
+      ensureGenrePreviewImages(g);
     }
 
     if (!g.works.length && !isAdmin) {
@@ -2699,6 +2882,7 @@ body:not(.show-copy-links) .genre-select-check{
     }
     if (action && isAdmin) {
       e.stopPropagation();
+      if (action.dataset.action === 'download-genre') { downloadGenreZip(genres[idx]); return; }
       if (action.dataset.action === 'rename-genre') {
         const name = await adminDialog({ title: 'Rename Genre', message: 'Choose a new name for this collection.', value: genres[idx].name, confirmText: 'Save Changes' });
         if (name) {
@@ -2734,6 +2918,7 @@ body:not(.show-copy-links) .genre-select-check{
       const tile = action.closest('.art-tile'), artIndex = Number(tile?.dataset.artIdx), g = genres[activeGenre], work = g?.works[artIndex];
       if (!work) return;
       const type = action.dataset.action;
+      if (type === 'download-art') { downloadOneArtwork(g,work,artIndex); return; }
       if (type === 'edit-art') editArtwork(activeGenre, artIndex);
       if (type === 'reupload-art') reuploadArtwork(activeGenre, artIndex);
       if (type === 'delete-art') {
@@ -2885,7 +3070,7 @@ body:not(.show-copy-links) .genre-select-check{
       openGallery(indices[0], grid.querySelector(`[data-genre-idx="${indices[0]}"]`));
     }
   });
-})().catch(error => console.error('Art Gallery initialization failed:', error));
+})().catch(error => console.error('Art Vault initialization failed:', error));
 </script>
 </body>
 </html>
