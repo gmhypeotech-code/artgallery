@@ -1350,6 +1350,35 @@ body:not(.show-copy-links) .genre-select-check{
       .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
   }
 
+  // XMLHttpRequest is used for Firebase REST reads because some mobile browsers
+  // (notably embedded/in-app browsers) expose fetch() streams inconsistently.
+  // XHR also provides reliable per-artwork byte progress where the server reports it.
+  function firebaseGetJsonWithProgress(url, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.timeout = 45000;
+      xhr.onprogress = event => {
+        if (typeof onProgress === 'function') onProgress(event.loaded || 0, event.total || 0, !!event.lengthComputable);
+      };
+      xhr.onerror = () => reject(new Error('Network error while loading artwork from Firebase. Check your phone connection and try again.'));
+      xhr.ontimeout = () => reject(new Error('Firebase artwork request timed out. Please try again.'));
+      xhr.onabort = () => reject(new Error('Firebase artwork request was cancelled.'));
+      xhr.onload = () => {
+        if (xhr.status < 200 || xhr.status >= 300) {
+          let detail = '';
+          try { detail = JSON.parse(xhr.responseText)?.error || ''; } catch {}
+          reject(new Error(detail || `Firebase returned HTTP ${xhr.status}.`));
+          return;
+        }
+        try { resolve(xhr.responseText ? JSON.parse(xhr.responseText) : null); }
+        catch { reject(new Error('Firebase returned an invalid artwork response. Please refresh and try again.')); }
+      };
+      xhr.send();
+    });
+  }
+
   async function loadGenreWorks(genre, force = false) {
     if (!genre) return [];
     if (!force && genreWorksCache.has(genre.firebaseKey)) {
@@ -1358,14 +1387,12 @@ body:not(.show-copy-links) .genre-select-check{
     if (demoMode || !fb || String(genre.firebaseKey || '').startsWith('demo-')) {
       genre.works = genre.works || []; genreWorksCache.set(genre.firebaseKey, genre.works); return genre.works;
     }
-    // Ask Firebase for child keys only. Each artwork payload is then downloaded
-    // separately so its own skeleton can show real transfer progress.
+    // Fetch only the child keys first. The actual image records are requested
+    // independently after their individual skeleton cards have been rendered.
     const ctx = await getAuthContext();
-    if (!ctx) return [];
+    if (!ctx) throw new Error('Admin session expired. Please sign in again.');
     const keysUrl = `${ctx.base}/genreImages/${encodeURIComponent(genre.firebaseKey)}.json?shallow=true&auth=${encodeURIComponent(ctx.token)}`;
-    const keysResponse = await fetch(keysUrl, { headers: { 'Accept': 'application/json' } });
-    if (!keysResponse.ok) throw new Error(`Firebase returned HTTP ${keysResponse.status} while listing artwork.`);
-    let keys = await keysResponse.json() || {};
+    const keys = await firebaseGetJsonWithProgress(keysUrl) || {};
     if (!Object.keys(keys).length && legacyGenresRaw?.[genre.firebaseKey]?.works) {
       genre.works = sortWorks(legacyGenresRaw[genre.firebaseKey].works);
       genre.count = genre.works.length;
@@ -1381,14 +1408,8 @@ body:not(.show-copy-links) .genre-select-check{
 
   async function fetchArtworkRecordWithProgress(genre, work, frame) {
     const ctx = await getAuthContext();
-    if (!ctx) throw new Error('Admin session expired.');
+    if (!ctx) throw new Error('Admin session expired. Please sign in again.');
     const url = `${ctx.base}/genreImages/${encodeURIComponent(genre.firebaseKey)}/${encodeURIComponent(work.firebaseKey)}.json?auth=${encodeURIComponent(ctx.token)}`;
-    const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    if (!response.ok) throw new Error(`Firebase returned HTTP ${response.status}.`);
-    const total = Number(response.headers.get('Content-Length')) || 0;
-    const reader = response.body?.getReader();
-    let loaded = 0;
-    const chunks = [];
     const fill = frame?.querySelector('.art-load-track i');
     const value = frame?.querySelector('.art-load-value');
     const paint = pct => {
@@ -1396,21 +1417,10 @@ body:not(.show-copy-links) .genre-select-check{
       if (fill) fill.style.width = safe + '%';
       if (value) value.textContent = `${Math.round(safe)}%`;
     };
-    if (reader) {
-      while (true) {
-        const part = await reader.read();
-        if (part.done) break;
-        chunks.push(part.value); loaded += part.value.byteLength;
-        if (total) paint((loaded / total) * 100);
-        else if (value) value.textContent = `${(loaded / 1024).toFixed(0)} KB`;
-      }
-    } else {
-      const buffer = await response.arrayBuffer(); chunks.push(new Uint8Array(buffer)); loaded = buffer.byteLength; paint(100);
-    }
-    const bytes = new Uint8Array(loaded);
-    let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-    const record = JSON.parse(new TextDecoder().decode(bytes)) || {};
+    const record = await firebaseGetJsonWithProgress(url, (loaded, total, computable) => {
+      if (computable && total > 0) paint((loaded / total) * 100);
+      else if (value) value.textContent = loaded >= 1024 * 1024 ? `${(loaded / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(loaded / 1024))} KB`;
+    }) || {};
     Object.assign(work, record, { firebaseKey: work.firebaseKey, _pendingFetch: false });
     paint(100);
     return work;
@@ -2284,7 +2294,7 @@ body:not(.show-copy-links) .genre-select-check{
       $('#galleryTitle').textContent = selectedGenre.name; $('#galleryBadge').textContent = 'LOADING ARTWORK…';
       overlay.style.display = 'flex'; overlay.classList.add('open'); document.body.style.overflow = 'hidden';
       showGallerySkeleton(selectedGenre);
-      try { await loadGenreWorks(selectedGenre); } catch (err) { galleryGrid.innerHTML = '<div class="gallery-empty-state">Could not load artwork. Please try again.</div>'; showNotice('Artwork load failed: ' + err.message); return; }
+      try { await loadGenreWorks(selectedGenre); } catch (err) { galleryGrid.innerHTML = `<div class="gallery-empty-state">Could not load artwork.<br><small>${String(err.message || 'Please try again.').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]))}</small><br><button type="button" class="gallery-retry-btn">Try Again</button></div>`; galleryGrid.querySelector('.gallery-retry-btn')?.addEventListener('click', () => { genreWorksCache.delete(selectedGenre.firebaseKey); selectedGenre.works = []; openGallery(index, triggerEl); }); showNotice('Artwork load failed: ' + err.message); return; }
     }
     if (galleryCloseTimer) { clearTimeout(galleryCloseTimer); galleryCloseTimer = 0; }
     overlay.classList.remove('closing');
