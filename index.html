@@ -875,12 +875,12 @@ body:not(.show-copy-links) .genre-select-check{
 /* Cursor Flare */
 .flare-layer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;contain:strict}
 .flare-aura{
-  position:fixed;top:0;left:0;width:240px;height:240px;border-radius:50%;
+  position:absolute;top:0;left:0;width:240px;height:240px;border-radius:50%;
   background:radial-gradient(circle,rgba(247,223,156,.15) 0%,rgba(229,190,107,.06) 38%,transparent 70%);
   opacity:0;will-change:transform,opacity;transform:translate3d(-300px,-300px,0);
 }
 .flare-node{
-  position:fixed;top:0;left:0;border-radius:50%;
+  position:absolute;top:0;left:0;border-radius:50%;
   background:radial-gradient(circle,rgba(255,248,225,.92) 0%,rgba(247,223,156,.58) 32%,rgba(229,190,107,.16) 62%,transparent 75%);
   opacity:0;will-change:transform,opacity;transform:translate3d(-120px,-120px,0);
 }
@@ -1225,9 +1225,19 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
   let pointerInside = false, isMoving = false, isInteractiveHover = false;
   let currentScale = 1, activeAlpha = 0, stopTimer = 0, rafId = 0;
 
-  function getZoomFactor() {
-    const z = parseFloat(getComputedStyle(document.body).zoom);
-    return Number.isFinite(z) && z > 0 ? z : 1;
+  // Convert viewport pointer coordinates into the flare layer's own
+  // rendered coordinate space. This remains accurate with root CSS zoom,
+  // Firebase-loaded content, and different viewport sizes.
+  function getLayerPoint(clientX, clientY) {
+    const rect = layer.getBoundingClientRect();
+    const width = layer.offsetWidth || rect.width || window.innerWidth;
+    const height = layer.offsetHeight || rect.height || window.innerHeight;
+    const scaleX = rect.width ? width / rect.width : 1;
+    const scaleY = rect.height ? height / rect.height : 1;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY
+    };
   }
 
   function startLoop() {
@@ -1265,8 +1275,9 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
 
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    const zoom = getZoomFactor();
-    const nextX = e.clientX / zoom, nextY = e.clientY / zoom;
+    const point = getLayerPoint(e.clientX, e.clientY);
+    const nextX = point.x;
+    const nextY = point.y;
     if (!pointerInside || activeAlpha === 0) {
       auraX = nextX; auraY = nextY;
       for (let i = 0; i < nodes.length; i++) { nodes[i].x = nextX; nodes[i].y = nextY; }
