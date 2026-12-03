@@ -271,7 +271,7 @@ button{font:inherit;color:inherit}
   transform:translateY(-4px);
   border-color:var(--gold-line);
 }
-.genre:focus-visible,.close:focus-visible,.art-tile:focus-visible,.lb-nav:focus-visible{
+.genre:focus-visible,.close:focus-visible,.art-tile:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:2px;
 }
@@ -713,17 +713,6 @@ body:not(.show-copy-links) .genre-select-check{
 #lightboxInner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
 .lightbox-artwork{display:block;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;object-fit:contain;object-position:center;}
 .lb-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:60;width:42px;height:42px;min-width:42px;border-radius:50%;background:rgba(10,11,16,.62);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:28px;line-height:1;box-shadow:0 2px 14px rgba(0,0,0,.45);backdrop-filter:blur(5px);}
-.lb-nav{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:55;
-  width:46px;height:56px;border:1px solid var(--gold-line);border-radius:14px;
-  background:rgba(19,22,33,.94);box-shadow:0 10px 28px rgba(0,0,0,.65);
-  color:var(--ink);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;
-}
-.lb-nav:hover{border-color:var(--gold-light);color:var(--gold-light);background:var(--surface-3);transform:translateY(-50%) scale(1.05)}
-.lb-nav.is-hidden{display:none}
-.lb-prev{left:clamp(12px,2.2vw,30px)}
-.lb-next{right:clamp(12px,2.2vw,30px)}
-
 /* Fast admin download progress */
 .av-download-progress{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;width:min(440px,calc(100vw - 28px));padding:14px 16px;border:1px solid rgba(247,223,156,.65);border-radius:14px;background:rgba(8,11,18,.97);box-shadow:0 16px 48px rgba(0,0,0,.6),0 0 22px rgba(229,190,107,.16);color:#fff;}
 .av-download-progress strong{display:block;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;margin-bottom:8px}
@@ -1072,13 +1061,11 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork Preview">
   <button class="close lb-close" id="closeLightbox" type="button" aria-label="Close preview">×</button>
-  <button class="lb-nav lb-prev" id="prevArtwork" type="button" aria-label="Previous artwork">‹</button>
   <div class="lightbox-inner">
     <div class="lb-stage" id="lightboxStage">
       <div id="lightboxInner"></div>
     </div>
   </div>
-  <button class="lb-nav lb-next" id="nextArtwork" type="button" aria-label="Next artwork">›</button>
 </div>
 
 <!-- Floating Multi-Genre Share Bar -->
@@ -2720,8 +2707,6 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
     const g = genres[activeGenre], total = g.works.length, work = g.works[activeArtwork];
     const label = work?.name || `${g.name} — Piece ${String(activeArtwork + 1).padStart(2, '0')}`;
     $('#lightboxInner').innerHTML = work?.imageData ? `<img src="${work.imageData}" alt="${esc(label)}" class="lightbox-artwork">` : '';
-    $('#prevArtwork').classList.toggle('is-hidden', total <= 1);
-    $('#nextArtwork').classList.toggle('is-hidden', total <= 1);
   }
 
   function openLightbox(artIndex) {
@@ -2964,8 +2949,6 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
   $('#closeGallery')?.addEventListener('click', closeGallery);
   overlay?.addEventListener('click', e => { if (e.target === overlay) closeGallery(); });
   $('#closeLightbox')?.addEventListener('click', closeLightbox);
-  $('#prevArtwork')?.addEventListener('click', () => stepArtwork(-1));
-  $('#nextArtwork')?.addEventListener('click', () => stepArtwork(1));
   lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 
   document.addEventListener('keydown', e => {
