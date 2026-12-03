@@ -1309,39 +1309,50 @@ body:not(.show-copy-links) .genre-select-check{
   if (!demoMode && fb) {
     const { db, ref, get, onValue } = fb;
     genresRef = ref(db, 'genres');
+    let initialSnapshot;
     try {
-      if (typeof onValue === 'function') {
-        // One Realtime Database read: use the listener's first snapshot as the
-        // initial load instead of doing get() and downloading the same tree again.
-        await new Promise((resolve, reject) => {
-          let firstSnapshot = true;
-          onValue(genresRef, snap => {
-            genres = parseFirebaseGenres(snap.val());
-            if (firstSnapshot) {
-              firstSnapshot = false;
-              setSkeletonLoadPercent(94, 'Rendering');
-              resolve();
-              return;
-            }
-            if (suppressNextLiveSync) { suppressNextLiveSync = false; return; }
-            renderGenres();
-            if (overlay.classList.contains('open') && genres[activeGenre]) {
-              openGallery(activeGenre, lastTrigger);
-            }
-          }, error => reject(error));
-        });
-      } else {
-        const initialSnapshot = await get(genresRef);
-        genres = parseFirebaseGenres(initialSnapshot.val());
-        setSkeletonLoadPercent(94, 'Rendering');
-      }
+      initialSnapshot = await get(genresRef);
+      setSkeletonLoadPercent(74, 'Parsing');
     } catch (error) {
       clearInterval(rampTimer);
       console.error('Firebase read failed:', error);
       document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;z-index:99999;top:0;left:0;right:0;padding:14px;background:#7d2630;color:white;text-align:center">Firebase connection failed. Check Realtime Database rules and hosting over HTTP/HTTPS.</div>');
       throw error;
     }
+
+    genres = parseFirebaseGenres(initialSnapshot.val());
+
+    /* Pre-decode preview images so percentage reflects real asset readiness */
+    const previewImgs = [];
+    genres.forEach(g => g.works.slice(0, 2).forEach(w => { if (w && w.imageData) previewImgs.push(w.imageData); }));
+    if (previewImgs.length) {
+      let decoded = 0;
+      await Promise.all(previewImgs.map(src => new Promise(res => {
+        const im = new Image();
+        im.onload = im.onerror = () => {
+          decoded++;
+          setSkeletonLoadPercent(74 + (decoded / previewImgs.length) * 24, 'Rendering');
+          res();
+        };
+        im.src = src;
+      })));
     } else {
+      setSkeletonLoadPercent(96, 'Finalizing');
+    }
+
+    if (typeof onValue === 'function') {
+      let skipFirstLive = true;
+      onValue(genresRef, snap => {
+        if (skipFirstLive) { skipFirstLive = false; return; }
+        if (suppressNextLiveSync) { suppressNextLiveSync = false; return; }
+        genres = parseFirebaseGenres(snap.val());
+        renderGenres();
+        if (overlay.classList.contains('open') && genres[activeGenre]) {
+          openGallery(activeGenre, lastTrigger);
+        }
+      });
+    }
+  } else {
     const makeSampleSvg = (label, c1, c2) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="560" fill="#0b0d14"/><circle cx="400" cy="260" r="155" fill="url(#g)" opacity="0.26"/><polygon points="400,115 535,365 265,365" fill="none" stroke="url(#g)" stroke-width="5"/><text x="400" y="455" fill="#f7f5f0" font-family="Georgia,serif" font-size="24" font-weight="bold" letter-spacing="6" text-anchor="middle">${label}</text></svg>`
     );
@@ -1741,7 +1752,7 @@ body:not(.show-copy-links) .genre-select-check{
       const previewWorks = g.works.filter(w => w && w.imageData).slice(0, 2);
       const thumbVisual = previewWorks.length
         ? `<span class="genre-mosaic" aria-hidden="true">${
-            previewWorks.map(w => `<span class="genre-mini-tile"><img src="${w.imageData}" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>`).join('')
+            previewWorks.map(w => `<span class="genre-mini-tile"><img src="${w.imageData}" alt="" loading="eager" decoding="async"></span>`).join('')
           }</span><span class="genre-mosaic-blur" aria-hidden="true"></span>`
         : `<span class="genre-empty-cover" aria-hidden="true"><span class="genre-art-orbit"></span><span class="genre-art-caption">ART GALLERY · COLLECTION</span></span>`;
       card.innerHTML = `
@@ -1927,7 +1938,7 @@ body:not(.show-copy-links) .genre-select-check{
       name: item.name,
       onReady,
       mode,
-      watermarked: initialWatermark,
+      watermarked: !!initialWatermark, // Original saved state; used to strip a legacy baked watermark before either preview/save.
       previewToken: 0
     };
     $('#uploadModalTitle').textContent = mode === 'edit' ? 'Edit Watermark' : (uploadQueueTotal > 1 ? `Preview Artwork (${uploadQueueIndex + 1}/${uploadQueueTotal})` : 'Preview Your Artwork');
@@ -2013,7 +2024,7 @@ body:not(.show-copy-links) .genre-select-check{
     const cleanSource = pendingUpload.cleanData;
     const token = ++pendingUpload.previewToken;
     const applyMark = $('#watermarkToggle').checked;
-    const stripBaked = !pendingUpload.hasStoredClean && !applyMark;
+    const stripBaked = !pendingUpload.hasStoredClean && pendingUpload.watermarked;
     const result = await renderArtworkFromClean(cleanSource, applyMark, 1100, 0.78, stripBaked);
     if (pendingUpload && pendingUpload.cleanData === cleanSource && pendingUpload.previewToken === token) {
       $('#uploadPreviewImage').src = result;
@@ -2116,7 +2127,7 @@ body:not(.show-copy-links) .genre-select-check{
       tile.dataset.artIdx = i;
       tile.style.setProperty('--hue', (g.hue + i * 13) % 360);
       const visual = work.imageData
-        ? `<img src="${work.imageData}" alt="Artwork" loading="lazy" decoding="async" fetchpriority="low">`
+        ? `<img src="${work.imageData}" alt="Artwork" loading="eager" decoding="async">`
         : '<div class="empty-art-placeholder" aria-label="No image"></div>';
       tile.innerHTML = `<div class="art-image">${visual}</div>`;
       if (isAdmin) {
@@ -2473,7 +2484,7 @@ body:not(.show-copy-links) .genre-select-check{
     if (!pendingUpload) return;
     const cleanSource = pendingUpload.cleanData;
     const watermarkOn = $('#watermarkToggle').checked;
-    const stripBaked = !pendingUpload.hasStoredClean && !watermarkOn;
+    const stripBaked = !pendingUpload.hasStoredClean && pendingUpload.watermarked;
     const task = pendingUpload.onReady, name = pendingUpload.name;
     $('#confirmUpload').disabled = true;
     setSyncProgress({ title: watermarkOn ? 'Applying watermark' : 'Preparing clean image', message: 'Rendering single artwork', percent: 25, foot: 'Old files untouched' });
