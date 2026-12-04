@@ -327,15 +327,6 @@ button{font:inherit;color:inherit}
   contain:layout paint;
 }
 .genre-mosaic .genre-mini-tile:last-child.mosaic-wide{grid-column:span 2}
-.genre-mosaic-blur{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:linear-gradient(180deg,rgba(7,8,12,.08),rgba(7,8,12,.30));
-  -webkit-backdrop-filter:blur(2.1px);
-  backdrop-filter:blur(2.1px);
-  pointer-events:none;
-}
 .genre-mini-tile{
   width:100%;
   height:100%;
@@ -389,6 +380,23 @@ button{font:inherit;color:inherit}
   paint-order:stroke fill;
   text-shadow:0 1px 1px rgba(255,247,210,.75),0 0 7px rgba(255,205,82,.72),0 3px 12px rgba(0,0,0,.9);
   overflow-wrap:anywhere;text-wrap:balance;
+}
+
+.genre-name{
+  display:block;
+  width:100%;
+  padding:13px 12px 15px;
+  color:var(--gold-light);
+  background:linear-gradient(180deg,rgba(19,22,33,.98),rgba(13,15,22,1));
+  border-top:1px solid rgba(229,190,107,.16);
+  font-family:Cinzel,Georgia,serif;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.08em;
+  text-align:center;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
 }
 
 .genre-copy-btn{
@@ -947,6 +955,7 @@ body:not(.show-copy-links) .genre-select-check{
   .thumb{aspect-ratio:4/3;min-height:132px}
   .genre-mosaic{grid-template-columns:repeat(var(--mosaic-cols,2),minmax(0,1fr));gap:3px;padding:5px}
   .genre-frame-title{font-size:clamp(16px,4.4vw,22px)}
+  .genre-name{font-size:12px;padding:11px 9px 13px}
   .gallery-grid{padding:12px;gap:10px}
   .gallery-col{gap:10px}
   .lightbox{padding:54px}
@@ -960,7 +969,6 @@ body:not(.show-copy-links) .genre-select-check{
   .stat-loader-spinner{animation:none}
 }
 html.low-performance{scroll-behavior:auto}
-html.low-performance .genre-mosaic-blur{-webkit-backdrop-filter:blur(1.35px)!important;backdrop-filter:blur(1.35px)!important}
 html.low-performance .skeleton-shimmer::after,
 html.low-performance .art-fetch-placeholder{animation:none!important}
 html.low-performance .genre,
@@ -996,7 +1004,7 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
         </span>
       </div>
       <h1 class="hero-title">ART VAULT</h1>
-      <p class="hero-lead">Bespoke visual worlds crafted with precision — from signature brand identities and 3D environments to expressive character art and stream visuals.</p>
+      <p class="hero-lead">Distinctive visual worlds, crafted with precision — from signature brand identities and immersive 3D environments to expressive character art and standout stream visuals.</p>
       <div class="hero-cta-group">
         <button type="button" class="btn-gold" id="exploreGenreBtn">
           <span>Explore Genres</span>
@@ -1315,6 +1323,11 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
 </script>
 
 <script type="module">
+// Keep Explore Genres responsive even while Firebase and the genre skeleton are loading.
+document.getElementById('exploreGenreBtn')?.addEventListener('click', () => {
+  document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 (async () => {
   'use strict';
 
@@ -1554,10 +1567,24 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
   if (!demoMode && fb) {
     const { db, ref, get, onValue } = fb;
     genresRef = ref(db, 'genres');
-    let initialSnapshot;
+    let initialGenresRaw;
     try {
-      initialSnapshot = await get(genresRef);
-      setSkeletonLoadPercent(74, 'Parsing');
+      // Use the same public Firebase REST read as the gallery's public artwork
+      // requests so the browser can expose real transfer progress (when the
+      // response includes a measurable Content-Length).
+      const genresUrl = `${getPublicDatabaseBase()}/genres.json`;
+      initialGenresRaw = await firebaseGetJsonWithProgress(genresUrl, (loaded, total, computable) => {
+        if (computable && total > 0) {
+          // Reserve the first 8% for connection setup and the final 6% for render.
+          setSkeletonLoadPercent(8 + (loaded / total) * 86, 'Loading');
+        } else if (loaded > 0) {
+          // Without Content-Length, report a clearly marked estimate based on
+          // bytes received; never pretend this is an exact transfer percentage.
+          const estimatedPct = Math.min(93, 8 + (Math.log2(loaded + 1) * 5.2));
+          setSkeletonLoadPercent(estimatedPct, 'Receiving');
+        }
+      });
+      setSkeletonLoadPercent(96, 'Finalizing');
     } catch (error) {
       clearInterval(rampTimer);
       console.error('Firebase read failed:', error);
@@ -1565,7 +1592,7 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
       throw error;
     }
 
-    legacyGenresRaw = initialSnapshot.val() || {};
+    legacyGenresRaw = initialGenresRaw || {};
     genres = parseFirebaseGenres(legacyGenresRaw);
     // Keep startup lightweight: genre previews use native lazy-loading and
     // must never block the first render or the user's scroll interaction.
@@ -2147,7 +2174,7 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
       const thumbVisual = previewWorks.length
         ? `<span class="genre-mosaic" style="--mosaic-cols:${mosaicCols};--mosaic-rows:${mosaicRows}" aria-hidden="true">${
             previewWorks.map((src, tileIndex) => `<span class="genre-mini-tile${needsWideLastTile && tileIndex === previewWorks.length - 1 ? ' mosaic-wide' : ''}"><img src="${src}" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>`).join('')
-          }</span><span class="genre-mosaic-blur" aria-hidden="true"></span>`
+          }</span>`
         : `<span class="genre-empty-cover" aria-hidden="true"><span class="genre-art-orbit"></span><span class="genre-art-caption">ART VAULT · COLLECTION</span></span>`;
       card.innerHTML = `
         <span class="thumb">
@@ -2156,13 +2183,13 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
             <span class="genre-select-box" aria-hidden="true">${isSelected ? '✓' : ''}</span>
             <span>Select</span>
           </button>
-          <span class="genre-frame-overlay"><span class="genre-frame-title">${esc(g.name)}</span></span>
           ${previewCount ? `<span class="genre-preview-count">${previewCount} ${previewCount === 1 ? 'ARTWORK' : 'ARTWORKS'}</span>` : ''}
           <button type="button" class="genre-copy-btn" data-action="copy-genre-link" title="Copy direct link to ${esc(g.name)}" aria-label="Copy link to ${esc(g.name)}">
             <span aria-hidden="true">🔗</span>
             <span class="copy-label">Copy Link</span>
           </button>
-        </span>`;
+        </span>
+        <span class="genre-name">${esc(g.name)}</span>`;
       if (isAdmin) {
         const actions = document.createElement('span');
         actions.className = 'admin-actions';
@@ -2917,8 +2944,6 @@ html.low-performance .art-tile:hover{transform:none!important;box-shadow:none!im
     const tile = e.target.closest('.art-tile');
     if (tile && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('[data-action]')) { e.preventDefault(); openLightbox(Number(tile.dataset.artIdx)); }
   });
-
-  $('#exploreGenreBtn')?.addEventListener('click', () => { $('#collections')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   galleryGrid?.addEventListener('click', async e => {
     if (suppressNextClick) { suppressNextClick = false; return; }
