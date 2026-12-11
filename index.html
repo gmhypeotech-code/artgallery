@@ -1,1644 +1,1046 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Target Management System</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%236366f1%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%238b5cf6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2229%22 cy=%2235%22 r=%2217%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22/%3E%3Ccircle cx=%2229%22 cy=%2235%22 r=%229%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22/%3E%3Cpath d=%22M29 35 49 15m-10 0h10v10%22 fill=%22none%22 stroke=%22white%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-/* ==========================================================================
-   ARCHITECTURAL LUXURY DESIGN TOKENS (ALABASTER & OBSIDIAN GLASS)
-   ========================================================================== */
-:root {
-  --bg: #f3f5f9;
-  --bg-aurora-1: rgba(99, 102, 241, 0.11);
-  --bg-aurora-2: rgba(16, 185, 129, 0.08);
-  --bg-aurora-3: rgba(168, 85, 247, 0.07);
-  --dot-color: rgba(15, 23, 42, 0.065);
-
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: #ffffff;
-  --surface-elevated: rgba(255, 255, 255, 0.94);
-  --surface-subtle: rgba(241, 245, 249, 0.85);
-  --surface-hover: rgba(238, 242, 255, 0.75);
-
-  --text: #090d16;
-  --text-secondary: #334155;
-  --muted: #64748b;
-
-  --border: rgba(15, 23, 42, 0.085);
-  --border-strong: rgba(15, 23, 42, 0.14);
-  --rim-light: rgba(255, 255, 255, 0.85);
-
-  --accent: #4f46e5;
-  --accent-2: #7c3aed;
-  --accent-bright: #6366f1;
-  --accent-soft: rgba(79, 70, 229, 0.09);
-  --accent-glow: rgba(79, 70, 229, 0.28);
-
-  --green: #059669;
-  --green-bright: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.11);
-  --green-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 253, 245, 0.94) 100%);
-  --green-border: rgba(16, 185, 129, 0.45);
-  --green-glow: rgba(16, 185, 129, 0.18);
-
-  --red: #e11d48;
-  --red-bright: #f43f5e;
-  --red-soft: rgba(244, 63, 94, 0.10);
-  --red-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 241, 242, 0.94) 100%);
-  --red-border: rgba(244, 63, 94, 0.45);
-  --red-glow: rgba(244, 63, 94, 0.18);
-
-  --blue: #2563eb;
-  --blue-soft: rgba(37, 99, 235, 0.10);
-
-  --input-bg: rgba(255, 255, 255, 0.9);
-  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 28px 60px -15px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.04);
-
-  --spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --smooth: cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-[data-theme="dark"] {
-  --bg: #05070d;
-  --bg-aurora-1: rgba(99, 102, 241, 0.18);
-  --bg-aurora-2: rgba(16, 185, 129, 0.11);
-  --bg-aurora-3: rgba(139, 92, 246, 0.13);
-  --dot-color: rgba(255, 255, 255, 0.055);
-
-  --surface: rgba(14, 19, 32, 0.74);
-  --surface-solid: #0d121f;
-  --surface-elevated: rgba(19, 26, 44, 0.88);
-  --surface-subtle: rgba(22, 30, 50, 0.78);
-  --surface-hover: rgba(99, 102, 241, 0.12);
-
-  --text: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --muted: #8b9bb4;
-
-  --border: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --rim-light: rgba(255, 255, 255, 0.09);
-
-  --accent: #818cf8;
-  --accent-2: #a78bfa;
-  --accent-bright: #6366f1;
-  --accent-soft: rgba(129, 140, 248, 0.14);
-  --accent-glow: rgba(99, 102, 241, 0.36);
-
-  --green: #34d399;
-  --green-bright: #10b981;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --green-surface: linear-gradient(155deg, rgba(14, 21, 35, 0.9) 0%, rgba(6, 44, 34, 0.75) 100%);
-  --green-border: rgba(52, 211, 153, 0.42);
-  --green-glow: rgba(16, 185, 129, 0.22);
-
-  --red: #fb7185;
-  --red-bright: #f43f5e;
-  --red-soft: rgba(251, 113, 133, 0.14);
-  --red-surface: linear-gradient(155deg, rgba(17, 19, 34, 0.9) 0%, rgba(56, 15, 28, 0.75) 100%);
-  --red-border: rgba(251, 113, 133, 0.42);
-  --red-glow: rgba(244, 63, 94, 0.22);
-
-  --blue: #60a5fa;
-  --blue-soft: rgba(96, 165, 250, 0.14);
-
-  --input-bg: rgba(9, 13, 24, 0.85);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 38px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--rim-light);
-  --shadow-lg: 0 32px 72px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 var(--rim-light);
-}
-
-/* ==========================================================================
-   GLOBAL RESET & AMBIENT ATMOSPHERE
-   ========================================================================== */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 75% 55% at 12% -8%, var(--bg-aurora-1), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 92% 8%, var(--bg-aurora-3), transparent 55%),
-    radial-gradient(ellipse 70% 55% at 75% 105%, var(--bg-aurora-2), transparent 60%);
-  background-attachment: fixed;
-  color: var(--text);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.5;
-  overflow-x: hidden;
-  transition: background-color 0.35s var(--smooth), color 0.35s var(--smooth);
-}
-
-/* Architectural micro-dot matrix overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 40%, #000 40%, transparent 100%);
-}
-
-button, input, textarea, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: 0;
-  user-select: none;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-h1, h2, h3, p {
-  margin-top: 0;
-}
-
-/* Luxury Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 155, 180, 0.32);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 155, 180, 0.55);
-}
-
-/* ==========================================================================
-   EXECUTIVE LOGIN PORTAL (FLOATING AURORA GLASS VAULT)
-   ========================================================================== */
-.login-wrap {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
-
-.login {
-  position: relative;
-  width: min(448px, 100%);
-  background: var(--surface-elevated);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid var(--border-strong);
-  border-radius: 28px;
-  padding: 40px 36px 34px;
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
-  animation: vaultReveal 0.65s var(--spring) both;
-}
-
-.login::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 36px;
-  right: 36px;
-  height: 2px;
-  border-radius: 0 0 99px 99px;
-  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
-  opacity: 0.85;
-}
-
-@keyframes vaultReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font: 700 17.5px/1.2 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.brand small {
-  font-family: 'JetBrains Mono', monospace !important;
-  font-size: 9.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase;
-  margin-top: 3px;
-  color: var(--accent) !important;
-}
-
-.logo {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-}
-
-.login h1 {
-  font: 700 28px/1.15 'Space Grotesk', sans-serif;
-  letter-spacing: -0.03em;
-  margin: 30px 0 6px;
-}
-
-.login > p.muted {
-  font-size: 14px;
-  margin-bottom: 24px;
-}
-
-/* ==========================================================================
-   PRECISION INPUTS & TACTILE BUTTONS
-   ========================================================================== */
-.field {
-  display: grid;
-  gap: 8px;
-  margin: 16px 0;
-}
-
-.field label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-input, textarea, select {
-  width: 100%;
-  border: 1px solid var(--border-strong);
-  background: var(--input-bg);
-  color: var(--text);
-  border-radius: 14px;
-  padding: 12px 15px;
-  font-size: 14px;
-  font-weight: 500;
-  outline: none;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.22s var(--smooth), box-shadow 0.22s var(--smooth), background-color 0.22s;
-}
-
-input:hover, textarea:hover, select:hover {
-  border-color: var(--accent);
-}
-
-input:focus, textarea:focus, select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-sm);
-}
-
-textarea {
-  min-height: 96px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 17px;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 13.5px;
-  letter-spacing: -0.01em;
-  background: var(--surface-elevated);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
-  transition: transform 0.22s var(--spring), background-color 0.2s, border-color 0.2s, box-shadow 0.22s, color 0.2s;
-}
-
-.btn:hover:not(:disabled) {
-  background: var(--surface-hover);
-  border-color: var(--accent);
-  transform: translateY(-1.5px);
-  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.14);
-}
-
-.btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.975);
-}
-
-.btn.primary {
-  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 55%, var(--accent-2) 100%);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 22px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-}
-
-.btn.primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 14px 28px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.btn.danger {
-  background: var(--red-soft);
-  color: var(--red);
-  border-color: var(--red-border);
-  box-shadow: none;
-}
-
-.btn.danger:hover:not(:disabled) {
-  background: var(--red-bright);
-  color: #ffffff;
-  border-color: var(--red-bright);
-  box-shadow: 0 8px 20px -6px var(--red-glow);
-}
-
-.btn.small {
-  padding: 7px 13px;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 10px;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.login .btn {
-  width: 100%;
-  padding: 13.5px 20px;
-  margin-top: 12px;
-  font-size: 14.5px;
-  font-weight: 700;
-  border-radius: 14px;
-}
-
-/* ==========================================================================
-   FLOATING GLASSMORPHIC WORKSPACE SHELL & NAVIGATION RAIL
-   ========================================================================== */
-.app {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 276px minmax(0, 1fr);
-  gap: 22px;
-  padding: 18px;
-  min-height: 100vh;
-  max-width: 1640px;
-  margin: 0 auto;
-}
-
-.sidebar {
-  background: var(--surface);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid var(--border);
-  border-radius: 26px;
-  padding: 24px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  position: sticky;
-  top: 18px;
-  height: calc(100vh - 36px);
-  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
-  z-index: 20;
-}
-
-.sidebar .brand {
-  padding: 4px 10px 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.navlabel {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  font-weight: 600;
-  padding: 0 14px 10px;
-}
-
-.navbtn {
-  position: relative;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  color: var(--muted);
-  padding: 11.5px 14px;
-  margin-bottom: 4px;
-  border-radius: 14px;
-  font-weight: 600;
-  font-size: 14px;
-  transition: all 0.22s var(--spring);
-}
-
-.navbtn svg {
-  flex-shrink: 0;
-  opacity: 0.72;
-  transition: transform 0.22s var(--spring), opacity 0.2s, color 0.2s;
-}
-
-.navbtn:hover {
-  background: var(--surface-subtle);
-  color: var(--text);
-  transform: translateX(3px);
-}
-
-.navbtn:hover svg {
-  opacity: 1;
-}
-
-.navbtn.active {
-  background: linear-gradient(135deg, var(--accent-soft) 0%, rgba(139, 92, 246, 0.08) 100%);
-  color: var(--accent);
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.25), var(--shadow-sm);
-}
-
-.navbtn.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 24%;
-  bottom: 24%;
-  width: 3.5px;
-  border-radius: 0 99px 99px 0;
-  background: linear-gradient(180deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 10px var(--accent-glow);
-}
-
-.navbtn.active svg {
-  opacity: 1;
-  color: var(--accent);
-  transform: scale(1.06);
-}
-
-.sidebottom {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
-/* ==========================================================================
-   EXECUTIVE COMMAND TOPBAR & SWISS-CHRONOMETER PKT CLOCK
-   ========================================================================== */
-.main {
-  min-width: 0;
-  padding: 4px 6px 44px;
-  display: flex;
-  flex-direction: column;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding: 16px 22px;
-  background: var(--surface);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
-}
-
-.topbar h1 {
-  font: 700 24px/1.15 'Space Grotesk', sans-serif;
-  letter-spacing: -0.03em;
-  margin: 0 0 3px;
-}
-
-.top-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-#topTheme {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 14px;
-  font-size: 17px;
-}
-
-/* Swiss-Chronometer Telemetry Clock */
-.clock {
-  position: relative;
-  min-width: 198px;
-  padding: 10px 18px 10px 36px;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  background: var(--surface-elevated);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
-  text-align: right;
-  line-height: 1.15;
-}
-
-.clock::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green-bright);
-  box-shadow: 0 0 0 4px var(--green-soft), 0 0 12px var(--green-bright);
-  animation: beaconPulse 2.2s infinite ease-in-out;
-}
-
-@keyframes beaconPulse {
-  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-  50% { opacity: 0.45; transform: translateY(-50%) scale(0.82); }
-}
-
-.clock b {
-  display: block;
-  font: 700 21px/1.1 'JetBrains Mono', monospace;
-  color: var(--text);
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.clock span {
-  display: block;
-  margin-top: 3px;
-  font: 600 10.5px/1 'JetBrains Mono', monospace;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
-   SCULPTED BENTO KPI CARDS
-   ========================================================================== */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.stat {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 22px 24px;
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
-  transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
-}
-
-.stat::before {
-  content: "";
-  position: absolute;
-  top: -35px;
-  right: -35px;
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-  pointer-events: none;
-  transition: transform 0.35s var(--spring);
-}
-
-.stat:nth-child(2)::before {
-  background: radial-gradient(circle, var(--blue-soft) 0%, transparent 70%);
-}
-
-.stat:nth-child(3)::before {
-  background: radial-gradient(circle, var(--green-soft) 0%, transparent 70%);
-}
-
-.stat:nth-child(4)::before {
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
-}
-
-.stat::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 24px;
-  right: 24px;
-  height: 2.5px;
-  border-radius: 99px 99px 0 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.35;
-  transition: opacity 0.28s var(--smooth);
-}
-
-.stat:nth-child(2)::after {
-  background: linear-gradient(90deg, var(--blue), #38bdf8);
-}
-
-.stat:nth-child(3)::after {
-  background: linear-gradient(90deg, var(--green), #34d399);
-}
-
-.stat:nth-child(4)::after {
-  background: linear-gradient(90deg, #8b5cf6, #ec4899);
-}
-
-.stat:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
-  border-color: var(--border-strong);
-}
-
-.stat:hover::before {
-  transform: scale(1.25);
-}
-
-.stat:hover::after {
-  opacity: 1;
-}
-
-.stat .k {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.stat .v {
-  font: 700 32px/1.1 'Space Grotesk', sans-serif;
-  letter-spacing: -0.035em;
-  margin-top: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
-/* ==========================================================================
-   GLASS WORKSPACE PANELS & SLEEK PILL MONTH NAVIGATOR
-   ========================================================================== */
-.panel {
-  background: var(--surface);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid var(--border);
-  border-radius: 26px;
-  padding: 26px;
-  margin-bottom: 22px;
-  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
-}
-
-.panelhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
-}
-
-.panelhead h2 {
-  font: 700 19px/1.2 'Space Grotesk', sans-serif;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.toolbar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.toolbar input, .toolbar select {
-  width: auto;
-  min-width: 185px;
-  padding: 9px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 14px;
-}
-
-/* Pill Month Switcher */
-.month-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
-}
-
-.month-nav .month-arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font: 700 18px/1 'Space Grotesk', sans-serif;
-  display: grid;
-  place-items: center;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s var(--spring);
-}
-
-.month-nav .month-arrow:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-  transform: scale(1.06);
-  box-shadow: 0 4px 14px var(--accent-glow);
-}
-
-.month-nav .month-arrow:active {
-  transform: scale(0.94);
-}
-
-.month-nav .month-label {
-  min-width: 146px;
-  padding: 0 10px;
-  text-align: center;
-  font: 700 13px/1 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   LUXURY EXECUTIVE TARGET CARDS (FULL-CARD LUMINOUS STATUS & SHIMMER)
-   ========================================================================== */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
-  gap: 20px;
-}
-
-.target-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 22px;
-  padding: 24px;
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-light);
-  display: grid;
-  grid-template-columns: minmax(250px, 1fr) minmax(240px, 290px);
-  gap: 22px;
-  align-items: stretch;
-  min-height: 232px;
-  transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.28s;
-}
-
-/* Top ambient status bar on every card */
-.target-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.7;
-  transition: opacity 0.25s;
-}
-
-.target-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md), inset 0 1px 0 var(--rim-light);
-  border-color: var(--accent);
-}
-
-/* COMPLETED STATE: Luminous Emerald Surface + Border + Glow */
-.target-card.complete {
-  background: var(--green-surface);
-  border-color: var(--green-border);
-  box-shadow: var(--shadow-sm), 0 10px 30px -10px var(--green-glow), inset 0 1px 0 var(--rim-light);
-}
-
-.target-card.complete::before {
-  background: linear-gradient(90deg, #059669, var(--green-bright), #34d399);
-  opacity: 1;
-}
-
-.target-card.complete:hover {
-  border-color: var(--green-bright);
-  box-shadow: var(--shadow-md), 0 16px 38px -10px var(--green-glow);
-}
-
-/* OVERDUE STATE: Luminous Crimson Surface + Border + Glow */
-.target-card.overdue {
-  background: var(--red-surface);
-  border-color: var(--red-border);
-  box-shadow: var(--shadow-sm), 0 10px 30px -10px var(--red-glow), inset 0 1px 0 var(--rim-light);
-}
-
-.target-card.overdue::before {
-  background: linear-gradient(90deg, #be123c, var(--red-bright), #fb7185);
-  opacity: 1;
-}
-
-.target-card.overdue:hover {
-  border-color: var(--red-bright);
-  box-shadow: var(--shadow-md), 0 16px 38px -10px var(--red-glow);
-}
-
-.target-main {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.target-card .name {
-  font: 700 17px/1.25 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-/* Luminous Status Pills */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 4.5px 10.5px;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-.tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 8px currentColor;
-}
-
-.tag.green {
-  color: var(--green);
-  background: var(--green-soft);
-  border-color: var(--green-border);
-}
-
-.tag.red {
-  color: var(--red);
-  background: var(--red-soft);
-  border-color: var(--red-border);
-}
-
-.tag.blue {
-  color: var(--blue);
-  background: var(--blue-soft);
-  border-color: rgba(59, 130, 246, 0.3);
-}
-
-/* Metric Readout & Liquid Shimmer Progress Bar */
-.target-numbers {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  margin: 18px 0 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.target-numbers strong {
-  font: 700 30px/1 'Space Grotesk', sans-serif;
-  letter-spacing: -0.035em;
-  color: var(--text);
-}
-
-.target-numbers span {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.progress {
-  height: 10px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-  padding: 1px;
-}
-
-.progress > i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
-  border-radius: 999px;
-  position: relative;
-  overflow: hidden;
-  transition: width 0.7s var(--spring);
-}
-
-.progress > i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
-  animation: liquidShimmer 2.4s infinite linear;
-}
-
-@keyframes liquidShimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.complete .progress > i {
-  background: linear-gradient(90deg, #059669 0%, var(--green-bright) 100%);
-}
-
-.overdue .progress > i {
-  background: linear-gradient(90deg, #be123c 0%, var(--red-bright) 100%);
-}
-
-.cardmeta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.cardmeta b {
-  font: 700 12px 'JetBrains Mono', monospace;
-  color: var(--text);
-}
-
-/* Previous Month Surplus Banner */
-.excess {
-  margin-top: 14px;
-  padding: 10px 13px;
-  border-radius: 13px;
-  background: var(--green-soft);
-  border: 1px solid var(--green-border);
-  color: var(--green);
-  font-size: 11.5px;
-  line-height: 1.45;
-  font-weight: 700;
-}
-
-.excess span {
-  display: inline-block;
-  margin-top: 2px;
-  opacity: 0.92;
-}
-
-.cardactions {
-  display: flex;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 16px;
-  flex-wrap: wrap;
-}
-
-/* Right Column: Description Compartment */
-.target-description {
-  border-left: 1px solid var(--border);
-  padding: 2px 4px 2px 20px;
-  min-width: 0;
-  max-height: 232px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-
-.description-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.target-description h4 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: var(--muted);
-  margin: 0;
-}
-
-.description-edit {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--accent);
-  border-color: rgba(129, 140, 248, 0.35);
-  background: var(--accent-soft);
-}
-
-.description-edit:hover:not(:disabled) {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
-.description-edit span {
-  font-size: 13px;
-  line-height: 1;
-}
-
-.target-description p {
-  font-size: 12.5px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.target-description.emptydesc p {
-  color: var(--muted);
-  font-style: italic;
-}
-
-/* ==========================================================================
-   ARCHITECTURAL DATA TABLE (TEAM LEADS)
-   ========================================================================== */
-.tablewrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface-elevated);
-  box-shadow: var(--shadow-sm);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-th, td {
-  text-align: left;
-  padding: 15px 18px;
-  border-bottom: 1px solid var(--border);
-  font-size: 13.5px;
-}
-
-th {
-  background: var(--surface-subtle);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-
-tbody tr {
-  transition: background-color 0.18s var(--smooth);
-}
-
-tbody tr:hover {
-  background: var(--surface-hover);
-}
-
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-td b {
-  font-weight: 700;
-  color: var(--text);
-}
-
-.empty {
-  text-align: center;
-  padding: 48px 20px;
-  color: var(--muted);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   FROSTED GLASS MODALS & EXECUTIVE TOAST DIALOGS
-   ========================================================================== */
-.modalback {
-  position: fixed;
-  inset: 0;
-  background: rgba(4, 7, 15, 0.68);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  z-index: 50;
-  animation: backdropIn 0.22s var(--smooth);
-}
-
-@keyframes backdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal {
-  position: relative;
-  width: min(565px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 26px;
-  padding: 28px;
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
-  animation: modalSpring 0.32s var(--spring);
-}
-
-@keyframes modalSpring {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.modalhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-}
-
-.modalhead h2 {
-  font: 700 20px/1.2 'Space Grotesk', sans-serif;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.formgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px 16px;
-}
-
-.formgrid .full {
-  grid-column: 1 / -1;
-}
-
-.modalfoot {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
-/* Executive Notice Overlay */
-.toast {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(4, 7, 15, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  z-index: 100;
-}
-
-.toastbox {
-  width: min(415px, 100%);
-  background: var(--surface-elevated);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: 26px;
-  padding: 30px 28px;
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-light);
-  text-align: center;
-  animation: modalSpring 0.28s var(--spring);
-}
-
-.toasticon {
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
-  margin: 0 auto 16px;
-  display: grid;
-  place-items: center;
-  font: 700 24px/1 'Space Grotesk', sans-serif;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid rgba(129, 140, 248, 0.28);
-}
-
-.toastbox.error .toasticon {
-  background: var(--red-soft);
-  color: var(--red);
-  border-color: var(--red-border);
-}
-
-.toastbox.success .toasticon {
-  background: var(--green-soft);
-  color: var(--green);
-  border-color: var(--green-border);
-}
-
-.toasttitle {
-  font: 700 20px/1.2 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-
-.toastmessage {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.toastbox .btn {
-  min-width: 132px;
-  margin-top: 22px;
-}
-
-.hint {
-  font-size: 11.5px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.mobilemenu {
-  display: none;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 14px;
-  font-size: 18px;
-}
-
-/* ==========================================================================
-   RESPONSIVE ADAPTATION (DESKTOP, TABLET, MOBILE)
-   ========================================================================== */
-@media (max-width: 1024px) {
-  .app {
-    grid-template-columns: 1fr;
-    padding: 14px;
-    gap: 0;
-  }
-  .sidebar {
-    position: fixed;
-    z-index: 40;
-    left: -300px;
-    top: 12px;
-    bottom: 12px;
-    height: auto;
-    width: 274px;
-    box-shadow: var(--shadow-lg);
-    transition: left 0.34s var(--spring);
-  }
-  .sidebar.open {
-    left: 12px;
-  }
-  .mobilemenu {
-    display: inline-flex;
-  }
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 740px) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .target-card {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 42%);
-    gap: 16px;
-    padding: 20px;
-  }
-  .target-description {
-    padding-left: 16px;
-    max-height: 210px;
-  }
-}
-
-@media (max-width: 580px) {
-  .app {
-    padding: 10px;
-  }
-  .target-card {
-    grid-template-columns: 1fr;
-  }
-  .target-description {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    padding: 14px 0 0;
-    max-height: 135px;
-  }
-  .topbar {
-    padding: 14px 16px;
-    border-radius: 18px;
-    margin-bottom: 16px;
-  }
-  .topbar h1 {
-    font-size: 20px;
-  }
-  .clock {
-    min-width: 0;
-    padding: 8px 12px 8px 28px;
-    border-radius: 13px;
-  }
-  .clock::before {
-    left: 11px;
-    width: 7px;
-    height: 7px;
-  }
-  .clock b {
-    font-size: 16.5px;
-  }
-  .clock span {
-    font-size: 9px;
-    letter-spacing: 0.06em;
-  }
-  .stats {
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .stat {
-    padding: 16px;
-    border-radius: 18px;
-  }
-  .stat .v {
-    font-size: 24px;
-  }
-  .panel {
-    padding: 18px 15px;
-    border-radius: 20px;
-  }
-  .formgrid {
-    grid-template-columns: 1fr;
-  }
-  .formgrid .full {
-    grid-column: auto;
-  }
-  .login {
-    padding: 30px 22px;
-    border-radius: 24px;
-  }
-}
-</style>
-<style>
-/* Hide number-field spinner controls in the Initial Monthly Target field only. */
-#fTarget::-webkit-inner-spin-button,
-#fTarget::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-#fTarget { -moz-appearance: textfield; appearance: textfield; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ART GALLERY | Luxury 3D Creative & Design Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#08080c',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+            cyanGlow: '#00F0FF',
+            violetGlow: '#9D4EDD',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #08080c;
+      --gold: #D4AF37;
+      --cyan: #00F0FF;
+      --violet: #9D4EDD;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f4f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .perspective-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(157, 78, 221, 0.1), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(0, 240, 255, 0.08), transparent 45%);
+    }
+
+    .grid-floor {
+      position: fixed;
+      bottom: -25%;
+      left: -50%;
+      width: 200%;
+      height: 75%;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+      background-size: 72px 72px;
+      transform: perspective(650px) rotateX(68deg);
+      transform-origin: center top;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, transparent 85%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, transparent 85%);
+      animation: gridMove 18s linear infinite;
+      contain: paint;
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 64px; }
+    }
+
+    .genre-stage {
+      perspective: 1200px;
+    }
+
+    .genre-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+      background: linear-gradient(145deg, rgba(20, 20, 30, 0.85), rgba(10, 10, 16, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      /* Avoid forcing every card into its own GPU layer. */
+
+    }
+
+    .genre-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.85),
+        0 0 30px -5px rgba(212, 175, 55, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    .genre-card:hover .card-glare {
+      opacity: 1;
+    }
+
+    .depth-layer-1 {
+      transform: translateZ(22px);
+    }
+
+    .depth-layer-2 {
+      transform: translateZ(42px);
+    }
+
+    .depth-layer-3 {
+      transform: translateZ(58px);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF3C4 0%, #D4AF37 45%, #AA7C11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .watermark-pattern {
+      background-image: repeating-linear-gradient(
+        -32deg,
+        rgba(255, 255, 255, 0.045) 0px,
+        rgba(255, 255, 255, 0.045) 1px,
+        transparent 1px,
+        transparent 44px
+      );
+    }
+
+    .privacy-blur {
+      filter: blur(24px) brightness(0.4);
+      transition: filter 0.2s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #D4AF37, #6b5310);
+      border-radius: 9999px;
+    }
+
+    /* Adaptive performance: preserve the premium look without expensive effects on constrained devices. */
+    .genre-card-reveal { content-visibility: auto; contain-intrinsic-size: 1px 280px; }
+    #particle-canvas { contain: strict; }
+    .genre-card, .genre-card * { backface-visibility: hidden; }
+    @media (hover: none), (pointer: coarse) {
+      .genre-card { transform: none !important; }
+      .card-glare { display: none; }
+    }
+    @media (max-width: 700px), (max-height: 650px) {
+      .genre-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .genre-card { background: linear-gradient(145deg, rgba(24,24,35,.96), rgba(10,10,16,.98)); }
+      .perspective-grid { background-image: radial-gradient(circle at 50% 0%, rgba(212,175,55,.10), transparent 58%); }
+      .grid-floor { opacity: .55; }
+      .genre-card:hover { box-shadow: 0 12px 26px -14px rgba(0,0,0,.8), 0 0 18px -8px rgba(212,175,55,.2); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .grid-floor { animation: none !important; }
+    }
+    @supports (content-visibility: auto) {
+      .genre-card-reveal { content-visibility: auto; contain-intrinsic-size: 1px 280px; }
+    }
+
+  </style>
 </head>
-<body>
-<div id="loginScreen" class="login-wrap">
- <div class="login">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">TEAM PERFORMANCE PORTAL</small></div></div>
-  <h1>Welcome back</h1><p class="muted">Sign in to manage monthly team targets.</p>
-  <form id="loginForm">
-   <div class="field"><label>LOGIN AS</label><select id="loginRole"><option value="admin">Administrator</option><option value="tl">Team Lead</option></select></div>
-   <div class="field"><label id="loginIdLabel">ADMIN EMAIL</label><input id="loginId" type="email" placeholder="admin@example.com" required></div>
-   <div class="field"><label>PASSWORD</label><input id="loginPass" type="password" placeholder="Enter password" required></div>
-   <button class="btn primary" id="loginBtn">Sign in securely</button>
-  </form>
-  <p class="hint" style="margin:20px 0 0;text-align:center">Pakistan Standard Time · PKT (UTC+05:00)</p>
- </div>
-</div>
-<div id="appScreen" class="app hidden">
- <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="20" cy="28" r="15" fill="none" stroke="white" stroke-width="3.5"/><circle cx="20" cy="28" r="7" fill="none" stroke="white" stroke-width="3.5"/><path d="M20 28 39 9m-10 0h10v10" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Target Management<small class="muted" style="display:block;font:500 11px 'Plus Jakarta Sans'">WORKSPACE</small></div></div>
-  <div>
-   <div class="navlabel">Workspace</div>
-   <button class="navbtn active" data-page="overview">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-    <span>Overview</span>
-   </button>
-   <button class="navbtn adminOnly" data-page="team">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>Team Leads</span>
-   </button>
-   <button class="navbtn" data-page="targets">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-    <span>Monthly Targets</span>
-   </button>
-  </div>
-  <div class="sidebottom">
-   <div class="navlabel">Account</div>
-   <button class="navbtn" id="themeBtn">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-    <span>Toggle appearance</span>
-   </button>
-   <button class="navbtn" id="signoutBtn">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-    <span>Sign out</span>
-   </button>
-  </div>
- </aside>
- <main class="main">
-  <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobilemenu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><div class="muted" style="font-size:13px" id="welcomeLine">Your monthly performance at a glance</div></div></div><div class="top-actions"><div class="clock"><b id="liveTime">--:--:--</b><span id="liveDate">--/--/----</span></div><button class="btn" id="topTheme" title="Toggle theme">◐</button></div></header>
-  <section id="overviewPage">
-   <div class="stats"><div class="stat"><div class="k">TEAM LEADS</div><div class="v" id="statTL">0</div></div><div class="stat"><div class="k">MONTHLY TARGET</div><div class="v" id="statTarget">0</div></div><div class="stat"><div class="k">TOTAL ACHIEVED</div><div class="v" id="statAchieved">0</div></div><div class="stat"><div class="k">COMPLETION RATE</div><div class="v" id="statRate">0%</div></div></div>
-   <div class="panel"><div class="panelhead"><h2 id="overviewMonth">This month's performance</h2><div class="toolbar month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="overviewMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="overviewMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="overviewMonthPick" aria-label="Next month">›</button><input type="month" id="overviewMonthPick" hidden></div></div><div id="overviewCards" class="cards"></div></div>
-  </section>
-  <section id="teamPage" class="hidden">
-   <div class="panel"><div class="panelhead"><h2>Team Leads</h2><button class="btn primary adminOnly" id="addTLBtn">＋ Add Team Lead</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Username</th><th>Target period</th><th>Description</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></div>
-  </section>
-  <section id="targetsPage" class="hidden">
-   <div class="panel"><div class="panelhead"><h2>Monthly targets</h2><div class="toolbar"><div class="month-nav"><button class="month-arrow" type="button" data-month-step="-1" data-month-picker="targetMonthPick" aria-label="Previous month">‹</button><span class="month-label" id="targetMonthLabel"></span><button class="month-arrow" type="button" data-month-step="1" data-month-picker="targetMonthPick" aria-label="Next month">›</button><input type="month" id="targetMonthPick" hidden></div><select id="targetTLFilter"><option value="">All Team Leads</option></select></div></div><div id="targetCards" class="cards"></div></div>
-  </section>
- </main>
-</div>
-<div id="modalHost"></div><div id="toastHost"></div>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {getDatabase,ref,set,update,remove,onValue,get,child} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+<body class="antialiased selection:bg-transparent">
 
-const firebaseConfig={apiKey:"AIzaSyAR0hv4NFLBCwXkHnOEgEjJ8ZPqhx1udKo",authDomain:"artgallery-427a4.firebaseapp.com",databaseURL:"https://artgallery-427a4-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"artgallery-427a4",storageBucket:"artgallery-427a4.firebasestorage.app",messagingSenderId:"1089466181792",appId:"1:1089466181792:web:ca2536dc0c8ffd28bf81c5",measurementId:"G-BEX5KL87DZ"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
-const accountApp=initializeApp(firebaseConfig,"TMSAccountProvisioner"),accountAuth=getAuth(accountApp);
-const ROOT="targetManagementSystem"; // Isolated branch: existing database tables are not overwritten.
-const usernameIndexKey=username=>btoa(String(username||"").trim().toLowerCase()).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
-const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US"),monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`,monthName=k=>{let [y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});},dateFmt=v=>{if(!v)return "—";let d=new Date(v+"T00:00:00");return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;},esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentUser=null,isAdmin=false,team={},targets={},activeMonth=monthKey(new Date()),unsubs=[],tlTargetUnsubs=[],theme=localStorage.getItem("tms-theme")||"light";
-document.documentElement.dataset.theme=theme;
-let noticeTimer=null;function toast(message){const msg=String(message||"Something went wrong."),isError=/error|failed|incorrect|denied|not found|not linked|not authorized|cannot|could not|please|enter |check |invalid|blocked|wait|network/i.test(msg),isSuccess=/updated|saved|added|deleted|completed|success/i.test(msg);const type=isError?"error":isSuccess?"success":"info",icon=isError?"!":isSuccess?"✓":"i",title=isError?"Something needs attention":isSuccess?"All done":"Notice";$("toastHost").innerHTML=`<div class="toast" role="alertdialog" aria-modal="true"><div class="toastbox ${type}"><div class="toasticon">${icon}</div><div class="toasttitle">${title}</div><div class="toastmessage">${esc(msg)}</div><button class="btn primary" id="noticeOk">Got it</button></div></div>`;$("noticeOk").onclick=()=>{$("toastHost").innerHTML="";if(noticeTimer)clearTimeout(noticeTimer)};$("toastHost").firstElementChild.onclick=e=>{if(e.target.classList.contains("toast"))$("noticeOk").click()};if(noticeTimer)clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$("toastHost").innerHTML=""},9000)}
-function tick(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));$("liveTime").textContent=d.toLocaleTimeString("en-GB",{hour12:false});$("liveDate").textContent=dateFmt(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)}tick();setInterval(tick,1000);
-function friendlyError(e,fallback="Something went wrong. Please try again."){const code=String(e?.code||"");if(code.includes("permission-denied")||code==="PERMISSION_DENIED")return "You do not have permission to complete this action. Please contact the administrator.";if(code.includes("network"))return "Connection problem. Check your internet and try again.";if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Login details are incorrect. Check your username/email and password.";if(code.includes("too-many-requests"))return "Too many attempts. Please wait a few minutes and try again.";if(code.includes("email-already-in-use"))return "This login is already in use. Please choose another username.";if(code.includes("weak-password"))return "Choose a stronger password (at least 6 characters).";return fallback}
-function listen(path,cb){const r=ref(db,path);const u=onValue(r,s=>cb(s.val()||{}),e=>toast(friendlyError(e,"Could not load the latest information. Please refresh and try again.")));unsubs.push(u);return u}
-function stopListeners(){unsubs.forEach(u=>u());unsubs=[];tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[]}
-function showApp(){ $("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");document.querySelectorAll(".adminOnly").forEach(el=>el.classList.toggle("hidden",!isAdmin));document.querySelector('[data-page="team"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="targets"]').classList.toggle("hidden",!isAdmin);document.querySelector('[data-page="overview"] span').textContent=isAdmin?"Overview":"Monthly Target"; }
-function showLogin(){stopListeners();$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
-function previousMonth(m){let d=new Date(m+"-01T00:00:00");d.setMonth(d.getMonth()-1);return monthKey(d)}
-function loadTLMonths(){if(isAdmin||!currentUser?.tlId)return;tlTargetUnsubs.forEach(u=>u());tlTargetUnsubs=[];const id=currentUser.tlId;const selected=[$("overviewMonthPick").value||activeMonth,$("targetMonthPick").value||activeMonth];const months=[...new Set(selected.flatMap(m=>[m,previousMonth(m)]))];months.forEach(m=>{let u=onValue(ref(db,ROOT+"/targets/"+m+"/"+id),snap=>{targets[m]={[id]:snap.val()||{}};renderAll()},e=>toast(friendlyError(e,"Could not load your target details. Please refresh and try again.")));tlTargetUnsubs.push(u)})}
-function initData(){stopListeners();team={};targets={};if(isAdmin){listen(ROOT+"/team",v=>{team=v;renderAll()});listen(ROOT+"/targets",v=>{targets=v;renderAll()})}else{let id=currentUser.tlId;listen(ROOT+"/team/"+id,v=>{team=v?{[id]:v}:{};renderAll()});loadTLMonths()}}
-onAuthStateChanged(auth,async user=>{
- if(!user){currentUser=null;isAdmin=false;return}
- try{
-  if((user.email||"").toLowerCase()==="hypeotech@gmail.com"){
-   currentUser={uid:user.uid,email:user.email,role:"admin"};isAdmin=true;
-  }else{
-   let profile=null;
-   const profileSnap=await get(ref(db,ROOT+"/tlAuth/"+user.uid));
-   if(profileSnap.exists()) profile=profileSnap.val();
-   // Backward-compatible recovery for Team Leads whose tlAuth profile is missing.
-   if(!profile || !profile.tlId){
-    const teamSnap=await get(ref(db,ROOT+"/team"));
-    const all=teamSnap.val()||{};
-    const match=Object.entries(all).find(([id,t])=>t && (t.authUid===user.uid || (t.authEmail||"").toLowerCase()===(user.email||"").toLowerCase()));
-    if(match){profile={...(profile||{}),tlId:match[0],name:match[1].name||"Team Lead",username:match[1].username||""};}
-   }
-   if(!profile || !profile.tlId){
-    await signOut(auth);toast("This account is not linked to an active Team Lead. Ask the administrator to update this Team Lead login.");return;
-   }
-   currentUser={uid:user.uid,role:"tl",tlId:profile.tlId,name:profile.name||"Team Lead"};isAdmin=false;
-  }
-  showApp();initData();navigate("overview");
- }catch(e){toast(friendlyError(e,"Could not verify your account. Please sign in again or contact the administrator."));try{await signOut(auth)}catch(_){}}
-});
-$("loginRole").addEventListener("change",()=>{let tl=$("loginRole").value==="tl";$("loginIdLabel").textContent=tl?"TEAM LEAD USERNAME":"ADMIN EMAIL";$("loginId").type=tl?"text":"email";$("loginId").placeholder=tl?"Enter username":"admin@example.com"});
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const role=$("loginRole").value,id=$("loginId").value.trim(),pass=$("loginPass").value;
- $("loginBtn").disabled=true;$("loginBtn").textContent="Signing in…";
- try{
-  if(!id || !pass){toast("Please enter your login ID and password.");return}
-  if(role==="admin"){
-   // Normalize the login email before sending the sign-in request.
-   const adminEmail=id.toLowerCase();
-   await signInWithEmailAndPassword(auth,adminEmail,pass);
-  }else{
-   const key=id.toLowerCase();
-   if(!key || !pass){toast("Enter your Team Lead username and password.");return}
-   let account=null;
-   // New safe index supports usernames containing dots; old records remain supported.
-   const indexed=await get(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(key)));
-   if(indexed.exists()) account=indexed.val();
-   if(!account && /^[a-z0-9_-]{3,32}$/.test(key)){
-    const legacy=await get(ref(db,ROOT+"/usernameLookup/"+key));
-    if(legacy.exists()) account=legacy.val();
-   }
-   // Recover older/missing username lookup entries from the Team Lead records.
-   if(!account || !account.authEmail){
-    const teamSnap=await get(ref(db,ROOT+"/team"));
-    const all=teamSnap.val()||{};
-    const match=Object.entries(all).find(([tlId,t])=>t && String(t.username||"").trim().toLowerCase()===key);
-    if(match) account={...(account||{}),tlId:match[0],authEmail:match[1].authEmail||"",name:match[1].name||"Team Lead"};
-   }
-   if(!account || !account.authEmail){
-    toast("Team Lead username not found or its login is not linked. Ask admin to edit this Team Lead and set a password.");return;
-   }
-   await signInWithEmailAndPassword(auth,account.authEmail,pass);
-  }
- }catch(err){
-  const code=String(err?.code||"");
-  const raw=String(err?.message||"");
-  let message="Login request failed. Please try again.";
-  // Convert sign-in failures into clear, user-friendly messages.
-  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(code)){
-   message="Login details are incorrect. Check the exact email/username and password. If this is a Team Lead account, ask the admin to reset its password from Team Leads.";
-  }else if(code==="auth/too-many-requests")message="Too many attempts. Please wait a few minutes and try again.";
-  else if(code==="auth/network-request-failed")message="Network error. Check your internet connection and try again.";
-  else if(code==="auth/operation-not-allowed")message="Secure password sign-in is currently unavailable. Please contact the administrator.";
-  else if(code==="auth/invalid-api-key"||/API key not valid|API_KEY_INVALID/i.test(raw))message="The sign-in service could not be reached correctly. Please contact the administrator.";
-  else if(code==="PERMISSION_DENIED"||code==="database/permission-denied")message="You do not have permission to access this account. Please contact the administrator.";
-  else if(raw)message=raw;
-  console.error("Sign-in issue:",code,raw,err);
-  toast("Login failed: "+message);
- }finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely"}
-});
-function navigate(page){if(!isAdmin&&page!=="overview")page="overview";["overview","team","targets"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=page==="team"?"Team Leads":page==="targets"?"Monthly Targets":(isAdmin?"Overview":"Monthly Target");$("welcomeLine").textContent=isAdmin?"Administrator workspace":"Your monthly target and progress";$("sidebar").classList.remove("open")}
-document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-function toggleTheme(){theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("tms-theme",theme)}
-$("themeBtn").onclick=$("topTheme").onclick=toggleTheme;
-$("signoutBtn").onclick=async()=>{try{if(auth.currentUser)await signOut(auth)}finally{currentUser=null;isAdmin=false;showLogin()}};
-function carryFor(tlId,m){const previous=previousMonth(m),p=targets[previous]?.[tlId];if(!p)return 0;return Math.max(0,Number(p.achieved||0)-Number(p.target||0))}
-function getStatus(t,m){let now=new Date(),end=new Date((t.endDate||"9999-12-31")+"T23:59:59"),currentMonth=pakistanDateKey().slice(0,7);if(Number(t.achieved||0)>=Number(t.target||0)&&Number(t.target||0)>0)return "complete";if(m&&m<currentMonth)return "expired";if(now>end)return "expired";return "progress"}
-function pakistanDateKey(){const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Karachi"}));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function tlCanEditTarget(tlId,m){const tl=team[tlId]||{},t=targets[m]?.[tlId]||{},dueDate=t.endDate||tl.endDate||"";return !!dueDate&&pakistanDateKey()<=dueDate}
-function monthLabel(m){const [y,mo]=m.split("-").map(Number);return new Date(y,mo-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})}
-function syncMonthNav(){$("overviewMonthLabel").textContent=monthLabel($("overviewMonthPick").value||activeMonth);$("targetMonthLabel").textContent=monthLabel($("targetMonthPick").value||activeMonth)}
-function moveMonthPicker(id,step){const input=$(id);const d=new Date((input.value||activeMonth)+"-01T12:00:00");d.setMonth(d.getMonth()+Number(step));input.value=monthKey(d);if(!isAdmin)loadTLMonths();renderAll()}
-document.querySelectorAll("[data-month-step]").forEach(btn=>btn.addEventListener("click",()=>moveMonthPicker(btn.dataset.monthPicker,btn.dataset.monthStep)));
-function cardHTML(tlId,m){let tl=team[tlId];if(!tl)return "";let t=targets[m]?.[tlId]||{},carry=carryFor(tlId,m),previous=previousMonth(m),previousData=targets[previous]?.[tlId]||{},goal=Number(t.target||0),ach=Number(t.achieved||0),total=ach+carry,pct=goal>0?Math.round(total/goal*100):0,status=getStatus({...t,achieved:total},m);let cls=status==="complete"?"complete":status==="expired"?"overdue":"",tag=status==="complete"?'<span class="tag green">COMPLETED</span>':status==="expired"?'<span class="tag red">EXPIRED</span>':'<span class="tag blue">IN PROGRESS</span>',description=t.description||tl.description||"";return `<article class="target-card ${cls}"><div class="target-main"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="name">${esc(tl.name)}</div>${tag}</div><div class="muted" style="font-size:11px;margin-top:5px">${esc(monthName(m))}</div><div class="target-numbers"><strong>${fmt(total)}</strong><span>/ ${fmt(goal)} achieved</span></div><div class="progress"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div><div class="cardmeta"><b>${pct}%</b><span>${dateFmt(t.startDate||tl.startDate)} – ${dateFmt(t.endDate||tl.endDate)}</span></div>${carry?`<div class="excess"><b>＋ ${fmt(carry)} LAST MONTH SURPLUS</b><br><span style="font-weight:500">${esc(monthName(previous))}: ${fmt(Number(previousData.achieved||0))} achieved − ${fmt(Number(previousData.target||0))} target. Added to this month only.</span></div>`:""}<div class="cardactions">${isAdmin?`<button class="btn small" onclick="window.editTarget('${tlId}','${m}')">Edit target</button>`:`${tlCanEditTarget(tlId,m)?`<button class="btn small primary" onclick="window.updateAchieved('${tlId}','${m}')">Update achieved</button>`:""}`}${isAdmin?`<button class="btn small" onclick="window.editTL('${tlId}')">Edit TL</button>`:""}</div></div><aside class="target-description ${description?"":"emptydesc"}"><div class="description-head"><h4>Description</h4>${!isAdmin&&tlCanEditTarget(tlId,m)?`<button class="btn small description-edit" onclick="window.editDescription('${tlId}','${m}')" title="Edit description"><span aria-hidden="true">✎</span> Edit</button>`:""}</div><p>${description?esc(description):"No description added."}</p></aside></article>`}
-function renderAll(){if(!currentUser)return;let m=$("overviewMonthPick").value||activeMonth,tm=$("targetMonthPick").value||activeMonth;syncMonthNav();$("overviewMonth").textContent=monthName(m)+" performance";let visible=Object.keys(team).filter(id=>isAdmin||id===currentUser.tlId),list=visible.map(id=>targets[m]?.[id]||{}),sumT=list.reduce((a,t)=>a+Number(t.target||0),0),sumA=visible.reduce((a,id)=>a+Number(targets[m]?.[id]?.achieved||0)+carryFor(id,m),0);$("statTL").textContent=visible.length;$("statTarget").textContent=fmt(sumT);$("statAchieved").textContent=fmt(sumA);$("statRate").textContent=(sumT?Math.round(sumA/sumT*100):0)+"%";$("overviewCards").innerHTML=visible.length?visible.map(id=>cardHTML(id,m)).join(""):'<div class="empty">No Team Leads added yet.</div>';let filter=$("targetTLFilter").value;let ids=visible.filter(id=>!filter||id===filter);$("targetCards").innerHTML=ids.length?ids.map(id=>cardHTML(id,tm)).join(""):'<div class="empty">No monthly target records found.</div>';if(isAdmin){$("teamRows").innerHTML=Object.entries(team).map(([id,t])=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.username)}</td><td>${esc(t.period||"Monthly")}</td><td>${esc(t.description||"—")}</td><td><button class="btn small" onclick="window.editTL('${id}')">Edit</button> <button class="btn small danger" onclick="window.deleteTL('${id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No Team Leads yet.</td></tr>';$("targetTLFilter").innerHTML='<option value="">All Team Leads</option>'+Object.entries(team).map(([id,t])=>`<option value="${id}">${esc(t.name)}</option>`).join("");}}
-$("targetTLFilter").addEventListener("change",renderAll);
-$("overviewMonthPick").value=activeMonth;$("targetMonthPick").value=activeMonth;syncMonthNav();
-function modal(title,body,saveText,onSave){$("modalHost").innerHTML=`<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="btn small" id="closeModal">✕</button></div>${body}<div class="modalfoot"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveModal">${saveText}</button></div></div></div>`;$("closeModal").onclick=$("cancelModal").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeModal()};$("saveModal").onclick=onSave}
-function closeModal(){$("modalHost").innerHTML=""}
-function monthRange(m){let [y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate();return {start:`${m}-01`,end:`${m}-${String(last).padStart(2,"0")}`}}
-$("addTLBtn").onclick=()=>window.editTL("");
-window.editTL=id=>{let t=team[id]||{},editing=!!id;modal(editing?"Edit Team Lead":"Add Team Lead",`<div class="formgrid"><div class="field"><label>TEAM LEAD NAME</label><input id="fName" value="${esc(t.name||"")}" placeholder="Full name"></div><div class="field"><label>USERNAME (LOGIN)</label><input id="fUser" value="${esc(t.username||"")}" placeholder="e.g. ali"></div><div class="field"><label>MONTHLY TARGET START DATE</label><input id="fStart" type="date" value="${t.startDate||monthRange(activeMonth).start}"></div><div class="field"><label>MONTHLY TARGET END DATE</label><input id="fEnd" type="date" value="${t.endDate||monthRange(activeMonth).end}"></div><div class="field"><label>INITIAL MONTHLY TARGET</label><input id="fTarget" type="number" min="0" value="${targets[activeMonth]?.[id]?.target||0}"></div><div class="field"><label>${editing?"NEW PASSWORD (OPTIONAL)":"TEAM LEAD PASSWORD"}</label><input id="fPass" type="password" placeholder="${editing?"Set new password to reset":"Set password"}"></div><div class="field full"><label>DESCRIPTION</label><textarea id="fDesc" placeholder="Add notes or responsibilities…">${esc(t.description||"")}</textarea></div></div><p class="hint">Team Lead passwords are stored securely and are never saved in the team records. If you enter a new password while editing, a replacement secure login is created.</p>`,editing?"Save changes":"Create Team Lead",async()=>{let name=$("fName").value.trim(),username=$("fUser").value.trim().toLowerCase(),pass=$("fPass").value,startDate=$("fStart").value,endDate=$("fEnd").value;if(!name||!username||!startDate||!endDate||endDate<startDate){toast("Please complete required fields and check dates.");return}if(!/^[a-z0-9._-]{3,32}$/.test(username)){toast("Username must be 3–32 characters: letters, numbers, dot, underscore or hyphen.");return}let dup=Object.entries(team).some(([k,v])=>k!==id&&v.username===username);if(dup){toast("Username already exists.");return}let key=id||("tl_"+Date.now());if((!editing||!t.authUid)&&!pass){toast("Set a new password for this Team Lead before saving.");return}try{let oldUid=t.authUid||null,authEmail=t.authEmail||null,newUid=oldUid;if(pass){const syntheticEmail=`tl_${key}_${Date.now()}@tms-login.com`;const cred=await createUserWithEmailAndPassword(accountAuth,syntheticEmail,pass);newUid=cred.user.uid;authEmail=syntheticEmail;await signOut(accountAuth);await set(ref(db,ROOT+"/tlAuth/"+newUid),{tlId:key,name,username,createdAt:Date.now()});if(oldUid)await remove(ref(db,ROOT+"/tlAuth/"+oldUid));}else if(!editing){toast("Set a password for this Team Lead.");return}let data={...t,name,username,startDate,endDate,description:$("fDesc").value.trim(),period:"Monthly",authUid:newUid,authEmail,updatedAt:Date.now()};delete data.password;await set(ref(db,ROOT+"/team/"+key),data);await set(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(username)),{authEmail,tlId:key,name});if(/^[a-z0-9_-]{3,32}$/.test(username))await set(ref(db,ROOT+"/usernameLookup/"+username),{authEmail,tlId:key});if(editing&&t.username&&t.username!==username){await remove(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(t.username)));if(/^[a-z0-9_-]{3,32}$/.test(t.username))await remove(ref(db,ROOT+"/usernameLookup/"+t.username));}let tg=targets[activeMonth]?.[key]||{};await set(ref(db,ROOT+"/targets/"+activeMonth+"/"+key),{...tg,target:Number($("fTarget").value||tg.target||0),achieved:Number(tg.achieved||0),carryIn:carryFor(key,activeMonth),startDate,endDate,description:data.description,updatedAt:Date.now()});closeModal();toast(editing?"Team Lead updated":"Team Lead added");}catch(e){toast(friendlyError(e,"Could not save Team Lead. Please try again."))}})};
-window.deleteTL=id=>{let t=team[id];if(!t)return;modal("Delete Team Lead?",`<div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--red-border);background:var(--red-soft);border-radius:16px;margin-bottom:16px"><div style="width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:22px;font-weight:800">!</div><div><div style="font-weight:800;color:var(--text);font-size:15px">${esc(t.name||"Team Lead")}</div><div class="muted" style="font-size:12px">@${esc(t.username||"no username")}</div></div></div><p style="font-size:13px;line-height:1.7;color:var(--text-secondary)">You are about to permanently delete this Team Lead, their login link, and <b>all monthly target records</b>. This action cannot be undone.</p><p class="hint">Please confirm only if you are sure you want to remove this Team Lead.</p>`,"Delete permanently",async()=>{let btn=$("saveModal");btn.disabled=true;btn.textContent="Deleting…";try{await remove(ref(db,ROOT+"/team/"+id));if(t.authUid)await remove(ref(db,ROOT+"/tlAuth/"+t.authUid));if(t.username){await remove(ref(db,ROOT+"/usernameIndex/"+usernameIndexKey(t.username)));if(/^[a-z0-9_-]{3,32}$/.test(t.username))await remove(ref(db,ROOT+"/usernameLookup/"+t.username));}for(let m of Object.keys(targets))if(targets[m]?.[id])await remove(ref(db,ROOT+"/targets/"+m+"/"+id));closeModal();toast("Team Lead and records deleted. Their old Auth login is no longer authorized.")}catch(e){btn.disabled=false;btn.textContent="Delete permanently";toast(friendlyError(e,"Could not delete this Team Lead. Please try again."))}})};
-window.editTarget=(id,m)=>{let t=targets[m]?.[id]||{},tl=team[id]||{},c=Number(t.carryIn??carryFor(id,m));modal("Assign monthly target",`<p class="muted">${esc(tl.name)} · ${esc(monthName(m))}</p><div class="formgrid"><div class="field"><label>TARGET AMOUNT</label><input id="tGoal" type="number" min="0" value="${t.target||0}"></div><div class="field"><label>ACHIEVED AMOUNT</label><input id="tAch" type="number" min="0" value="${t.achieved||0}"></div><div class="field"><label>START DATE</label><input id="tStart" type="date" value="${t.startDate||tl.startDate||monthRange(m).start}"></div><div class="field"><label>END DATE</label><input id="tEnd" type="date" value="${t.endDate||tl.endDate||monthRange(m).end}"></div><div class="field full"><label>DESCRIPTION</label><textarea id="tDesc">${esc(t.description||tl.description||"")}</textarea></div></div><p class="hint">Previous month excess: ${fmt(c)}. It is added to this month's achieved total for progress display.</p>`,`Save target`,async()=>{let startDate=$("tStart").value,endDate=$("tEnd").value;if(!startDate||!endDate||endDate<startDate){toast("Check target dates.");return}try{await set(ref(db,ROOT+"/targets/"+m+"/"+id),{target:Number($("tGoal").value||0),achieved:Number($("tAch").value||0),carryIn:c,startDate,endDate,description:$("tDesc").value,updatedAt:Date.now()});closeModal();toast("Monthly target saved")}catch(e){toast(friendlyError(e,"Could not save the monthly target. Please try again."))}})};
-window.editDescription=(id,m)=>{if(isAdmin||!currentUser||currentUser.tlId!==id){toast("You can only edit your own description.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{},tl=team[id]||{},current=t.description??tl.description??"";modal("Edit target description",`<p class="muted">${esc(tl.name||"Team Lead")} · ${esc(monthName(m))}</p><div class="field"><label>DESCRIPTION</label><textarea id="newDescription" maxlength="3000" placeholder="Write your monthly target description…">${esc(current)}</textarea></div><p class="hint">Only your own monthly target description can be changed. Target amount and dates will remain unchanged.</p>`,`Save description`,async()=>{let description=$("newDescription").value.trim();try{await set(ref(db,ROOT+"/targets/"+m+"/"+id+"/description"),description);closeModal();toast("Description updated")}catch(e){toast("You do not have permission to update this description. Please contact the administrator.")}})};
-window.updateAchieved=(id,m)=>{if(isAdmin||!currentUser||currentUser.tlId!==id){toast("You can only update your own achieved amount.");return}if(!tlCanEditTarget(id,m)){toast("The selected target due date has passed. Editing is closed.");return}let t=targets[m]?.[id]||{};modal("Update achieved amount",`<p class="muted">${esc(team[id]?.name||"Team Lead")} · ${esc(monthName(m))}</p><div class="field"><label>ACHIEVED AMOUNT (YOUR WORK ONLY)</label><input id="newAch" type="number" min="0" step="1" value="${t.achieved||0}"></div>`,`Update`,async()=>{let value=Number($("newAch").value);if(!Number.isFinite(value)||value<0){toast("Enter a valid non-negative achieved amount.");return}try{await set(ref(db,ROOT+"/targets/"+m+"/"+id+"/achieved"),value);closeModal();toast("Achievement updated")}catch(e){toast("You do not have permission to update this amount. Please contact the administrator.")}})};
-</script>
-</body></html>
+  <div class="perspective-grid"></div>
+  <div class="grid-floor"></div>
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <div id="security-toast" class="fixed bottom-6 right-6 z-[100] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-[90vw] sm:w-auto">
+    <div class="flex items-center gap-3.5 px-5 py-4 rounded-2xl bg-[#12121a]/95 border border-amber-500/50 shadow-[0_15px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 text-amber-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286zm0 13.036h.008v.008H12v-.008z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Protected Artwork Vault</p>
+        <p class="text-xs text-zinc-300 mt-0.5 leading-relaxed">Downloading, copying, or extracting any asset is strictly prohibited.</p>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#08080c]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-[#D4AF37] via-[#9e7b18] to-[#2c2105] p-[1px] shadow-[0_0_25px_rgba(212,175,55,0.35)]">
+          <div class="w-full h-full rounded-2xl bg-[#0b0b11] flex items-center justify-center">
+            <svg class="w-6 h-6 text-[#D4AF37] transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+              <line x1="12" y1="22" x2="12" y2="15.5"></line>
+              <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold tracking-[0.18em] gold-gradient-text block leading-none">ART GALLERY</span>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-zinc-400 mt-1 block">Software &amp; Creative Studio</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-2.5 px-4 py-2 rounded-full bg-red-950/35 border border-red-500/30 text-red-200 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        <span>IP Protected Vault &bull; Asset Extraction Strictly Prohibited</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#genres-section" class="magnetic-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#b58e22] text-black font-semibold text-xs sm:text-sm tracking-wide shadow-[0_0_25px_rgba(212,175,55,0.35)] hover:shadow-[0_0_35px_rgba(212,175,55,0.6)] transition-all">
+          Explore 12 Genres
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="protected-viewport" class="relative z-10">
+    <section class="pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <div class="hero-reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-[#D4AF37]/30 mb-7 shadow-[0_0_30px_rgba(212,175,55,0.12)]">
+        <span class="text-[#D4AF37] text-xs">&#9670;</span>
+        <span class="text-xs sm:text-sm font-medium tracking-widest uppercase text-zinc-300">Official 3D Exhibition &amp; Design Archive</span>
+        <span class="text-[#D4AF37] text-xs">&#9670;</span>
+      </div>
+
+      <h1 class="hero-reveal font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] max-w-5xl mx-auto">
+        <span class="text-white">CURATED DIGITAL</span>
+        <span class="block gold-gradient-text mt-1">ART GALLERY VAULT</span>
+      </h1>
+
+      <p class="hero-reveal mt-6 text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Step inside our interactive 3D studio showcase spanning 12 specialized creative disciplines—from high-poly VTuber avatars and DND character genesis to frame-by-frame animation and bespoke visual assets.
+      </p>
+
+      <div class="hero-reveal mt-8 max-w-3xl mx-auto rounded-2xl bg-gradient-to-r from-red-950/40 via-[#18121e]/90 to-amber-950/40 border border-amber-500/35 p-4 sm:p-5 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-left sm:text-center">
+          <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-400/40 flex items-center justify-center shrink-0 text-red-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+            <strong class="text-amber-400 uppercase tracking-wider">Strict Copyright Notice:</strong> All artworks, 3D/2D rigs, sketches, and visual assets exhibited in this Art Gallery are exclusive studio property. <span class="text-red-300 font-semibold underline decoration-red-500/60">Copying, downloading, scraping, or unauthorized reuse is strictly prohibited.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-reveal mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 backdrop-blur-md">
+          <div class="font-syne text-2xl sm:text-3xl font-bold gold-gradient-text">12</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Creative Genres</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 backdrop-blur-md">
+          <div class="font-syne text-2xl sm:text-3xl font-bold text-white">72+</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Vault Exhibitions</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 backdrop-blur-md">
+          <div class="font-syne text-2xl sm:text-3xl font-bold text-cyan-400">4K / 3D</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Studio Precision</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 backdrop-blur-md">
+          <div class="font-syne text-2xl sm:text-3xl font-bold text-amber-400">100%</div>
+          <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">DRM Watermarked</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="genres-section" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Interactive 3D Divisions</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1.5">Select a Genre Collection</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-md">
+          Hover over any 3D card for spatial parallax depth, or click to launch the protected high-resolution collection vault.
+        </p>
+      </div>
+
+      <div id="genres-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#060609]/95 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <span class="font-display text-lg font-bold tracking-[0.2em] gold-gradient-text">ART GALLERY</span>
+          <p class="text-xs text-zinc-400 mt-1.5 max-w-md">
+            Proprietary Digital Art &amp; Software House Exhibition. Every visual piece is digitally fingerprinted and protected against unauthorized extraction.
+          </p>
+        </div>
+        <div class="px-5 py-3 rounded-2xl bg-white/[0.03] border border-amber-500/25 text-center md:text-right">
+          <p class="text-xs font-semibold text-amber-400 uppercase tracking-wider">&copy; 2026 Art Gallery Studio &bull; All Rights Reserved</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Unauthorized copying, downloading, or AI training scraping is strictly prohibited.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="genre-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-2xl opacity-0">
+    <div id="genre-modal-panel" class="relative w-full max-w-6xl max-h-[92vh] rounded-3xl bg-[#0d0d14]/95 border border-[#D4AF37]/35 shadow-[0_30px_90px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden scale-95">
+      <div class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-5 border-b border-white/[0.08] bg-gradient-to-r from-[#14141f] via-[#0f0f17] to-[#17131d]">
+        <div class="flex items-center gap-4">
+          <div id="modal-genre-icon" class="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span id="modal-genre-tag" class="text-[11px] uppercase tracking-[0.22em] text-[#D4AF37] font-semibold">DIVISION 01</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/15 border border-red-500/35 text-red-300 uppercase tracking-wider">Protected Gallery</span>
+            </div>
+            <h3 id="modal-genre-title" class="font-display text-xl sm:text-3xl font-bold text-white mt-0.5">Character Genesis</h3>
+          </div>
+        </div>
+
+        <button id="close-genre-modal" class="p-3 rounded-xl bg-white/[0.05] hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-zinc-300 hover:text-white transition-all cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-5 sm:px-8 py-2.5 bg-amber-500/10 border-b border-amber-500/20 flex items-center justify-between gap-3 text-[11px] sm:text-xs text-amber-200">
+        <span>&#128274; View-Only Exhibition Mode: Right-click, drag, and asset downloads are disabled to protect studio IP.</span>
+        <span id="modal-item-count" class="font-semibold text-[#D4AF37] shrink-0">6 Exclusive Works</span>
+      </div>
+
+      <div id="modal-gallery-grid" class="p-5 sm:p-8 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </div>
+
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-2xl opacity-0">
+    <div class="relative w-full max-w-5xl rounded-3xl bg-[#0c0c12] border border-[#D4AF37]/40 overflow-hidden shadow-[0_0_80px_rgba(212,175,55,0.2)]">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div>
+          <span id="lightbox-category" class="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Genre</span>
+          <h4 id="lightbox-title" class="font-display text-lg sm:text-xl font-bold text-white">Artwork Title</h4>
+        </div>
+        <button id="close-lightbox" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-200 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="relative aspect-[16/10] w-full bg-[#07070a] flex items-center justify-center overflow-hidden">
+        <div id="lightbox-artwork-stage" class="w-full h-full"></div>
+        <div class="absolute inset-0 watermark-pattern pointer-events-none flex items-center justify-center">
+          <div class="rotate-[-24deg] text-white/[0.11] font-display text-2xl sm:text-4xl font-bold tracking-[0.3em] uppercase whitespace-nowrap">
+            ART GALLERY &bull; DO NOT COPY
+          </div>
+        </div>
+        <div class="absolute inset-0 bg-transparent z-10"></div>
+
+        <button id="lightbox-prev" class="absolute left-4 z-20 p-3 rounded-2xl bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black border border-white/15 transition-all cursor-pointer" aria-label="Previous artwork">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+          </svg>
+        </button>
+        <button id="lightbox-next" class="absolute right-4 z-20 p-3 rounded-2xl bg-black/70 hover:bg-[#D4AF37] text-white hover:text-black border border-white/15 transition-all cursor-pointer" aria-label="Next artwork">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 py-4 bg-[#101018] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
+        <p id="lightbox-desc">Custom studio concept &amp; high-resolution render.</p>
+        <span class="text-red-400 font-semibold uppercase tracking-wider shrink-0">&#9888; Protected IP &bull; Extraction Prohibited</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENRES = [
+      {
+        id: 'character-genesis',
+        code: '01',
+        title: 'Character Genesis',
+        subtitle: 'Original IP & Hero Concepting',
+        accent: '#D4AF37',
+        secondary: '#9D4EDD',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>`,
+        artworks: [
+          { title: 'Aether Sovereign — Prime Concept', spec: '4K Character Sheet & Silhouette', palette: ['#D4AF37', '#1e1b4b', '#00F0FF'], motif: 'crown' },
+          { title: 'Valkyrie of Obsidian Spire', spec: 'Full Armor & Weapon Turnaround', palette: ['#f43f5e', '#18181b', '#fbbf24'], motif: 'blade' },
+          { title: 'Chrono Weaver — Astral Mage', spec: 'Celestial Garment & Sigil Study', palette: ['#00F0FF', '#0f172a', '#a855f7'], motif: 'orb' },
+          { title: 'Kitsune Cyber-Shrine Warden', spec: 'Expression Matrix & Costume Pass', palette: ['#f97316', '#1c1917', '#fde047'], motif: 'mask' },
+          { title: 'Abyssal Knight — Eclipse Form', spec: 'Dark Fantasy Hero Splash Art', palette: ['#8b5cf6', '#09090b', '#38bdf8'], motif: 'shield' },
+          { title: 'Solaris Oracle — Genesis Edition', spec: 'Lore Costume & Lighting Pass', palette: ['#eab308', '#1e1b18', '#fb7185'], motif: 'halo' }
+        ]
+      },
+      {
+        id: '3d-models-vtuber',
+        code: '02',
+        title: '3D Models / Vtuber',
+        subtitle: 'ARKit Blendshapes & High-Poly Rigs',
+        accent: '#00F0FF',
+        secondary: '#6366f1',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>`,
+        artworks: [
+          { title: 'Nova-09 Cyber Idol 3D Avatar', spec: '52 ARKit Blendshapes + VRM 1.0', palette: ['#00F0FF', '#0f172a', '#e879f9'], motif: 'prism' },
+          { title: 'Lord Vespera — 3D Demon VTuber', spec: 'Subsurface Skin & Dynamic Hair Physics', palette: ['#a855f7', '#111827', '#f43f5e'], motif: 'horns' },
+          { title: 'Celestia Mecha-Muse 3D Rig', spec: 'Hard-Surface + Stylized PBR Shaders', palette: ['#38bdf8', '#090d16', '#D4AF37'], motif: 'cube' },
+          { title: 'Kurogane Samurai 3D Persona', spec: 'Full-Body Tracking & Cloth Sim', palette: ['#ef4444', '#121212', '#f59e0b'], motif: 'blade' },
+          { title: 'Lumina Starlight Songstress', spec: 'Concert Stage Shader & Glow Rig', palette: ['#22d3ee', '#1e1b4b', '#f472b6'], motif: 'halo' },
+          { title: 'Draco-Alchemist 3D Model', spec: 'Custom Toggle Props & Facial Mocap', palette: ['#10b981', '#06201a', '#D4AF37'], motif: 'orb' }
+        ]
+      },
+      {
+        id: '2d-models-vtuber',
+        code: '03',
+        title: '2D Models / Vtuber',
+        subtitle: 'Live2D Cubism Pro Multi-Layer Rigs',
+        accent: '#ec4899',
+        secondary: '#8b5cf6',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>`,
+        artworks: [
+          { title: 'Seraphina — Live2D Luxury Debut', spec: '320+ Separated PSD Layers & XYZ Physics', palette: ['#f472b6', '#1f1024', '#D4AF37'], motif: 'halo' },
+          { title: 'Phantom Thief — Noir Live2D Rig', spec: '9-Angle Head Turn & Mask Toggle', palette: ['#c084fc', '#110e1b', '#38bdf8'], motif: 'mask' },
+          { title: 'Sakura Shrine Maiden Live2D', spec: 'Flowing Sleeve & Ribbon Deformers', palette: ['#fb7185', '#231118', '#fde047'], motif: 'crown' },
+          { title: 'Neon DJ — Synthwave 2D Persona', spec: 'Audio-Reactive Visor & Hand Tracking', palette: ['#00F0FF', '#140c24', '#f43f5e'], motif: 'prism' },
+          { title: 'Arcane Librarian Live2D Model', spec: 'Floating Grimoire & Eye Sparkle Rig', palette: ['#D4AF37', '#171321', '#818cf8'], motif: 'orb' },
+          { title: 'Frost Empress 2D VTuber Cut', spec: 'Crystal Hair Physics & 12 Expressions', palette: ['#7dd3fc', '#0c1926', '#e0f2fe'], motif: 'shield' }
+        ]
+      },
+      {
+        id: 'dnd-characters',
+        code: '04',
+        title: 'DND Characters',
+        subtitle: 'Tabletop Heroes, Tieflings & Campaigns',
+        accent: '#f59e0b',
+        secondary: '#dc2626',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2zm0 0v20m8.66-15L3.34 17m17.32 0L3.34 7"/></svg>`,
+        artworks: [
+          { title: 'Malakor — Oathbreaker Paladin', spec: 'Full Campaign Portrait & Relic Greatsword', palette: ['#f59e0b', '#1c120c', '#ef4444'], motif: 'shield' },
+          { title: 'Zariel’s Whisper — Tiefling Warlock', spec: 'Eldritch Flame & Familiar Illustration', palette: ['#dc2626', '#190a0d', '#D4AF37'], motif: 'horns' },
+          { title: 'Thalindor — Astral Elf Bladesinger', spec: 'Arcane Runes & Moonlight Composition', palette: ['#38bdf8', '#0d1526', '#D4AF37'], motif: 'blade' },
+          { title: 'Bram Ironvein — Rune-Forged Dwarf', spec: 'Forge-Lit Armor & Warhammer Render', palette: ['#fb923c', '#1c140e', '#fde047'], motif: 'cube' },
+          { title: 'Nyxia — Shadow Monk of the Veil', spec: 'Dynamic Action Pose & Smoke Effects', palette: ['#a855f7', '#0f0b17', '#22d3ee'], motif: 'mask' },
+          { title: 'Aurelia — Twilight Domain Cleric', spec: 'Stained-Glass Halo & Celestial Mace', palette: ['#D4AF37', '#1a1626', '#f472b6'], motif: 'crown' }
+        ]
+      },
+      {
+        id: '3d-animations',
+        code: '05',
+        title: '3D Animations',
+        subtitle: 'Cinematic Trailers & Loop Sequences',
+        accent: '#38bdf8',
+        secondary: '#00F0FF',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>`,
+        artworks: [
+          { title: 'Cyber-Katana Unsheathe — 60FPS', spec: 'Raytraced Volumetric Lighting & Sparks', palette: ['#00F0FF', '#090d16', '#f43f5e'], motif: 'blade' },
+          { title: 'Obsidian Throne — Debut Teaser', spec: 'Camera Crane & Cloth Simulation', palette: ['#D4AF37', '#121017', '#9D4EDD'], motif: 'crown' },
+          { title: 'Astral Portal Opening Sequence', spec: 'Particle Vortex & Houdini FX Pass', palette: ['#818cf8', '#0a0b1a', '#22d3ee'], motif: 'orb' },
+          { title: 'Mecha Hangar Activation Loop', spec: 'Hydraulic Rigging & Emissive Panels', palette: ['#38bdf8', '#0c131d', '#f59e0b'], motif: 'prism' },
+          { title: 'Crystal Dragon Flight Cycle', spec: 'Wing Membrane & Subsurface Refraction', palette: ['#c084fc', '#140c21', '#00F0FF'], motif: 'horns' },
+          { title: 'Zero-Gravity Relic Chamber', spec: 'Seamless 4K Stream Intro Loop', palette: ['#D4AF37', '#0d0d12', '#38bdf8'], motif: 'cube' }
+        ]
+      },
+      {
+        id: 'comic-art',
+        code: '06',
+        title: 'Comic Art',
+        subtitle: 'Graphic Novels, Webtoons & Action Panels',
+        accent: '#f43f5e',
+        secondary: '#fbbf24',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>`,
+        artworks: [
+          { title: 'Crimson Eclipse — Issue #01 Cover', spec: 'Dynamic Ink Linework & Halftone Shading', palette: ['#f43f5e', '#14090c', '#fbbf24'], motif: 'blade' },
+          { title: 'Neon Ronin — Double-Page Spread', spec: 'High-Contrast Action Choreography', palette: ['#00F0FF', '#120a1c', '#f43f5e'], motif: 'mask' },
+          { title: 'Webtoon Vertical Episode Climax', spec: 'Full-Color Dramatic Lighting & SFX', palette: ['#a855f7', '#0f0a18', '#fde047'], motif: 'orb' },
+          { title: 'Shattered Crown — Graphic Novel', spec: 'Architectural Perspective & Ink Wash', palette: ['#D4AF37', '#171310', '#ef4444'], motif: 'crown' },
+          { title: 'Vanguard Squad — Cover Variant', spec: 'Four-Hero Ensemble Composition', palette: ['#38bdf8', '#0d1421', '#f97316'], motif: 'shield' },
+          { title: 'Midnight Alchemist — Chapter Art', spec: 'Moody Noir Palette & Rim Highlights', palette: ['#eab308', '#111015', '#8b5cf6'], motif: 'halo' }
+        ]
+      },
+      {
+        id: 'card-visuals',
+        code: '07',
+        title: 'Card Visuals',
+        subtitle: 'TCG Holographic Foils & Collectible Frames',
+        accent: '#D4AF37',
+        secondary: '#10b981',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/></svg>`,
+        artworks: [
+          { title: 'Sovereign Dragon — Mythic Foil Card', spec: 'Ornate Gold Filigree Frame & Illustration', palette: ['#D4AF37', '#1a1408', '#ef4444'], motif: 'crown' },
+          { title: 'Chrono-Archon — Legendary TCG', spec: 'Prismatic Border & Stat Iconography', palette: ['#00F0FF', '#0a1420', '#D4AF37'], motif: 'prism' },
+          { title: 'Emerald Dryad — Collector Edition', spec: 'Botanical Frame & Foil Layer Mask', palette: ['#10b981', '#071c14', '#fde047'], motif: 'orb' },
+          { title: 'Void Leviathan — Full-Art Secret Rare', spec: 'Borderless Splash & Metallic Emboss', palette: ['#9D4EDD', '#11091c', '#38bdf8'], motif: 'horns' },
+          { title: 'Solar Paladin — Deck Leader Card', spec: 'Custom Crest & Typography Layout', palette: ['#f59e0b', '#1c1509', '#fffbeb'], motif: 'shield' },
+          { title: 'Obsidian Tarot — The Empress XXII', spec: 'Gold-Leaf Line Art & Velvet Backdrop', palette: ['#D4AF37', '#0c0b10', '#f472b6'], motif: 'halo' }
+        ]
+      },
+      {
+        id: 'streaming-assets',
+        code: '08',
+        title: 'Streaming Assets',
+        subtitle: 'Animated Overlays, Stingers & Alerts',
+        accent: '#a855f7',
+        secondary: '#00F0FF',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z"/></svg>`,
+        artworks: [
+          { title: 'Royal Obsidian Stream Suite', spec: 'Starting Soon, BRB, Chatbox & 6 Alerts', palette: ['#D4AF37', '#0d0d14', '#9D4EDD'], motif: 'crown' },
+          { title: 'Cyber-VTuber HUD & Stinger', spec: '60FPS WebM Stinger + Custom Chat Widget', palette: ['#00F0FF', '#08101c', '#f43f5e'], motif: 'prism' },
+          { title: 'Celestial Sanctuary Stream Pack', spec: 'Animated Starfield & Sub Badges', palette: ['#c084fc', '#120b20', '#fde047'], motif: 'halo' },
+          { title: 'Crimson Shogun Overlay System', spec: 'Katana Slash Transition & Goal Bars', palette: ['#ef4444', '#16090b', '#D4AF37'], motif: 'blade' },
+          { title: 'Arcane Potion Shop Just-Chatting', spec: 'Interactive Background & Animated Props', palette: ['#10b981', '#081914', '#a855f7'], motif: 'orb' },
+          { title: 'Holographic Emote & Badge Vault', spec: '24 Custom Emotes + Tier Loyalty Badges', palette: ['#38bdf8', '#0b1220', '#f472b6'], motif: 'mask' }
+        ]
+      },
+      {
+        id: '2d-animations',
+        code: '09',
+        title: '2D Animations',
+        subtitle: 'Sakuga Frame-by-Frame & Motion Loops',
+        accent: '#fb7185',
+        secondary: '#f59e0b',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125"/></svg>`,
+        artworks: [
+          { title: 'Lightning Blade Sakuga Cut', spec: '24FPS Hand-Drawn Impact Frames', palette: ['#00F0FF', '#0b101d', '#fde047'], motif: 'blade' },
+          { title: 'Lo-Fi Cyberpunk Rooftop Loop', spec: 'Animated Rain, Neon Signs & Hair Breeze', palette: ['#f472b6', '#140c21', '#38bdf8'], motif: 'prism' },
+          { title: 'Phoenix Rebirth — Spell FX', spec: 'Hand-Animated Flame & Ember Dynamics', palette: ['#f97316', '#1c0d07', '#fde047'], motif: 'halo' },
+          { title: 'MV Music Video — Chorus Sequence', spec: 'Composited Camera & Lighting FX', palette: ['#a855f7', '#100a1c', '#f43f5e'], motif: 'orb' },
+          { title: 'Chibi Mascot Victory Dance', spec: 'Expressive Squash & Stretch Animation', palette: ['#D4AF37', '#17140d', '#34d399'], motif: 'crown' },
+          { title: 'Shadow Assassin Dash Sequence', spec: 'Smear Frames & Ink Trail Compositing', palette: ['#818cf8', '#0a0b14', '#f43f5e'], motif: 'mask' }
+        ]
+      },
+      {
+        id: 'banner-creations',
+        code: '10',
+        title: 'Banner Creations',
+        subtitle: 'Social Headers, Key Art & Brand Headers',
+        accent: '#eab308',
+        secondary: '#06b6d4',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>`,
+        artworks: [
+          { title: 'Valkyrie Debut — X / YouTube Header', spec: 'Multi-Platform Safe-Zone Typography', palette: ['#D4AF37', '#121018', '#f43f5e'], motif: 'crown' },
+          { title: 'Esports Championship Key Banner', spec: '3D Metallic Type & Volumetric Rim Light', palette: ['#00F0FF', '#090f1c', '#D4AF37'], motif: 'shield' },
+          { title: 'Vtuber Lore Chapter Announcement', spec: 'Custom Emblem, Signature & Lighting', palette: ['#c084fc', '#130b20', '#38bdf8'], motif: 'halo' },
+          { title: 'Studio Merch Drop Hero Banner', spec: 'Editorial Grid & High-Contrast Contrast', palette: ['#f59e0b', '#16110a', '#fb7185'], motif: 'cube' },
+          { title: 'Twitch Offline & Schedule Suite', spec: 'Cohesive Brand Typography & Render', palette: ['#22d3ee', '#0a131f', '#a855f7'], motif: 'prism' },
+          { title: 'Discord Server Invite Splash', spec: '1920x1080 High-Impact Brand Visual', palette: ['#10b981', '#081813', '#D4AF37'], motif: 'orb' }
+        ]
+      },
+      {
+        id: 'pixel-designs',
+        code: '11',
+        title: 'Pixel Designs',
+        subtitle: '16-Bit & 32-Bit Sprites, Tilesets & Scenes',
+        accent: '#34d399',
+        secondary: '#00F0FF',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>`,
+        artworks: [
+          { title: 'Neo-Tokyo Cyber Alley — Pixel Scene', spec: '320x180 Hand-Dithered Neon Vista', palette: ['#00F0FF', '#0d0b1a', '#f43f5e'], motif: 'pixel' },
+          { title: 'Sovereign Boss — 128px Sprite Sheet', spec: 'Idle, Attack, Dash & Ultimate Animations', palette: ['#D4AF37', '#17120b', '#ef4444'], motif: 'crown' },
+          { title: 'Enchanted Sanctum RPG Tileset', spec: 'Modular 32x32 Environment & Props', palette: ['#34d399', '#081914', '#fde047'], motif: 'cube' },
+          { title: 'Pixel VTuber Stream Room', spec: 'Animated Fireplace, Pet & Rain Window', palette: ['#f472b6', '#180e1f', '#38bdf8'], motif: 'orb' },
+          { title: 'Relic Weapon Icon Compendium', spec: '64 Custom 32x32 RPG Inventory Icons', palette: ['#f59e0b', '#171109', '#22d3ee'], motif: 'blade' },
+          { title: 'Astral Train — Parallax Backdrop', spec: '6-Layer Scrolling Pixel Art Scene', palette: ['#818cf8', '#0b0c1c', '#D4AF37'], motif: 'prism' }
+        ]
+      },
+      {
+        id: 'pre-work-sketches',
+        code: '12',
+        title: 'Pre-Work Sketches',
+        subtitle: 'Blueprints, Anatomy & Wireframe Studies',
+        accent: '#cbd5e1',
+        secondary: '#D4AF37',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/></svg>`,
+        artworks: [
+          { title: 'Hero Silhouette Exploration Pass', spec: '12 Thumbnail Iterations & Shape Language', palette: ['#D4AF37', '#121216', '#94a3b8'], motif: 'blueprint' },
+          { title: 'Live2D Rigging Cut-Map Blueprint', spec: 'Deformer Mesh & Joint Pivot Diagram', palette: ['#38bdf8', '#0d131c', '#e2e8f0'], motif: 'prism' },
+          { title: 'Mecha Exoskeleton Mechanical Study', spec: 'Exploded Joint & Piston Linework', palette: ['#f59e0b', '#141210', '#cbd5e1'], motif: 'cube' },
+          { title: 'Facial Expression & Emotion Sheet', spec: '16 Rough Lineart Expressions & Angles', palette: ['#f472b6', '#161018', '#e2e8f0'], motif: 'mask' },
+          { title: '3D Topology & Edge-Flow Guide', spec: 'Clean Quad Retopology Wireframe Plan', palette: ['#00F0FF', '#0b1118', '#D4AF37'], motif: 'orb' },
+          { title: 'Key Art Composition & Value Roughs', spec: '3-Tone Chiaroscuro Lighting Thumbnails', palette: ['#D4AF37', '#101014', '#64748b'], motif: 'shield' }
+        ]
+      }
+    ];
+
+    function buildArtworkSVG(art, index) {
+      const [c1, c2, c3] = art.palette;
+      const uid = `art-${index}-${Math.random().toString(36).slice(2, 7)}`;
+      const motifs = {
+        crown: `<polygon points="140,155 162,102 200,132 238,102 260,155" fill="none" stroke="${c1}" stroke-width="3.5"/><circle cx="200" cy="86" r="7" fill="${c3}"/>`,
+        blade: `<line x1="145" y1="175" x2="255" y2="65" stroke="${c1}" stroke-width="4" stroke-linecap="round"/><line x1="162" y1="132" x2="188" y2="158" stroke="${c3}" stroke-width="3.5"/><circle cx="255" cy="65" r="10" fill="none" stroke="${c3}" stroke-width="2"/>`,
+        orb: `<circle cx="200" cy="120" r="46" fill="none" stroke="${c1}" stroke-width="2.5"/><ellipse cx="200" cy="120" rx="74" ry="22" transform="rotate(-24 200 120)" fill="none" stroke="${c3}" stroke-width="2"/><circle cx="200" cy="120" r="16" fill="${c1}" fill-opacity="0.35"/>`,
+        mask: `<path d="M160 88 Q200 72 240 88 L232 146 Q200 172 168 146 Z" fill="none" stroke="${c1}" stroke-width="3"/><line x1="174" y1="114" x2="192" y2="118" stroke="${c3}" stroke-width="3"/><line x1="226" y1="114" x2="208" y2="118" stroke="${c3}" stroke-width="3"/>`,
+        shield: `<path d="M200 68 L248 88 V128 C248 158 200 178 200 178 C200 178 152 158 152 128 V88 Z" fill="none" stroke="${c1}" stroke-width="3"/><line x1="200" y1="84" x2="200" y2="162" stroke="${c3}" stroke-width="2"/>`,
+        halo: `<circle cx="200" cy="120" r="52" fill="none" stroke="${c1}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="200" cy="120" r="34" fill="none" stroke="${c3}" stroke-width="2.5"/><polygon points="200,76 208,112 244,120 208,128 200,164 192,128 156,120 192,112" fill="${c1}" fill-opacity="0.3"/>`,
+        prism: `<polygon points="200,66 254,120 200,174 146,120" fill="none" stroke="${c1}" stroke-width="3"/><polygon points="200,88 232,120 200,152 168,120" fill="${c3}" fill-opacity="0.22" stroke="${c3}" stroke-width="2"/>`,
+        horns: `<path d="M168 138 C142 114 144 80 166 68 C158 88 164 108 180 120" fill="none" stroke="${c1}" stroke-width="3.5"/><path d="M232 138 C258 114 256 80 234 68 C242 88 236 108 220 120" fill="none" stroke="${c1}" stroke-width="3.5"/><circle cx="200" cy="134" r="22" fill="none" stroke="${c3}" stroke-width="2.5"/>`,
+        cube: `<polygon points="200,72 246,98 246,148 200,174 154,148 154,98" fill="none" stroke="${c1}" stroke-width="3"/><polyline points="154,98 200,124 246,98" fill="none" stroke="${c3}" stroke-width="2.2"/><line x1="200" y1="124" x2="200" y2="174" stroke="${c3}" stroke-width="2.2"/>`,
+        pixel: `<rect x="164" y="84" width="20" height="20" fill="${c1}"/><rect x="216" y="84" width="20" height="20" fill="${c1}"/><rect x="184" y="104" width="32" height="32" fill="${c3}" fill-opacity="0.65"/><rect x="164" y="136" width="72" height="16" fill="${c1}" fill-opacity="0.8"/>`,
+        blueprint: `<circle cx="200" cy="120" r="54" fill="none" stroke="${c1}" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="130" y1="120" x2="270" y2="120" stroke="${c3}" stroke-width="1.2"/><line x1="200" y1="54" x2="200" y2="186" stroke="${c3}" stroke-width="1.2"/><rect x="166" y="86" width="68" height="68" fill="none" stroke="${c1}" stroke-width="2"/>`
+      };
+
+      return `
+        <svg viewBox="0 0 400 250" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c2}"/>
+              <stop offset="55%" stop-color="#09090e"/>
+              <stop offset="100%" stop-color="${c1}" stop-opacity="0.28"/>
+            </linearGradient>
+            <radialGradient id="glow-${uid}" cx="50%" cy="48%" r="50%">
+              <stop offset="0%" stop-color="${c1}" stop-opacity="0.38"/>
+              <stop offset="65%" stop-color="${c3}" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="250" fill="url(#bg-${uid})"/>
+          <circle cx="200" cy="120" r="120" fill="url(#glow-${uid})"/>
+          <g opacity="0.18" stroke="${c1}" stroke-width="0.7">
+            <line x1="0" y1="50" x2="400" y2="50"/>
+            <line x1="0" y1="125" x2="400" y2="125"/>
+            <line x1="0" y1="200" x2="400" y2="200"/>
+            <line x1="100" y1="0" x2="100" y2="250"/>
+            <line x1="200" y1="0" x2="200" y2="250"/>
+            <line x1="300" y1="0" x2="300" y2="250"/>
+          </g>
+          ${motifs[art.motif] || motifs.prism}
+          <text x="200" y="218" text-anchor="middle" fill="#ffffff" fill-opacity="0.45" font-family="Cinzel, serif" font-size="9" letter-spacing="4">ART GALLERY VAULT &bull; PROTECTED</text>
+        </svg>
+      `;
+    }
+
+    const genresGrid = document.getElementById('genres-grid');
+
+    GENRES.forEach((genre) => {
+      const stage = document.createElement('div');
+      stage.className = 'genre-stage genre-card-reveal';
+
+      stage.innerHTML = `
+        <button type="button" data-genre-id="${genre.id}" class="genre-card w-full text-left rounded-3xl p-6 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#D4AF37]">
+          <div class="card-glare"></div>
+
+          <div class="flex items-start justify-between gap-3 relative z-10">
+            <div class="depth-layer-2 w-13 h-13 p-3.5 rounded-2xl border border-white/15 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110"
+                 style="background: linear-gradient(135deg, ${genre.accent}26, ${genre.secondary}18); color: ${genre.accent}; border-color: ${genre.accent}55;">
+              ${genre.icon}
+            </div>
+            <span class="depth-layer-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-white/[0.05] border border-white/10 text-zinc-300 group-hover:border-[#D4AF37]/50 group-hover:text-[#D4AF37] transition-colors">
+              #${genre.code} &bull; ${genre.artworks.length} Works
+            </span>
+          </div>
+
+          <div class="mt-7 relative z-10">
+            <h3 class="depth-layer-2 font-syne text-xl font-bold text-white group-hover:text-[#F3E5AB] transition-colors">
+              ${genre.title}
+            </h3>
+            <p class="depth-layer-1 text-xs text-zinc-400 mt-1.5 leading-relaxed">
+              ${genre.subtitle}
+            </p>
+          </div>
+
+          <div class="depth-layer-1 mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between relative z-10">
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-zinc-400 group-hover:text-white transition-colors">
+              Open Collection
+            </span>
+            <span class="w-8 h-8 rounded-xl bg-white/[0.05] group-hover:bg-[#D4AF37] text-zinc-300 group-hover:text-black flex items-center justify-center transition-all duration-300">
+              <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </span>
+          </div>
+        </button>
+      `;
+
+      genresGrid.appendChild(stage);
+    });
+
+    document.querySelectorAll('.genre-card').forEach((card) => {
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let tiltFrame = 0;
+        let lastPointerEvent = null;
+        card.addEventListener('pointermove', (e) => {
+          lastPointerEvent = e;
+          if (tiltFrame) return;
+          tiltFrame = requestAnimationFrame(() => {
+            tiltFrame = 0;
+            if (!lastPointerEvent) return;
+            const rect = card.getBoundingClientRect();
+            const x = lastPointerEvent.clientX - rect.left;
+            const y = lastPointerEvent.clientY - rect.top;
+            const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+            const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+            card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+            card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+            card.style.transform = `rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) translateY(-3px)`;
+          });
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+          lastPointerEvent = null;
+          if (tiltFrame) cancelAnimationFrame(tiltFrame);
+          tiltFrame = 0;
+          card.style.transform = '';
+        }, { passive: true });
+      }
+      card.addEventListener('click', () => openGenreModal(card.getAttribute('data-genre-id')));
+    });
+
+    const genreModal = document.getElementById('genre-modal');
+    const genreModalPanel = document.getElementById('genre-modal-panel');
+    const modalGenreIcon = document.getElementById('modal-genre-icon');
+    const modalGenreTag = document.getElementById('modal-genre-tag');
+    const modalGenreTitle = document.getElementById('modal-genre-title');
+    const modalItemCount = document.getElementById('modal-item-count');
+    const modalGalleryGrid = document.getElementById('modal-gallery-grid');
+    const closeGenreModalBtn = document.getElementById('close-genre-modal');
+
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxCategory = document.getElementById('lightbox-category');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxStage = document.getElementById('lightbox-artwork-stage');
+    const closeLightboxBtn = document.getElementById('close-lightbox');
+    const lightboxPrevBtn = document.getElementById('lightbox-prev');
+    const lightboxNextBtn = document.getElementById('lightbox-next');
+
+    let activeGenre = null;
+    let activeArtworkIdx = 0;
+
+    function openGenreModal(genreId) {
+      const genre = GENRES.find((g) => g.id === genreId);
+      if (!genre) return;
+      activeGenre = genre;
+
+      modalGenreIcon.innerHTML = genre.icon;
+      modalGenreIcon.style.color = genre.accent;
+      modalGenreIcon.style.borderColor = `${genre.accent}66`;
+      modalGenreTag.textContent = `DIVISION ${genre.code} • ${genre.subtitle}`;
+      modalGenreTitle.textContent = genre.title;
+      modalItemCount.textContent = `${genre.artworks.length} Protected Works`;
+
+      modalGalleryGrid.innerHTML = genre.artworks.map((art, idx) => `
+        <div data-art-idx="${idx}" class="artwork-tile group relative rounded-2xl overflow-hidden bg-[#12121b] border border-white/10 hover:border-[#D4AF37]/60 transition-all duration-300 cursor-pointer shadow-xl">
+          <div class="relative aspect-[16/10] w-full overflow-hidden">
+            ${buildArtworkSVG(art, idx)}
+            <div class="absolute inset-0 watermark-pattern pointer-events-none flex items-center justify-center">
+              <span class="rotate-[-22deg] text-[11px] font-display font-bold tracking-[0.25em] text-white/15 uppercase">ART GALLERY</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b12] via-transparent to-transparent opacity-80"></div>
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 border border-white/15 text-[10px] font-semibold text-[#D4AF37] backdrop-blur-md">
+              Inspect 4K
+            </div>
+          </div>
+          <div class="p-4">
+            <h4 class="font-syne text-sm sm:text-base font-bold text-white group-hover:text-[#F3E5AB] transition-colors">${art.title}</h4>
+            <p class="text-xs text-zinc-400 mt-1">${art.spec}</p>
+          </div>
+        </div>
+      `).join('');
+
+      modalGalleryGrid.querySelectorAll('.artwork-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const idx = Number(tile.getAttribute('data-art-idx'));
+          openLightbox(idx);
+        });
+      });
+
+      genreModal.classList.remove('hidden');
+      genreModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      gsap.to(genreModal, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+      gsap.to(genreModalPanel, { scale: 1, duration: 0.35, ease: 'back.out(1.4)' });
+      gsap.from(modalGalleryGrid.children, {
+        y: 16,
+        opacity: 0,
+        duration: 0.32,
+        stagger: 0.035,
+        ease: 'power2.out',
+        clearProps: 'transform'
+      });
+    }
+
+    function closeGenreModal() {
+      gsap.to(genreModalPanel, { scale: 0.95, duration: 0.2, ease: 'power2.in' });
+      gsap.to(genreModal, {
+        opacity: 0,
+        duration: 0.22,
+        onComplete: () => {
+          genreModal.classList.add('hidden');
+          genreModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    function openLightbox(idx) {
+      if (!activeGenre) return;
+      activeArtworkIdx = (idx + activeGenre.artworks.length) % activeGenre.artworks.length;
+      const art = activeGenre.artworks[activeArtworkIdx];
+
+      lightboxCategory.textContent = `${activeGenre.title} • Item 0${activeArtworkIdx + 1} of 0${activeGenre.artworks.length}`;
+      lightboxTitle.textContent = art.title;
+      lightboxDesc.textContent = art.spec;
+      lightboxStage.innerHTML = buildArtworkSVG(art, activeArtworkIdx + 20);
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      gsap.to(lightboxModal, { opacity: 1, duration: 0.25 });
+    }
+
+    function closeLightbox() {
+      gsap.to(lightboxModal, {
+        opacity: 0,
+        duration: 0.2,
+        onComplete: () => {
+          lightboxModal.classList.add('hidden');
+          lightboxModal.classList.remove('flex');
+        }
+      });
+    }
+
+    closeGenreModalBtn.addEventListener('click', closeGenreModal);
+    genreModal.addEventListener('click', (e) => {
+      if (e.target === genreModal) closeGenreModal();
+    });
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    lightboxPrevBtn.addEventListener('click', () => openLightbox(activeArtworkIdx - 1));
+    lightboxNextBtn.addEventListener('click', () => openLightbox(activeArtworkIdx + 1));
+
+    let toastTimer = null;
+    const securityToast = document.getElementById('security-toast');
+
+    function triggerSecurityWarning() {
+      securityToast.classList.remove('translate-y-24', 'opacity-0');
+      securityToast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        securityToast.classList.add('translate-y-24', 'opacity-0');
+        securityToast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3200);
+    }
+
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      triggerSecurityWarning();
+    });
+
+    document.addEventListener('dragstart', (e) => {
+      e.preventDefault();
+      triggerSecurityWarning();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+        else if (!genreModal.classList.contains('hidden')) closeGenreModal();
+        return;
+      }
+
+      if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') openLightbox(activeArtworkIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(activeArtworkIdx + 1);
+      }
+
+      const key = e.key.toLowerCase();
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        (key === 's' || key === 'u' || key === 'p' || key === 'c' || (e.shiftKey && (key === 'i' || key === 'j' || key === 'c')))
+      ) {
+        e.preventDefault();
+        triggerSecurityWarning();
+      }
+      if (e.key === 'F12' || e.key === 'PrintScreen') {
+        e.preventDefault();
+        triggerSecurityWarning();
+      }
+    });
+
+    const protectedViewport = document.getElementById('protected-viewport');
+    window.addEventListener('blur', () => {
+      protectedViewport.classList.add('privacy-blur');
+    });
+    window.addEventListener('focus', () => {
+      protectedViewport.classList.remove('privacy-blur');
+    });
+
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    let particles = [];
+    let particleFrame = 0;
+    let lastParticlePaint = 0;
+    let canvasVisible = true;
+    let pageVisible = !document.hidden;
+    const coarsePointer = matchMedia('(pointer: coarse)').matches;
+    const smallScreen = Math.min(window.innerWidth, window.innerHeight) < 700;
+    const lowMemory = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+                      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    const particleCount = coarsePointer || smallScreen || lowMemory ? 12 : 24;
+    const particleInterval = coarsePointer || lowMemory ? 50 : 33; // 20–30 FPS, not 60 FPS
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const width = Math.max(1, window.innerWidth);
+      const height = Math.max(1, window.innerHeight);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initParticles() {
+      particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.5 + 0.45,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -Math.random() * 0.24 - 0.06,
+        gold: Math.random() > 0.35
+      }));
+    }
+
+    function animateParticles(timestamp) {
+      particleFrame = 0;
+      if (!pageVisible || !canvasVisible) return;
+      if (timestamp - lastParticlePaint < particleInterval) {
+        particleFrame = requestAnimationFrame(animateParticles);
+        return;
+      }
+      lastParticlePaint = timestamp;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = height + 10;
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold ? 'rgba(212,175,55,.42)' : 'rgba(0,240,255,.30)';
+        ctx.fill();
+      }
+      particleFrame = requestAnimationFrame(animateParticles);
+    }
+
+    function startParticleAnimation() {
+      if (!particleFrame && pageVisible && canvasVisible) {
+        particleFrame = requestAnimationFrame(animateParticles);
+      }
+    }
+    function stopParticleAnimation() {
+      if (particleFrame) cancelAnimationFrame(particleFrame);
+      particleFrame = 0;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) startParticleAnimation();
+      else stopParticleAnimation();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        canvasVisible = entry.isIntersecting;
+        if (canvasVisible) startParticleAnimation();
+        else stopParticleAnimation();
+      });
+      observer.observe(canvas);
+    }
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        initParticles();
+      }, 140);
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initParticles();
+      startParticleAnimation();
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-reveal', {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.genre-card-reveal', {
+        scrollTrigger: {
+          trigger: '#genres-grid',
+          start: 'top 85%'
+        },
+        y: 36,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.06,
+        ease: 'power3.out'
+      });
+    });
+  </script>
+</body>
+</html>
